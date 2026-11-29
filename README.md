@@ -28,7 +28,9 @@ Control Bosch, Siemens and Neff appliances from Home Assistant over your local n
 | 💨 Hood | ✅ Supported | 👕 Dryer | ✅ Supported |
 
 > [!NOTE]
-> Two washing machines, hoods or ovens can behave quite differently. If yours doesn't work as expected, open an issue with a debug log and your model number. That's the only way we can track it down.
+> Two washing machines, hoods or ovens can behave quite differently.<br>
+> If yours doesn't work as expected, open an issue with a debug log and the diagnostics.<br>
+> That's the only way we can track it down.
 
 ## Get started
 
@@ -38,8 +40,11 @@ Control Bosch, Siemens and Neff appliances from Home Assistant over your local n
 
    Or add it by hand:
 
-   - **Home Assistant 2026.11 or newer:** Settings → Marketplace → **Add from link**, enter `https://github.com/Asmir1975/homeconnect_direct`, then **Install**. The first time, Home Assistant asks you to connect GitHub.
-   - **Older versions:** HACS → Custom repositories → the same URL, type Integration. Download it and restart Home Assistant.
+   - **Home Assistant 2026.11 or newer:** Settings → Marketplace → **Add from link**<br>
+     Enter `https://github.com/Asmir1975/homeconnect_direct`, then **Install**.<br>
+     The first time, Home Assistant asks you to connect GitHub.
+   - **Older versions:** HACS → Custom repositories → the same URL, type Integration.<br>
+     Download it and restart Home Assistant.
 
 2. Add the integration and choose **Sign in with Home Connect**.
 
@@ -49,7 +54,8 @@ Control Bosch, Siemens and Neff appliances from Home Assistant over your local n
 
    <sub>If Home Assistant already found your appliance, click **Add** on it under Settings → Devices & Services instead.</sub>
 
-3. Approve access, copy the full URL from your browser's address bar into the form, then pick your appliance. The page after approval won't load. That's normal. [Guide with screenshots](https://github.com/Asmir1975/homeconnect_direct/discussions/102)
+3. Approve access, copy the full URL from your browser's address bar into the form, then pick your appliance.<br>
+   The page after approval won't load. That's normal. [Guide with screenshots](https://github.com/Asmir1975/homeconnect_direct/discussions/102)
 
    <sub>You log in on the Home Connect page. Home Assistant only keeps the appliance profile.</sub>
 
@@ -60,18 +66,22 @@ Control Bosch, Siemens and Neff appliances from Home Assistant over your local n
 [Open an issue](https://github.com/Asmir1975/homeconnect_direct/issues) and attach:
 
 - a **debug log** (see below)
-- the **diagnostics** of the appliance: Settings → Devices & Services → Home Connect Direct → your appliance → **Download diagnostics**. The file contains the appliance profile and current values. Keys, serial number and MAC address are removed.
+- the **diagnostics** of the appliance:<br>
+  Settings → Devices & Services → Home Connect Direct → your appliance → **Download diagnostics**.<br>
+  The file contains the appliance profile and current values.<br>
+  Keys, serial number and MAC address are removed.
 
   <img src="https://raw.githubusercontent.com/Asmir1975/homeconnect_direct/main/assets/diagnostics_button.png" alt="Download diagnostics" width="300">
-- your **model number**
 
 ## Debug logging
 
-**In the UI**: Settings → Devices & Services → Home Connect Direct → ⋮ → **Enable debug logging**. Reproduce the problem and disable it again. The log downloads automatically.
+**In the UI**: Settings → Devices & Services → Home Connect Direct → ⋮ → **Enable debug logging**.<br>
+Reproduce the problem and disable it again. The log downloads automatically.
 
 <img src="https://raw.githubusercontent.com/Asmir1975/homeconnect_direct/main/assets/debug_menu.png" alt="Enable debug logging" width="220">
 
-Optional (preferred, includes startup): add this to `configuration.yaml`, restart Home Assistant and download the full log:
+Optional (preferred, includes startup):<br>
+Add this to `configuration.yaml`, restart Home Assistant and download the full log:
 
 ```yaml
 logger:
@@ -82,4 +92,4 @@ logger:
 
 [![Open your Home Assistant instance and show your logs.](https://my.home-assistant.io/badges/logs.svg)](https://my.home-assistant.io/redirect/logs/)
 
-<sub>Credits: [chris-mc1](https://github.com/chris-mc1) for [Home Connect Local](https://github.com/chris-mc1/homeconnect_local_hass) and the [homeconnect-websocket](https://github.com/chris-mc1/homeconnect_websocket) library. [bruestel](https://github.com/bruestel) for the [profile downloader](https://github.com/bruestel/homeconnect-profile-downloader), our sign-in uses the same flow.</sub>
+<sub>Credits: [bruestel](https://github.com/bruestel) for the [profile downloader](https://github.com/bruestel/homeconnect-profile-downloader), our sign-in uses the same flow.</sub>
