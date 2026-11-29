@@ -7,12 +7,13 @@ from typing import TYPE_CHECKING
 from unittest.mock import AsyncMock, MagicMock
 
 from custom_components.homeconnect_ws import HCData
+from custom_components.homeconnect_ws.const import DOMAIN
 from custom_components.homeconnect_ws.entity_descriptions.descriptions_definitions import (
     HCSensorEntityDescription,
 )
 from custom_components.homeconnect_ws.sensor import HCHost, HCWiFI
 from homeassistant.components.sensor import ATTR_OPTIONS
-from homeassistant.const import ATTR_FRIENDLY_NAME
+from homeassistant.const import ATTR_FRIENDLY_NAME, STATE_UNAVAILABLE
 from homeconnect_websocket import DisconnectedError
 
 from . import setup_config_entry
@@ -481,3 +482,25 @@ def test_host_sensor_shows_config_entry_host() -> None:
 
     assert entity.native_value == "192.168.188.148"
     assert entity.available
+
+
+async def test_event_sensor_stays_available_during_reconnect(
+    hass: HomeAssistant,
+    mock_appliance: MockAppliance,
+    patch_entity_description: None,  # noqa: ARG001
+) -> None:
+    """Keep the message sensor through a short reconnect, like the other entities."""
+    assert await setup_config_entry(hass, MOCK_CONFIG_DATA)
+    coordinator = hass.config_entries.async_entries(DOMAIN)[0].runtime_data.coordinator
+    entity_id = "sensor.fake_brand_homeappliance_sensor_event"
+    assert hass.states.get(entity_id).state == "No Event"
+
+    mock_appliance.session.connected = False
+    coordinator.async_set_updated_data(None)
+    await hass.async_block_till_done()
+    assert hass.states.get(entity_id).state == "No Event"
+
+    coordinator.connected = False
+    coordinator.async_set_updated_data(None)
+    await hass.async_block_till_done()
+    assert hass.states.get(entity_id).state == STATE_UNAVAILABLE

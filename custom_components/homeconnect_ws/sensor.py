@@ -138,7 +138,11 @@ class HCEventSensor(HCEntity, SensorEntity):
 
     @property
     def available(self) -> bool:
-        return self._runtime_data.appliance.session.connected
+        # Keeps the last message through a short reconnect, like HCEntity
+        return (
+            self._runtime_data.coordinator.connected
+            or self._runtime_data.appliance.session.connected
+        )
 
 
 class HCActiveProgram(HCSensor):
