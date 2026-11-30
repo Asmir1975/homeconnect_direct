@@ -260,6 +260,15 @@
       "switch_quick_ice": {
         "name": "Quick ice"
       },
+      "switch_ice_maker_1": {
+        "name": "Ice maker 1"
+      },
+      "switch_ice_maker_2": {
+        "name": "Ice maker 2"
+      },
+      "switch_auto_display_lock": {
+        "name": "Automatic display lock"
+      },
       "switch_refrigerator_sabbath_mode": {
         "name": "Sabbath mode"
       },
