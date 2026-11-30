@@ -2019,6 +2019,26 @@ async def test_child_lock_switch_without_child_lock_select(
     assert [item.key for item in entities["switch"]] == ["switch_child_lock"]
 
 
+async def test_fridge_ice_maker_and_display_lock_switches(
+    mock_homeconnect_appliance: MockApplianceType,
+) -> None:
+    """Test the numbered ice maker and display lock switches follow the profile."""
+    common = "Refrigeration.Common.Setting."
+    appliance = await mock_homeconnect_appliance(
+        description=_settings(
+            (1, f"{common}IceMaker.001.Enabled", None),
+            (2, f"{common}AutoDisplayLock", None),
+        )
+    )
+    entities = entity_descriptions.get_available_entities(appliance)
+
+    switches = {item.key: item for item in entities["switch"]}
+    assert sorted(switches) == ["switch_auto_display_lock", "switch_ice_maker_1"]
+    assert switches["switch_ice_maker_1"].entity == f"{common}IceMaker.001.Enabled"
+    assert switches["switch_auto_display_lock"].entity_category is EntityCategory.CONFIG
+    assert not any(item.force_disabled_default for item in switches.values())
+
+
 async def test_allow_backend_connection_switch(
     mock_homeconnect_appliance: MockApplianceType,
 ) -> None:
