@@ -61,7 +61,7 @@ Control Bosch, Siemens and Neff appliances from Home Assistant over your local n
 
 4. If your appliance isn't found, enter its IP address. Your router lists it.
 
-   <sub>Appliance in another VLAN or subnet? It may only answer devices in its own. Source NAT on your router can help, see this [MikroTik example](https://github.com/Asmir1975/homeconnect_direct/issues/214).</sub>
+   <sub>Appliance in another VLAN or subnet? It may only answer devices in its own. Source NAT on your router can help, see this [MikroTik example](https://github.com/Asmir1975/homeconnect_direct/discussions/216).</sub>
 
 ## Issues & feature requests
 
