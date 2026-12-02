@@ -12,6 +12,7 @@ from homeassistant.const import (
     PERCENTAGE,
     REVOLUTIONS_PER_MINUTE,
     EntityCategory,
+    UnitOfEnergy,
     UnitOfMass,
     UnitOfVolume,
 )
@@ -40,6 +41,11 @@ def _laundry_load(entity: HcEntity) -> int | None:
     if entity.value_raw == LAUNDRY_LOAD_UNKNOWN:
         return None
     return entity.value
+
+
+def _liters(entity: HcEntity) -> float:
+    """Convert the Appliance's milliliters, the water device class takes no mL."""
+    return entity.value / 1000
 
 
 def generate_washer_speed_perfect(appliance: HomeAppliance) -> HCSwitchEntityDescription | None:
@@ -150,6 +156,40 @@ LAUNDRY_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             suggested_unit_of_measurement=UnitOfMass.KILOGRAMS,
             state_class=SensorStateClass.MEASUREMENT,
             value_fn=_laundry_load,
+        ),
+        HCSensorEntityDescription(
+            key="sensor_energy_consumed",
+            entity="BSH.Common.Status.Program.All.Energy.Consumed",
+            device_class=SensorDeviceClass.ENERGY,
+            native_unit_of_measurement=UnitOfEnergy.WATT_HOUR,
+            suggested_unit_of_measurement=UnitOfEnergy.KILO_WATT_HOUR,
+            state_class=SensorStateClass.TOTAL_INCREASING,
+            create_when_reported=True,
+        ),
+        HCSensorEntityDescription(
+            key="sensor_water_consumed",
+            entity="BSH.Common.Status.Program.All.Water.Consumed",
+            device_class=SensorDeviceClass.WATER,
+            native_unit_of_measurement=UnitOfVolume.LITERS,
+            value_fn=_liters,
+            state_class=SensorStateClass.TOTAL_INCREASING,
+            create_when_reported=True,
+        ),
+        HCSensorEntityDescription(
+            key="sensor_laundry_detergent_consumed",
+            entity="LaundryCare.Washer.Status.Detergent.All.Consumed",
+            device_class=SensorDeviceClass.VOLUME,
+            native_unit_of_measurement=UnitOfVolume.MILLILITERS,
+            state_class=SensorStateClass.TOTAL_INCREASING,
+            create_when_reported=True,
+        ),
+        HCSensorEntityDescription(
+            key="sensor_laundry_softener_consumed",
+            entity="LaundryCare.Washer.Status.Softener.All.Consumed",
+            device_class=SensorDeviceClass.VOLUME,
+            native_unit_of_measurement=UnitOfVolume.MILLILITERS,
+            state_class=SensorStateClass.TOTAL_INCREASING,
+            create_when_reported=True,
         ),
         HCSensorEntityDescription(
             key="sensor_washer_textile_type",

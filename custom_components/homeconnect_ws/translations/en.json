@@ -2913,6 +2913,18 @@
       "sensor_washer_laundry_load": {
         "name": "Measured load"
       },
+      "sensor_energy_consumed": {
+        "name": "Total energy consumption"
+      },
+      "sensor_water_consumed": {
+        "name": "Total water consumption"
+      },
+      "sensor_laundry_detergent_consumed": {
+        "name": "Total detergent consumption"
+      },
+      "sensor_laundry_softener_consumed": {
+        "name": "Total softener consumption"
+      },
       "sensor_washer_textile_type": {
         "name": "Detected textile type",
         "state": {

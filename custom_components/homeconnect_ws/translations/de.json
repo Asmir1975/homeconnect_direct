@@ -2913,6 +2913,18 @@
       "sensor_washer_laundry_load": {
         "name": "Gemessene Beladung"
       },
+      "sensor_energy_consumed": {
+        "name": "Energieverbrauch gesamt"
+      },
+      "sensor_water_consumed": {
+        "name": "Wasserverbrauch gesamt"
+      },
+      "sensor_laundry_detergent_consumed": {
+        "name": "Waschmittelverbrauch gesamt"
+      },
+      "sensor_laundry_softener_consumed": {
+        "name": "Weichspülerverbrauch gesamt"
+      },
       "sensor_washer_textile_type": {
         "name": "Erkannte Textilart",
         "state": {
