@@ -56,7 +56,7 @@ async def test_coffee_messages_exist_only_for_profile_events(
     ]
     assert len(descriptions) == 1
     assert tuple(descriptions[0].entities) == (PREFIX + "BeanContainerNearlyEmpty",)
-    assert not descriptions[0].force_disabled_default
+    assert descriptions[0].entity_registry_enabled_default
 
 
 async def test_coffee_messages_keep_simultaneous_event_values(

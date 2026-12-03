@@ -197,7 +197,7 @@ async def test_hob_joined_extension_zones_kept_disabled(
     for item in descriptions:
         zone = item.key.split("_")[3]
         if zone in ("120", "340"):
-            assert item.force_disabled_default, item.key
+            assert not item.entity_registry_enabled_default, item.key
 
 
 async def test_hob_extension_zones_of_ex851lyv5e_not_created(
@@ -214,8 +214,8 @@ async def test_hob_extension_zones_of_ex851lyv5e_not_created(
     assert {item.key.split("_")[3] for item in descriptions} == {"100", "200", "300", "400"}
 
 
-def test_force_disabled_default_overrides_fork_default() -> None:
-    """Test the narrow exception to the fork's enabled-by-default policy."""
+def test_description_disables_entity_by_default() -> None:
+    """Test that a description can disable its entity by default."""
     appliance = MagicMock()
     appliance.info = {"deviceID": "test_device_id"}
     runtime_data = HCData(
@@ -228,7 +228,7 @@ def test_force_disabled_default_overrides_fork_default() -> None:
     entity = HCEntity(
         HCSensorEntityDescription(
             key="sensor_hob_zone_120_state",
-            force_disabled_default=True,
+            entity_registry_enabled_default=False,
         ),
         runtime_data,
     )
@@ -472,15 +472,15 @@ def test_setpoints_of_both_units_are_registered_and_enabled() -> None:
             celsius: MagicMock(available=celsius_available),
             fahrenheit: MagicMock(available=fahrenheit_available),
         }
-        assert generate_celsius(appliance).force_disabled_default is False
-        assert generate_fahrenheit(appliance).force_disabled_default is False
+        assert generate_celsius(appliance).entity_registry_enabled_default is True
+        assert generate_fahrenheit(appliance).entity_registry_enabled_default is True
         assert generate_fahrenheit(appliance).native_unit_of_measurement == (
             UnitOfTemperature.FAHRENHEIT
         )
 
     # Only one unit listed, as in the profile of the KG39NAICT
     appliance.entities = {celsius: MagicMock(available=False)}
-    assert generate_celsius(appliance).force_disabled_default is False
+    assert generate_celsius(appliance).entity_registry_enabled_default is True
     assert generate_fahrenheit(appliance) is None
 
 
@@ -495,14 +495,14 @@ def test_start_button_disabled_only_for_read_only_hob() -> None:
 
     appliance.info = {"type": "Hob"}
     active_program.access = Access.READ
-    assert generate_start_button(appliance).force_disabled_default
+    assert not generate_start_button(appliance).entity_registry_enabled_default
 
     active_program.access = Access.READ_WRITE
-    assert not generate_start_button(appliance).force_disabled_default
+    assert generate_start_button(appliance).entity_registry_enabled_default
 
     appliance.info = {"type": "Dishwasher"}
     active_program.access = Access.READ
-    assert not generate_start_button(appliance).force_disabled_default
+    assert generate_start_button(appliance).entity_registry_enabled_default
 
 
 PROGRAM = DeviceDescription(
@@ -679,7 +679,7 @@ async def test_internal_light_with_brightness(
     brightness = next(
         item for item in available["number"] if item.key == "number_light_internal_brightness"
     )
-    assert brightness.force_disabled_default
+    assert not brightness.entity_registry_enabled_default
 
     runtime_data = HCData(
         appliance=appliance,
@@ -732,7 +732,7 @@ async def test_internal_light_with_brightness_only(
     assert brightness == generate_internal_light_brightness(appliance)
     assert brightness.native_unit_of_measurement == PERCENTAGE
     assert brightness.mode is NumberMode.AUTO
-    assert not brightness.force_disabled_default
+    assert brightness.entity_registry_enabled_default
 
     runtime_data = HCData(
         appliance=appliance,
@@ -1193,10 +1193,10 @@ def test_favorite_trigger_sensors_disabled_by_default_for_hoods() -> None:
         "binary_sensor_favorite_001",
         "binary_sensor_favorite_002",
     ]
-    assert all(item.force_disabled_default for item in hood_descriptions)
+    assert not any(item.entity_registry_enabled_default for item in hood_descriptions)
 
     hob = SimpleNamespace(info={"type": "Hob"}, entities=entities)
-    assert not any(generate(hob).force_disabled_default for generate in generators)
+    assert all(generate(hob).entity_registry_enabled_default for generate in generators)
 
     empty = SimpleNamespace(info={"type": "Hood"}, entities={})
     assert all(generate(empty) is None for generate in generators)
@@ -1242,7 +1242,7 @@ def test_hood_filter_event_binary_sensors_disabled_by_default() -> None:
         assert description.device_class is BinarySensorDeviceClass.PROBLEM
         assert description.value_on == {"Present", "Confirmed"}
         assert description.value_off == {"Off"}
-        assert description.force_disabled_default is True
+        assert description.entity_registry_enabled_default is False
         assert description.entity_category is EntityCategory.DIAGNOSTIC
 
 
@@ -1567,7 +1567,9 @@ async def test_oven_profile_entities_disabled_by_default(
 
     binary = {item.key: item for item in entities["binary_sensor"]}
     assert set(binary) == {"binary_sensor_oven_alarm_clock_elapsed_001"}
-    assert binary["binary_sensor_oven_alarm_clock_elapsed_001"].force_disabled_default is False
+    assert (
+        binary["binary_sensor_oven_alarm_clock_elapsed_001"].entity_registry_enabled_default is True
+    )
 
     message = next(
         item for item in entities["event_sensor"] if item.key == "sensor_oven_message_001"
@@ -1575,15 +1577,15 @@ async def test_oven_profile_entities_disabled_by_default(
     assert len(message.entities) == len(OVEN_EVENT_UIDS)
     assert len(message.options) == len(OVEN_EVENT_UIDS) + 1
     assert message.options[-1] == "none"
-    assert message.force_disabled_default is False
+    assert message.entity_registry_enabled_default is True
 
     sensors = {item.key: item for item in entities["sensor"]}
     assert sensors["sensor_oven_program_name_001"].device_class is None
-    assert sensors["sensor_oven_program_name_001"].force_disabled_default is True
+    assert sensors["sensor_oven_program_name_001"].entity_registry_enabled_default is False
 
     weight = next(item for item in entities["number"] if item.key == "number_oven_weight")
     assert weight.device_class is NumberDeviceClass.WEIGHT
-    assert weight.force_disabled_default is True
+    assert weight.entity_registry_enabled_default is False
 
 
 async def test_oven_message_shows_most_urgent_event(
@@ -1852,7 +1854,7 @@ async def test_common_profile_additions_disabled_by_default(
         by_key = {item.key: item for item in entities[platform]}
         assert keys <= set(by_key), platform
         for key in keys:
-            assert by_key[key].force_disabled_default is True, key
+            assert by_key[key].entity_registry_enabled_default is False, key
 
 
 # UIDs and names from the SX63HX52BE profile.
@@ -1888,8 +1890,8 @@ async def test_smart_start_switches_disabled_by_default(
     smart_start = by_key["switch_smart_start"]
     assert auto.entity_category is EntityCategory.CONFIG
     assert smart_start.entity_category is None
-    assert auto.force_disabled_default is True
-    assert smart_start.force_disabled_default is True
+    assert auto.entity_registry_enabled_default is False
+    assert smart_start.entity_registry_enabled_default is False
 
 
 _EVENT_ENUM = {"0": "Off", "1": "Present", "2": "Confirmed"}
@@ -2036,7 +2038,7 @@ async def test_fridge_ice_maker_and_display_lock_switches(
     assert sorted(switches) == ["switch_auto_display_lock", "switch_ice_maker_1"]
     assert switches["switch_ice_maker_1"].entity == f"{common}IceMaker.001.Enabled"
     assert switches["switch_auto_display_lock"].entity_category is EntityCategory.CONFIG
-    assert not any(item.force_disabled_default for item in switches.values())
+    assert all(item.entity_registry_enabled_default for item in switches.values())
 
 
 async def test_allow_backend_connection_switch(
@@ -2054,7 +2056,7 @@ async def test_allow_backend_connection_switch(
     )
     assert switch.entity == "BSH.Common.Setting.AllowBackendConnection"
     assert switch.entity_category is EntityCategory.CONFIG
-    assert switch.force_disabled_default
+    assert not switch.entity_registry_enabled_default
 
 
 async def test_acknowledge_event_button_oven(
@@ -2079,7 +2081,7 @@ async def test_acknowledge_event_button_oven(
     button = next(item for item in entities["button"] if item.key == "button_acknowledge_event")
     assert button.entity == "BSH.Common.Command.AcknowledgeEvent"
     assert button.press_value is None
-    assert button.force_disabled_default
+    assert not button.entity_registry_enabled_default
 
 
 async def test_acknowledge_event_button_not_created_for_coffeemaker(
@@ -2259,8 +2261,8 @@ def test_laundry_light_settings_only_create_lights() -> None:
 
     assert {"switch_door_light_ring", "switch_drum_light"}.isdisjoint(switches)
     assert {"light_door_ring", "light_drum_light"} <= lights
-    assert all(
-        item.force_disabled_default
+    assert not any(
+        item.entity_registry_enabled_default
         for item in LAUNDRY_ENTITY_DESCRIPTIONS["light"]
         if not callable(item)
     )
@@ -2292,8 +2294,8 @@ async def test_pause_resume_buttons_off_by_default_on_coffeemaker(
         item.key: item for item in entity_descriptions.get_available_entities(appliance)["button"]
     }
 
-    assert buttons["button_pause_program"].force_disabled_default
-    assert buttons["button_resume_program"].force_disabled_default
+    assert not buttons["button_pause_program"].entity_registry_enabled_default
+    assert not buttons["button_resume_program"].entity_registry_enabled_default
 
 
 async def test_pause_resume_buttons_enabled_by_default_on_dishwasher(
@@ -2322,5 +2324,5 @@ async def test_pause_resume_buttons_enabled_by_default_on_dishwasher(
         item.key: item for item in entity_descriptions.get_available_entities(appliance)["button"]
     }
 
-    assert not buttons["button_pause_program"].force_disabled_default
-    assert not buttons["button_resume_program"].force_disabled_default
+    assert buttons["button_pause_program"].entity_registry_enabled_default
+    assert buttons["button_resume_program"].entity_registry_enabled_default

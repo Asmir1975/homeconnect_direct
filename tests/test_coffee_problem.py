@@ -87,7 +87,7 @@ async def test_problem_sensor_reacts_to_serious_events_only(
         PREFIX + "EmptyDripTrayRemoveContainer",
         PREFIX + "HeaterError",
     )
-    assert not description.force_disabled_default
+    assert description.entity_registry_enabled_default
     sensor = HCBinarySensor(description, runtime)
     assert not sensor.is_on
     for name in ("DripTrayFull", "SpecialRinsing"):

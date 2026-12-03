@@ -60,7 +60,7 @@ async def test_every_coffeemaker_keeps_active_box_and_gets_one_quantity_select(
         ]
         numbers = [item for item in available["number"] if item.key == "number_fill_quantity"]
         assert len(numbers) == 1
-        assert not numbers[0].force_disabled_default
+        assert numbers[0].entity_registry_enabled_default
 
     unknown = json.loads(json.dumps(eq700_description))
     unknown["program"] = [x for x in unknown["program"] if x["name"].endswith("Beverage.Ristretto")]

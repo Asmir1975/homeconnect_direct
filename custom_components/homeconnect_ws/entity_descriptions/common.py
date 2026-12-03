@@ -96,7 +96,7 @@ def generate_start_button(appliance: HomeAppliance) -> EntityDescriptions:
                 ),
                 *appliance.programs,
             ],
-            force_disabled_default=(
+            entity_registry_enabled_default=not (
                 appliance.info.get("type") == "Hob"
                 and active_program is not None
                 and active_program.access == Access.READ
@@ -148,8 +148,6 @@ def generate_power_switch(appliance: HomeAppliance) -> EntityDescriptions:
                 entity="BSH.Common.Setting.PowerState",
                 options=[value.lower() for value in settable_states],
                 has_state_translation=True,
-                # more then two power states
-                entity_registry_enabled_default=len(settable_states) > 2,
             )
         ]
     return entity_descriptions
@@ -190,7 +188,7 @@ def generate_acknowledge_event_button(appliance: HomeAppliance) -> HCButtonEntit
         key="button_acknowledge_event",
         entity="BSH.Common.Command.AcknowledgeEvent",
         press_value=None,
-        force_disabled_default=True,
+        entity_registry_enabled_default=False,
     )
 
 
@@ -209,7 +207,7 @@ def generate_reject_event_button(appliance: HomeAppliance) -> HCButtonEntityDesc
         key="button_reject_event",
         entity="BSH.Common.Command.RejectEvent",
         press_value=None,
-        force_disabled_default=True,
+        entity_registry_enabled_default=False,
     )
 
 
@@ -228,7 +226,8 @@ def _program_control_button(
         return HCButtonEntityDescription(
             key=key,
             entity=entity,
-            force_disabled_default=appliance.info.get("type") in _PROGRAM_CONTROL_DISABLED_TYPES,
+            entity_registry_enabled_default=appliance.info.get("type")
+            not in _PROGRAM_CONTROL_DISABLED_TYPES,
         )
 
     return generate
@@ -301,7 +300,7 @@ def generate_program_aborted_binary_sensor(
         entity="BSH.Common.Event.ProgramAborted",
         entity_category=EntityCategory.DIAGNOSTIC,
         device_class=BinarySensorDeviceClass.PROBLEM,
-        force_disabled_default=True,
+        entity_registry_enabled_default=False,
         value_on={"Present", "Confirmed"},
         value_off={"Off"},
     )
@@ -320,7 +319,7 @@ def generate_low_water_pressure_binary_sensor(
         key="binary_sensor_low_water_pressure",
         device_class=BinarySensorDeviceClass.PROBLEM,
         entity="BSH.Common.Event.LowWaterPressure",
-        force_disabled_default=True,
+        entity_registry_enabled_default=False,
         value_on={"Present"},
         value_off={"Off", "Confirmed"},
         entity_category=EntityCategory.DIAGNOSTIC,
@@ -398,7 +397,6 @@ def generate_wifi(appliance: HomeAppliance) -> EntityDescriptions:
             device_class=SensorDeviceClass.SIGNAL_STRENGTH,
             native_unit_of_measurement=SIGNAL_STRENGTH_DECIBELS_MILLIWATT,
             entity_category=EntityCategory.DIAGNOSTIC,
-            entity_registry_enabled_default=False,
         )
     return None
 
@@ -413,7 +411,6 @@ def generate_wifi_status_sensor(appliance: HomeAppliance) -> HCSensorEntityDescr
         device_class=SensorDeviceClass.SIGNAL_STRENGTH,
         native_unit_of_measurement=SIGNAL_STRENGTH_DECIBELS_MILLIWATT,
         entity_category=EntityCategory.DIAGNOSTIC,
-        entity_registry_enabled_default=False,
     )
 
 
@@ -568,7 +565,7 @@ def _generate_favorite_trigger(
             value_on={"Present", "Confirmed"},
             value_off={"Off"},
             # A hood tested locally never sent this event on a button press.
-            force_disabled_default=appliance.info.get("type") == "Hood",
+            entity_registry_enabled_default=appliance.info.get("type") != "Hood",
         )
 
     return generate
@@ -591,26 +588,26 @@ COMMON_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
         HCButtonEntityDescription(
             key="button_stop_watch_start_pause_resume",
             entity="BSH.Common.Command.StopWatchStartPauseResume",
-            force_disabled_default=True,
+            entity_registry_enabled_default=False,
         ),
         HCButtonEntityDescription(
             key="button_stop_watch_reset",
             entity="BSH.Common.Command.StopWatchReset",
-            force_disabled_default=True,
+            entity_registry_enabled_default=False,
         ),
     ],
     "binary_sensor": [
         HCBinarySensorEntityDescription(
             key="binary_sensor_remaining_time_auto_counting",
             entity="BSH.Common.Option.RemainingProgramTime.AutoCounting",
-            force_disabled_default=True,
+            entity_registry_enabled_default=False,
         ),
         generate_door_state_binary_sensor,
         HCBinarySensorEntityDescription(
             key="binary_sensor_aqua_stop",
             device_class=BinarySensorDeviceClass.PROBLEM,
             entity="BSH.Common.Event.AquaStopOccured",
-            force_disabled_default=True,
+            entity_registry_enabled_default=False,
             value_on={"Present"},
             value_off={"Off", "Confirmed"},
             entity_category=EntityCategory.DIAGNOSTIC,
@@ -619,19 +616,19 @@ COMMON_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
         HCBinarySensorEntityDescription(
             key="binary_remote_start_allowed",
             entity="BSH.Common.Status.RemoteControlStartAllowed",
-            force_disabled_default=True,
+            entity_registry_enabled_default=False,
             entity_category=EntityCategory.DIAGNOSTIC,
         ),
         HCBinarySensorEntityDescription(
             key="binary_local_control_active",
             entity="BSH.Common.Status.LocalControlActive",
-            force_disabled_default=True,
+            entity_registry_enabled_default=False,
             entity_category=EntityCategory.DIAGNOSTIC,
         ),
         HCBinarySensorEntityDescription(
             key="binary_remote_control_active",
             entity="BSH.Common.Status.RemoteControlActive",
-            force_disabled_default=True,
+            entity_registry_enabled_default=False,
             entity_category=EntityCategory.DIAGNOSTIC,
         ),
         generate_program_aborted_binary_sensor,
@@ -657,7 +654,6 @@ COMMON_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             key="select_remote_control_level",
             entity="BSH.Common.Setting.RemoteControlLevel",
             entity_category=EntityCategory.CONFIG,
-            entity_registry_enabled_default=False,
             has_state_translation=True,
         ),
         # cleanup: duplicate select_remote_control_level entry removed
@@ -670,7 +666,7 @@ COMMON_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             entity="BSH.Common.Status.StopWatchState",
             device_class=SensorDeviceClass.ENUM,
             has_state_translation=True,
-            force_disabled_default=True,
+            entity_registry_enabled_default=False,
         ),
         generate_remaining_program_time,
         generate_elapsed_program_time,
@@ -699,7 +695,7 @@ COMMON_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             device_class=SensorDeviceClass.DURATION,
             native_unit_of_measurement=UnitOfTime.SECONDS,
             suggested_unit_of_measurement=UnitOfTime.HOURS,
-            force_disabled_default=True,
+            entity_registry_enabled_default=False,
         ),
         HCSensorEntityDescription(
             key="sensor_finish_in",
@@ -707,13 +703,12 @@ COMMON_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             device_class=SensorDeviceClass.DURATION,
             native_unit_of_measurement=UnitOfTime.SECONDS,
             suggested_unit_of_measurement=UnitOfTime.HOURS,
-            force_disabled_default=True,
+            entity_registry_enabled_default=False,
         ),
         HCSensorEntityDescription(
             key="sensor_count_started",
             entity="BSH.Common.Status.Program.All.Count.Started",
             entity_category=EntityCategory.DIAGNOSTIC,
-            entity_registry_enabled_default=False,
             state_class=SensorStateClass.TOTAL_INCREASING,
             extra_attributes=[
                 {
@@ -736,7 +731,6 @@ COMMON_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             key="sensor_count_completed",
             entity="BSH.Common.Status.Program.All.Count.Completed",
             entity_category=EntityCategory.DIAGNOSTIC,
-            entity_registry_enabled_default=False,
             state_class=SensorStateClass.TOTAL_INCREASING,
         ),
         HCSensorEntityDescription(
@@ -744,7 +738,6 @@ COMMON_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             entity="BSH.Common.Status.ProgramRunDetail.EndTrigger",
             device_class=SensorDeviceClass.ENUM,
             entity_category=EntityCategory.DIAGNOSTIC,
-            entity_registry_enabled_default=False,
             has_state_translation=True,
         ),
         HCSensorEntityDescription(
@@ -771,27 +764,27 @@ COMMON_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             entity="BSH.Common.Setting.AllowBackendConnection",
             device_class=SwitchDeviceClass.SWITCH,
             entity_category=EntityCategory.CONFIG,
-            force_disabled_default=True,
+            entity_registry_enabled_default=False,
         ),
         HCSwitchEntityDescription(
             key="switch_synchronize_with_time_server",
             entity="BSH.Common.Setting.SynchronizeWithTimeServer",
             device_class=SwitchDeviceClass.SWITCH,
             entity_category=EntityCategory.CONFIG,
-            force_disabled_default=True,
+            entity_registry_enabled_default=False,
         ),
         HCSwitchEntityDescription(
             key="switch_auto_smart_start",
             entity="BSH.Common.Setting.SmartEnergyService.AutoSmartStartEnabled",
             device_class=SwitchDeviceClass.SWITCH,
             entity_category=EntityCategory.CONFIG,
-            force_disabled_default=True,
+            entity_registry_enabled_default=False,
         ),
         HCSwitchEntityDescription(
             key="switch_smart_start",
             entity="BSH.Common.Option.SmartEnergyService.SmartStartEnabled",
             device_class=SwitchDeviceClass.SWITCH,
-            force_disabled_default=True,
+            entity_registry_enabled_default=False,
         ),
     ],
     "number": [
@@ -832,7 +825,7 @@ COMMON_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
         HCSensorEntityDescription(
             key="sensor_host",
             entity_category=EntityCategory.DIAGNOSTIC,
-            force_disabled_default=True,
+            entity_registry_enabled_default=False,
         ),
     ],
     "dynamic": [generate_power_switch, generate_program],

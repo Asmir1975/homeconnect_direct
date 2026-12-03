@@ -30,7 +30,7 @@ async def _button(mock_homeconnect_appliance: MockApplianceType) -> tuple[HCButt
     appliance.info = {"deviceID": "test_device_id", "type": "Oven"}
     available = get_available_entities(appliance)
     description = next(i for i in available["button"] if i.key == "button_reject_event")
-    assert description.force_disabled_default
+    assert not description.entity_registry_enabled_default
     runtime_data = HCData(
         appliance=appliance,
         device_info=MagicMock(),
