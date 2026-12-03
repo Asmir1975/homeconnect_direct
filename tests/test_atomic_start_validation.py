@@ -186,16 +186,20 @@ def _unique_pairs(pairs: list[tuple[str, object]]) -> dict:
     return result
 
 
-def test_start_program_with_options_translated() -> None:
-    """The action and its fields are translated in en, de and it."""
+def test_explicit_program_action_translated() -> None:
+    """The explicit actions, fields, and selection error are translated in en, de and it."""
     translations = Path(__file__).parents[1] / "custom_components/homeconnect_ws/translations"
     for language in ("en", "de", "it"):
         path = translations / f"{language}.json"
         data = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=_unique_pairs)
-        service = data["services"]["start_program_with_options"]
-        assert service["name"], path.name
-        assert service["description"], path.name
-        assert set(service["fields"]) == {"device_id", "program", "options"}, path.name
-        for field in service["fields"].values():
-            assert field["name"], path.name
-            assert field["description"], path.name
+        for action in ("start_program_with_options", "select_program_with_options"):
+            service = data["services"][action]
+            assert service["name"], path.name
+            assert service["description"], path.name
+            assert set(service["fields"]) == {"device_id", "program", "options"}, path.name
+            for field in service["fields"].values():
+                assert field["name"], path.name
+                assert field["description"], path.name
+        error = data["exceptions"]["select_program_error"]["message"]
+        assert "{code}" in error, path.name
+        assert "{resource}" in error, path.name

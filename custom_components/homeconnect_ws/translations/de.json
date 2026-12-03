@@ -5702,6 +5702,24 @@
     }
   },
   "services": {
+    "select_program_with_options": {
+      "name": "Programm mit Optionen auswählen",
+      "description": "Wählt ein Programm in einer lokalen Anfrage mit genau den angegebenen Optionen aus. Manche Geräte verlangen eine Bestätigung am Bedienfeld. Prüfe nach einer Zeitüberschreitung den Gerätezustand.",
+      "fields": {
+        "device_id": {
+          "name": "Gerät",
+          "description": "Gerät"
+        },
+        "program": {
+          "name": "Programm",
+          "description": "Vollständiger Programmschlüssel aus dem Gerätekatalog."
+        },
+        "options": {
+          "name": "Optionen",
+          "description": "Gib alle für diese Auswahl erforderlichen Optionen mit vollständigem Optionsschlüssel und Wert an. Verwende Sekunden für Zeitangaben und eine leere Zuordnung, wenn keine Optionen erforderlich sind."
+        }
+      }
+    },
     "start_program_with_options": {
       "name": "Programm mit Optionen starten",
       "description": "Startet ein Programm mit expliziten Optionen in einer lokalen Anfrage, ohne automatische Wiederholungen.",
@@ -5785,6 +5803,9 @@
     },
     "finish_in_not_writable": {
       "message": "Gerät hat kein Schreibfenster für 'Fertig in' rechtzeitig geöffnet - bitte erneut versuchen"
+    },
+    "select_program_error": {
+      "message": "Fehler {code} bei der Programmauswahl, Ressource {resource}"
     },
     "start_program_error": {
       "message": "Fehler {code} beim Starten des Programms, Ressource {resource}"

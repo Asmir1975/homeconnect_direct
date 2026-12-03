@@ -38,6 +38,32 @@ start_program_with_options:
       selector:
         object:
 
+select_program_with_options:
+  name: Select program with options
+  description: >-
+    Send one local program selection with exactly the supplied options.
+    Some appliances require confirmation on the panel. Check the appliance after a timeout.
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: homeconnect_ws
+    program:
+      name: Program key
+      description: Full program key from the appliance description.
+      required: true
+      selector:
+        text:
+    options:
+      name: Program options
+      description: >-
+        Supply all options required for this selection as full option keys and values.
+        Use seconds for durations and an empty mapping if no options are needed.
+      required: true
+      selector:
+        object:
+
 set_start_in:
   fields:
     device_id:

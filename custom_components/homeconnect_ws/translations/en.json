@@ -5702,6 +5702,24 @@
     }
   },
   "services": {
+    "select_program_with_options": {
+      "name": "Select program with options",
+      "description": "Select a program in one local request with exactly the supplied options. Some appliances require confirmation on the panel. Check the appliance after a timeout.",
+      "fields": {
+        "device_id": {
+          "name": "Appliance",
+          "description": "Appliance"
+        },
+        "program": {
+          "name": "Program",
+          "description": "Full program key from the appliance catalog."
+        },
+        "options": {
+          "name": "Options",
+          "description": "Supply all options required for this selection as full option keys and values. Use seconds for durations and an empty mapping if no options are needed."
+        }
+      }
+    },
     "start_program_with_options": {
       "name": "Start program with options",
       "description": "Start a program with explicit options in one local request, without automatic retries.",
@@ -5785,6 +5803,9 @@
     },
     "finish_in_not_writable": {
       "message": "Appliance did not open a writable window for 'Finish in' in time - try again"
+    },
+    "select_program_error": {
+      "message": "Error {code} selecting program, resource {resource}"
     },
     "start_program_error": {
       "message": "Error {code} starting program, resource {resource}"
