@@ -43,6 +43,7 @@ select_program_with_options:
   description: >-
     Send one local program selection with exactly the supplied options.
     Some appliances require confirmation on the panel. Check the appliance after a timeout.
+    Success only means the appliance accepted the request, not that it was confirmed.
   fields:
     device_id:
       required: true

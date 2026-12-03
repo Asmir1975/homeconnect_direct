@@ -5704,7 +5704,7 @@
   "services": {
     "select_program_with_options": {
       "name": "Select program with options",
-      "description": "Select a program in one local request with exactly the supplied options. Some appliances require confirmation on the panel. Check the appliance after a timeout.",
+      "description": "Select a program in one local request with exactly the supplied options. Some appliances require confirmation on the panel. Check the appliance after a timeout. Success only means the appliance accepted the request, not that it was confirmed.",
       "fields": {
         "device_id": {
           "name": "Appliance",
