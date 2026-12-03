@@ -4943,6 +4943,7 @@
           "rpm1600": "RPM1600",
           "auto": "Auto",
           "max": "Max",
+          "rinsehold": "Spülstopp",
           "ullow": "UlNiedrig",
           "rpm400": "RPM400",
           "rpm600": "RPM600",
@@ -4971,6 +4972,8 @@
           "coffee": "Kaffee",
           "cosmetics": "Kosmetik",
           "redwine": "Rotwein",
+          "ketchup": "Ketchup",
+          "blueberry": "Heidelbeere",
           "chocolate": "Schokolade"
         }
       },
@@ -5679,6 +5682,12 @@
       }
     },
     "light": {
+      "light_door_ring": {
+        "name": "Tür Ringlicht"
+      },
+      "light_drum_light": {
+        "name": "Trommellicht"
+      },
       "light_internal": {
         "name": "Innenbeleuchtung"
       },

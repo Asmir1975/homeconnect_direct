@@ -4835,6 +4835,7 @@
           "rpm1600": "RPM1600",
           "auto": "Auto",
           "max": "Max",
+          "rinsehold": "Rinse Hold",
           "ullow": "UlLow",
           "rpm400": "RPM400",
           "rpm600": "RPM600",
@@ -4863,6 +4864,8 @@
           "coffee": "Coffee",
           "cosmetics": "Cosmetics",
           "redwine": "Red Wine",
+          "ketchup": "Ketchup",
+          "blueberry": "Blueberry",
           "chocolate": "Chocolate"
         }
       },
@@ -5679,6 +5682,12 @@
       }
     },
     "light": {
+      "light_door_ring": {
+        "name": "Door Ring light"
+      },
+      "light_drum_light": {
+        "name": "Drum light"
+      },
       "light_internal": {
         "name": "Internal Light"
       },
