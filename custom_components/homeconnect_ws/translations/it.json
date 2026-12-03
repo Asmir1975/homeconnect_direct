@@ -67,7 +67,7 @@
   "services": {
     "select_program_with_options": {
       "name": "Seleziona programma con opzioni",
-      "description": "Seleziona un programma con una sola richiesta locale usando esattamente le opzioni indicate. Alcuni apparecchi richiedono conferma sul pannello. In caso di timeout, verifica lo stato dell’apparecchio.",
+      "description": "Seleziona un programma con una sola richiesta locale usando esattamente le opzioni indicate. Alcuni apparecchi richiedono conferma sul pannello. In caso di timeout, verifica lo stato dell’apparecchio. Il successo indica solo che l’apparecchio ha accettato la richiesta, non che sia stata confermata.",
       "fields": {
         "device_id": {
           "name": "Elettrodomestico",

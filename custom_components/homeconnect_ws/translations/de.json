@@ -5704,7 +5704,7 @@
   "services": {
     "select_program_with_options": {
       "name": "Programm mit Optionen auswählen",
-      "description": "Wählt ein Programm in einer lokalen Anfrage mit genau den angegebenen Optionen aus. Manche Geräte verlangen eine Bestätigung am Bedienfeld. Prüfe nach einer Zeitüberschreitung den Gerätezustand.",
+      "description": "Wählt ein Programm in einer lokalen Anfrage mit genau den angegebenen Optionen aus. Manche Geräte verlangen eine Bestätigung am Bedienfeld. Prüfe nach einer Zeitüberschreitung den Gerätezustand. Erfolg heißt nur, dass das Gerät die Anfrage angenommen hat, nicht, dass sie bestätigt wurde.",
       "fields": {
         "device_id": {
           "name": "Gerät",
