@@ -13,6 +13,7 @@ from homeassistant.helpers.service import async_extract_config_entry_ids
 from homeconnect_websocket.entities import (
     Access,
     EventHandling,
+    Execution,
     Option,
     SelectedProgram,
     Setting,
@@ -448,6 +449,8 @@ def _validate_value(
     value: str | float | bool,  # noqa: FBT001 - this is an option value, not a flag
     definition: dict,
     enumeration: dict | None,
+    *,
+    strict_catalog: bool,
 ) -> str | int | float | bool:
     """Validate and encode one explicit option value."""
     if enumeration:
@@ -459,8 +462,8 @@ def _validate_value(
     else:
         types = {"Boolean": (bool,), "Integer": (int,), "String": (str,), "Float": (int, float)}
         kind = definition.get("protocolType")
-        if kind in types and type(value) not in types[kind]:
-            _invalid(f"Invalid {kind} value for option: {name}")
+        if (strict_catalog or kind in types) and type(value) not in types.get(kind, ()):
+            _invalid(f"Invalid {kind or 'untyped'} value for option: {name}")
     if type(value) in (int, float):
         if not math.isfinite(value):
             _invalid(f"Finite number required for option: {name}")
@@ -471,11 +474,20 @@ def _validate_value(
         if maximum is not None and value > maximum:
             _invalid(f"Value above maximum for option: {name}")
         step = _numeric_bound(definition, "stepSize", name)
+        if strict_catalog and step is not None and step <= 0:
+            _invalid(f"Invalid catalog stepSize for option: {name}")
         if step is not None and step > 0:
             offset = (value - (minimum or 0)) / step
-            if not math.isclose(offset, round(offset), abs_tol=1e-8):
+            if not math.isfinite(offset) or not math.isclose(offset, round(offset), abs_tol=1e-8):
                 _invalid(f"Value does not match step for option: {name}")
     return value
+
+
+def _available_program(appliance: HomeAppliance, program_key: str) -> Program:
+    program = appliance.programs.get(program_key)
+    if program is None or not program.available:
+        _invalid(f"Program is unknown or unavailable: {program_key}")
+    return program
 
 
 def prepare_program_start(
@@ -491,33 +503,83 @@ def prepare_program_start(
     program's context-dependent access flags. The appliance remains authoritative
     for additional dynamic constraints when receiving the single start request.
     """
-    program = appliance.programs.get(program_key)
-    if program is None or not program.available:
-        _invalid(f"Program is unknown or unavailable: {program_key}")
+    program = _available_program(appliance, program_key)
     if program.execution not in ("startonly", "selectandstart"):
         _invalid(f"Program does not support start: {program_key}")
 
+    return program, encode_program_options(appliance, description, program, requested_options)
+
+
+def encode_program_options(
+    appliance: HomeAppliance,
+    description: DeviceDescription,
+    program: Program,
+    requested_options: dict[str, str | int | float | bool],
+    *,
+    strict_catalog: bool = False,
+) -> dict[int, str | int | float | bool]:
+    """
+    Encode explicit options using the target program's membership and permissions.
+
+    Keep strict_catalog=False for start_program_with_options so existing start
+    behavior is unchanged; select_program_with_options enables strict_catalog to
+    require complete option definitions, types, and positive step sizes.
+    """
     program_description = next(
-        (item for item in description.get("program", []) if item["uid"] == program.uid),
+        (item for item in (description.get("program") or ()) if item.get("uid") == program.uid),
         None,
     )
     if program_description is None:
         _invalid("Target program description is missing")
 
-    members = {item["refUID"]: item for item in program_description.get("options", [])}
-    definitions = {item["uid"]: item for item in description.get("option", [])}
+    members = {item.get("refUID"): item for item in (program_description.get("options") or ())}
+    definitions = {item.get("uid"): item for item in (description.get("option") or ())}
     result = {}
     for name, value in requested_options.items():
         option = appliance.options.get(name)
         member = members.get(option.uid) if option is not None else None
         if member is None:
             _invalid(f"Option does not belong to target program: {name}")
+        if strict_catalog and option.uid not in definitions:
+            _invalid(f"Option description is missing: {name}")
         definition = {**definitions.get(option.uid, {}), **member}
-        if not definition.get("available", True) or definition.get("access") not in (
-            "readwrite",
-            "writeonly",
-        ):
+        access = definition.get("access")
+        if strict_catalog:
+            access = str(access).lower()
+        if not definition.get("available", True) or access not in _WRITABLE_ACCESS:
             _invalid(f"Option is not writable for target program: {name}")
 
-        result[option.uid] = _validate_value(name, value, definition, option.enum)
-    return program, result
+        result[option.uid] = _validate_value(
+            name, value, definition, option.enum, strict_catalog=strict_catalog
+        )
+    return result
+
+
+def prepare_program_selection(
+    runtime_data: HCData, program_key: str, requested_options: dict[str, str | int | float | bool]
+) -> tuple[Program, dict[int, str | int | float | bool]]:
+    """Resolve an explicit selection against the target program and the live selector."""
+    appliance = runtime_data.appliance
+    description = runtime_data.coordinator.config_entry.data.get(CONF_DESCRIPTION)
+    if not isinstance(description, dict):
+        _invalid("Appliance description is missing")
+    program = _available_program(appliance, program_key)
+    if program.execution not in (Execution.SELECT_ONLY, Execution.SELECT_AND_START):
+        _invalid(f"Program does not support selection: {program_key}")
+
+    root = description.get("selectedProgram")
+    if not isinstance(root, dict):
+        _invalid("Program selector description is missing")
+    selector = appliance.entities.get(root.get("name", "BSH.Common.Root.SelectedProgram"))
+    if (
+        not isinstance(selector, SelectedProgram)
+        or selector.available is not True
+        or str(selector.access).lower() not in _WRITABLE_ACCESS
+    ):
+        _invalid("The appliance is not accepting program selections")
+    options = encode_program_options(
+        appliance, description, program, requested_options, strict_catalog=True
+    )
+    if _oven_with_full_option_set(runtime_data):
+        options = {uid: _whole_number(value) for uid, value in options.items()}
+    return program, options

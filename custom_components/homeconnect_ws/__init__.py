@@ -9,9 +9,9 @@ from functools import partial
 from typing import TYPE_CHECKING, Never
 
 import voluptuous as vol
-from homeassistant.config_entries import ConfigEntry
+from homeassistant.config_entries import ConfigEntry, ConfigEntryState
 from homeassistant.const import CONF_DESCRIPTION, EVENT_HOMEASSISTANT_STOP
-from homeassistant.exceptions import ServiceValidationError
+from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 from homeassistant.helpers.device_registry import (
     CONNECTION_NETWORK_MAC,
     DeviceInfo,
@@ -20,6 +20,7 @@ from homeassistant.helpers.device_registry import (
 from homeassistant.util.hass_dict import HassKey
 from homeconnect_websocket import CodeResponsError, Entity
 from homeconnect_websocket.entities import Access
+from homeconnect_websocket.errors import DisconnectedError, NotConnectedError
 from homeconnect_websocket.message import Action
 from homeconnect_websocket.message import Message as HC_Message
 
@@ -32,7 +33,12 @@ from .const import (
 )
 from .coordinator import HomeConnectCoordinator
 from .entity_descriptions import get_available_entities
-from .helpers import error_decorator, get_config_entry_from_call, prepare_program_start
+from .helpers import (
+    error_decorator,
+    get_config_entry_from_call,
+    prepare_program_selection,
+    prepare_program_start,
+)
 
 if TYPE_CHECKING:
     from homeassistant.core import Event, HomeAssistant, ServiceCall, ServiceResponse
@@ -249,18 +255,25 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
             appliance, finish_in_entity, _duration_to_seconds(call.data["finish_in"])
         )
 
+    explicit_program_schema = vol.Schema(
+        {
+            vol.Required("device_id"): str,
+            vol.Required("program"): str,
+            vol.Required("options"): {str: vol.Any(str, int, float, bool)},
+        }
+    )
     hass.services.async_register(DOMAIN, "start_program", handle_start_program)
     hass.services.async_register(
         DOMAIN,
         "start_program_with_options",
         partial(_handle_start_program_with_options, hass),
-        schema=vol.Schema(
-            {
-                vol.Required("device_id"): str,
-                vol.Required("program"): str,
-                vol.Required("options"): {str: vol.Any(str, int, float, bool)},
-            }
-        ),
+        schema=explicit_program_schema,
+    )
+    hass.services.async_register(
+        DOMAIN,
+        "select_program_with_options",
+        partial(_handle_select_program_with_options, hass),
+        schema=explicit_program_schema,
     )
     hass.services.async_register(DOMAIN, "set_start_in", handle_set_start_in)
     hass.services.async_register(DOMAIN, "set_finish_in", handle_set_finish_in)
@@ -287,6 +300,33 @@ async def _handle_start_program_with_options(
         await program.start(options, override_options=True)
     except CodeResponsError as exc:
         _raise_start_error(exc)
+
+
+@error_decorator
+async def _handle_select_program_with_options(hass: HomeAssistant, call: ServiceCall) -> None:
+    """Send one explicit selection through the target appliance's local session."""
+    entry = await get_config_entry_from_call(hass, call)
+    if (
+        entry.state is not ConfigEntryState.LOADED
+        or not entry.runtime_data.appliance.session.connected
+    ):
+        raise NotConnectedError
+    try:
+        program, options = prepare_program_selection(
+            entry.runtime_data, call.data["program"], call.data["options"]
+        )
+    except ValueError as exc:
+        raise ServiceValidationError(str(exc)) from exc
+    try:
+        await program.select(options, override_options=True)
+    except CodeResponsError as exc:
+        raise HomeAssistantError(
+            translation_domain=DOMAIN,
+            translation_key="select_program_error",
+            translation_placeholders={"code": str(exc.code), "resource": exc.resource},
+        ) from exc
+    except (DisconnectedError, ConnectionError) as exc:
+        raise NotConnectedError from exc
 
 
 async def async_setup_entry(

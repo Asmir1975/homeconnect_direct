@@ -59,7 +59,30 @@
       "download_failed": "Download del profilo non riuscito: {error}"
     }
   },
+  "exceptions": {
+    "select_program_error": {
+      "message": "Errore {code} durante la selezione del programma, risorsa {resource}"
+    }
+  },
   "services": {
+    "select_program_with_options": {
+      "name": "Seleziona programma con opzioni",
+      "description": "Seleziona un programma con una sola richiesta locale usando esattamente le opzioni indicate. Alcuni apparecchi richiedono conferma sul pannello. In caso di timeout, verifica lo stato dell’apparecchio.",
+      "fields": {
+        "device_id": {
+          "name": "Elettrodomestico",
+          "description": "Elettrodomestico"
+        },
+        "program": {
+          "name": "Programma",
+          "description": "Chiave completa del programma nel catalogo dell’apparecchio."
+        },
+        "options": {
+          "name": "Opzioni",
+          "description": "Indica tutte le opzioni richieste per la selezione con chiavi complete e valori. Usa i secondi per le durate e una mappa vuota se non sono necessarie opzioni."
+        }
+      }
+    },
     "start_program_with_options": {
       "name": "Avvia programma con opzioni",
       "description": "Avvia un programma con opzioni esplicite in una sola richiesta locale, senza tentativi automatici.",
