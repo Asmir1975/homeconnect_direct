@@ -44,4 +44,4 @@ async def test_cavity_level_and_selector_are_enum_sensors(
     sensors = {item.key: item for item in get_available_entities(appliance)["sensor"]}
     for key in ("sensor_oven_cavity_level_001", "sensor_oven_cavity_selector_001"):
         assert sensors[key].device_class is SensorDeviceClass.ENUM
-        assert sensors[key].force_disabled_default
+        assert not sensors[key].entity_registry_enabled_default

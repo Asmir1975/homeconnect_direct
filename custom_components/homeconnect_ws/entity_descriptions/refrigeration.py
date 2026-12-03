@@ -67,7 +67,7 @@ def generate_internal_light_brightness(
         mode=NumberMode.AUTO,
         step=1,
         entity_category=EntityCategory.CONFIG,
-        force_disabled_default=power in appliance.entities,
+        entity_registry_enabled_default=power not in appliance.entities,
     )
 
 
@@ -107,7 +107,6 @@ REFRIGERATION_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
         HCBinarySensorEntityDescription(
             key="binary_sensor_chiller_common_door_state",
             entity="Refrigeration.Common.Status.Door.ChillerCommon",
-            entity_registry_enabled_default=False,
             value_on={"Open"},
             value_off={"Closed"},
         ),
@@ -126,7 +125,6 @@ REFRIGERATION_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
         HCBinarySensorEntityDescription(
             key="binary_sensor_chiller_common_door_state",
             entity="Refrigeration.FridgeFreezer.Status.ChillerCommon",
-            entity_registry_enabled_default=False,
             value_on={"Open"},
             value_off={"Closed"},
         ),
@@ -147,7 +145,6 @@ REFRIGERATION_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             entity="Refrigeration.FridgeFreezer.Event.DoorAlarmChillerCommon",
             entity_category=EntityCategory.DIAGNOSTIC,
             device_class=BinarySensorDeviceClass.PROBLEM,
-            entity_registry_enabled_default=False,
             value_on={"Present", "Confirmed"},
             value_off={"Off"},
         ),
@@ -172,7 +169,6 @@ REFRIGERATION_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             entity="Refrigeration.Common.Event.Door.AlarmChillerCommon",
             entity_category=EntityCategory.DIAGNOSTIC,
             device_class=BinarySensorDeviceClass.PROBLEM,
-            entity_registry_enabled_default=False,
             value_on={"Present", "Confirmed"},
             value_off={"Off"},
         ),
@@ -326,7 +322,7 @@ REFRIGERATION_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             entity="Refrigeration.Common.Event.Dispenser.PartyModeEmptyIceHopper",
             entity_category=EntityCategory.DIAGNOSTIC,
             device_class=BinarySensorDeviceClass.PROBLEM,
-            force_disabled_default=True,
+            entity_registry_enabled_default=False,
             value_on={"Present", "Confirmed"},
             value_off={"Off"},
         ),
@@ -349,7 +345,6 @@ REFRIGERATION_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             entity="Refrigeration.Common.Status.Freezer.MemoryTemperature",
             device_class=SensorDeviceClass.TEMPERATURE,
             native_unit_of_measurement=UnitOfTemperature.CELSIUS,
-            entity_registry_enabled_default=False,
         ),
         HCSensorEntityDescription(
             key="sensor_water_filter_saturation",
@@ -367,7 +362,6 @@ REFRIGERATION_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
         HCButtonEntityDescription(
             key="button_refrigerator_open_door",
             entity="BSH.Common.Command.OpenDoor",
-            entity_registry_enabled_default=False,
         ),
     ],
     "number": [
@@ -579,7 +573,6 @@ REFRIGERATION_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             key="select_chiller_common_preset",
             entity="Refrigeration.Common.Setting.ChillerCommon.Preset",
             device_class=SensorDeviceClass.ENUM,
-            entity_registry_enabled_default=False,
             has_state_translation=True,
         ),
         # This is only available when the `ChillerCommon.Preset` is `custom`.
@@ -587,7 +580,6 @@ REFRIGERATION_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             key="select_chiller_left_humidity",
             entity="Refrigeration.Common.Setting.ChillerLeft.Humidity",
             device_class=SensorDeviceClass.ENUM,
-            entity_registry_enabled_default=False,
             has_state_translation=True,
         ),
         # This is only available when the `ChillerCommon.Preset` is `custom`.
@@ -595,7 +587,6 @@ REFRIGERATION_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             key="select_chiller_right_humidity",
             entity="Refrigeration.Common.Setting.ChillerRight.Humidity",
             device_class=SensorDeviceClass.ENUM,
-            entity_registry_enabled_default=False,
             has_state_translation=True,
         ),
     ],

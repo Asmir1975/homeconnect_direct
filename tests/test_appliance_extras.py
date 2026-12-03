@@ -46,15 +46,15 @@ NEW_ENTITIES = [
     (DRYER, "binary_sensor", "binary_sensor_dryer_clean_self_cleaning_module", (True, False)),
     (DRYER, "binary_sensor", "binary_sensor_dryer_evaporator_frozen", (True, None)),
     (DISHWASHER, "switch", "switch_dishwasher_eco_prognosis", (True, True)),
-    (DISHWASHER, "switch", "switch_dishwasher_error_light", (False, True)),
-    (DISHWASHER, "switch", "switch_dishwasher_time_light", (False, True)),
+    (DISHWASHER, "switch", "switch_dishwasher_error_light", (True, True)),
+    (DISHWASHER, "switch", "switch_dishwasher_time_light", (True, True)),
     (
         DISHWASHER,
         "select",
         "select_dishwasher_door_opening_handling",
         (True, "doublepushtoopenanddryingassistant"),
     ),
-    (COFFEE, "select", "select_coffee_illumination", (False, "wheninuse")),
+    (COFFEE, "select", "select_coffee_illumination", (True, "wheninuse")),
 ]
 
 

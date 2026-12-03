@@ -52,7 +52,7 @@ def _append_oven_cavity_extra_status(
                 translation_placeholders={"group_name": group_name},
                 entity=entity,
                 device_class=SensorDeviceClass.ENUM,
-                force_disabled_default=True,
+                entity_registry_enabled_default=False,
             )
         )
 
@@ -65,7 +65,7 @@ def _append_oven_cavity_extra_status(
                 translation_placeholders={"group_name": group_name},
                 entity=entity,
                 device_class=SensorDeviceClass.ENUM,
-                force_disabled_default=True,
+                entity_registry_enabled_default=False,
             )
         )
 
@@ -162,7 +162,7 @@ def generate_oven_status(appliance: HomeAppliance) -> EntityDescriptions:
                     translation_key="sensor_oven_program_name",
                     translation_placeholders={"group_name": group_name},
                     entity=entity,
-                    force_disabled_default=True,
+                    entity_registry_enabled_default=False,
                 )
             )
         for status, key in (("Selectable", "selectable"), ("Startable", "startable")):
@@ -174,7 +174,7 @@ def generate_oven_status(appliance: HomeAppliance) -> EntityDescriptions:
                         translation_key=f"binary_sensor_oven_cavity_{key}",
                         translation_placeholders={"group_name": group_name},
                         entity=entity,
-                        force_disabled_default=True,
+                        entity_registry_enabled_default=False,
                     )
                 )
         _append_oven_cavity_extra_status(descriptions, appliance, group, group_name)
@@ -487,7 +487,7 @@ def _append_hob_zone_program_status(
                 translation_key="sensor_hob_zone_active_program",
                 translation_placeholders={"group_name": group_name},
                 entity=entity,
-                force_disabled_default=True,
+                entity_registry_enabled_default=False,
             )
         )
     entity = f"Cooking.Hob.Status.Zone.{group[0]}.SelectedProgram"
@@ -498,7 +498,7 @@ def _append_hob_zone_program_status(
                 translation_key="sensor_hob_zone_selected_program",
                 translation_placeholders={"group_name": group_name},
                 entity=entity,
-                force_disabled_default=True,
+                entity_registry_enabled_default=False,
             )
         )
 
@@ -525,9 +525,10 @@ def generate_hob_zones(appliance: HomeAppliance) -> HCFanEntityDescription:
     for group in groups:
         group_name = f" {int(group[0])}"
         zone_state = appliance.entities.get(f"Cooking.Hob.Status.Zone.{group[0]}.State")
-        force_disabled_default = (
-            zone_state is not None and zone_state.value == "NotSelectable"
-        ) or group[0] in joined_extensions
+        enabled_default = not (
+            (zone_state is not None and zone_state.value == "NotSelectable")
+            or group[0] in joined_extensions
+        )
 
         _append_hob_zone_program_status(descriptions, appliance, group, group_name)
 
@@ -542,7 +543,7 @@ def generate_hob_zones(appliance: HomeAppliance) -> HCFanEntityDescription:
                     entity=entity,
                     device_class=SensorDeviceClass.ENUM,
                     has_state_translation=True,
-                    force_disabled_default=force_disabled_default,
+                    entity_registry_enabled_default=enabled_default,
                     extra_attributes=[
                         {
                             "name": "Type",
@@ -563,7 +564,7 @@ def generate_hob_zones(appliance: HomeAppliance) -> HCFanEntityDescription:
                     entity=entity,
                     device_class=SensorDeviceClass.ENUM,
                     has_state_translation=True,
-                    force_disabled_default=force_disabled_default,
+                    entity_registry_enabled_default=enabled_default,
                 )
             )
 
@@ -578,7 +579,7 @@ def generate_hob_zones(appliance: HomeAppliance) -> HCFanEntityDescription:
                     entity=entity,
                     device_class=SensorDeviceClass.ENUM,
                     has_state_translation=True,
-                    force_disabled_default=force_disabled_default,
+                    entity_registry_enabled_default=enabled_default,
                 )
             )
 
@@ -593,7 +594,7 @@ def generate_hob_zones(appliance: HomeAppliance) -> HCFanEntityDescription:
                     entity=entity,
                     device_class=SensorDeviceClass.ENUM,
                     has_state_translation=True,
-                    force_disabled_default=force_disabled_default,
+                    entity_registry_enabled_default=enabled_default,
                 )
             )
 
@@ -607,7 +608,7 @@ def generate_hob_zones(appliance: HomeAppliance) -> HCFanEntityDescription:
                     translation_placeholders={"group_name": group_name},
                     entity=entity,
                     device_class=SensorDeviceClass.ENUM,
-                    force_disabled_default=True,
+                    entity_registry_enabled_default=False,
                 )
             )
 
@@ -622,7 +623,7 @@ def generate_hob_zones(appliance: HomeAppliance) -> HCFanEntityDescription:
                     entity=entity,
                     device_class=SensorDeviceClass.TEMPERATURE,
                     native_unit_of_measurement=UnitOfTemperature.CELSIUS,
-                    force_disabled_default=force_disabled_default,
+                    entity_registry_enabled_default=enabled_default,
                 )
             )
 
@@ -636,7 +637,7 @@ def generate_hob_zones(appliance: HomeAppliance) -> HCFanEntityDescription:
                     translation_placeholders={"group_name": group_name},
                     entity=entity,
                     native_unit_of_measurement=PERCENTAGE,
-                    force_disabled_default=force_disabled_default,
+                    entity_registry_enabled_default=enabled_default,
                 )
             )
 
@@ -652,7 +653,7 @@ def generate_hob_zones(appliance: HomeAppliance) -> HCFanEntityDescription:
                     device_class=SensorDeviceClass.DURATION,
                     native_unit_of_measurement=UnitOfTime.SECONDS,
                     suggested_unit_of_measurement=UnitOfTime.MINUTES,
-                    force_disabled_default=force_disabled_default,
+                    entity_registry_enabled_default=enabled_default,
                 )
             )
 
@@ -670,7 +671,7 @@ def generate_hob_zones(appliance: HomeAppliance) -> HCFanEntityDescription:
                     native_unit_of_measurement=UnitOfTime.SECONDS,
                     suggested_unit_of_measurement=UnitOfTime.MINUTES,
                     extra_attributes=[{"name": "Auto Counting", "entity": extra_entity}],
-                    force_disabled_default=force_disabled_default,
+                    entity_registry_enabled_default=enabled_default,
                     # A zone switched off alone resets this itself via Ready; the
                     # whole hob going straight to Inactive keeps the last value.
                     reset_when_operation_state_terminal=True,
@@ -691,7 +692,7 @@ def generate_hob_zones(appliance: HomeAppliance) -> HCFanEntityDescription:
                     native_unit_of_measurement=UnitOfTime.SECONDS,
                     suggested_unit_of_measurement=UnitOfTime.MINUTES,
                     extra_attributes=[{"name": "Auto Counting", "entity": extra_entity}],
-                    force_disabled_default=force_disabled_default,
+                    entity_registry_enabled_default=enabled_default,
                 )
             )
 
@@ -705,7 +706,7 @@ def generate_hob_zones(appliance: HomeAppliance) -> HCFanEntityDescription:
                     translation_placeholders={"group_name": group_name},
                     entity=entity,
                     native_unit_of_measurement=PERCENTAGE,
-                    force_disabled_default=force_disabled_default,
+                    entity_registry_enabled_default=enabled_default,
                 )
             )
 
@@ -846,21 +847,21 @@ COOKING_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             entity="Cooking.Hood.Setting.IntervalTimeOff",
             device_class=SensorDeviceClass.DURATION,
             native_unit_of_measurement=UnitOfTime.SECONDS,
-            force_disabled_default=True,
+            entity_registry_enabled_default=False,
         ),
         HCSensorEntityDescription(
             key="sensor_interval_time_on",
             entity="Cooking.Hood.Setting.IntervalTimeOn",
             device_class=SensorDeviceClass.DURATION,
             native_unit_of_measurement=UnitOfTime.SECONDS,
-            force_disabled_default=True,
+            entity_registry_enabled_default=False,
         ),
         HCSensorEntityDescription(
             key="sensor_delayed_shutoff_time",
             entity="Cooking.Hood.Setting.DelayedShutOffTime",
             device_class=SensorDeviceClass.DURATION,
             native_unit_of_measurement=UnitOfTime.SECONDS,
-            force_disabled_default=True,
+            entity_registry_enabled_default=False,
         ),
         HCSensorEntityDescription(
             key="sensor_heatup_progress",
@@ -886,7 +887,7 @@ COOKING_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             key="sensor_regenerative_carbon_filter_saturation",
             entity="Cooking.Hood.Status.RegenerativeCarbonFilterSaturation",
             native_unit_of_measurement=PERCENTAGE,
-            force_disabled_default=True,
+            entity_registry_enabled_default=False,
         ),
         HCSensorEntityDescription(
             key="sensor_oven_current_temperature",
@@ -935,7 +936,7 @@ COOKING_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             device_class=NumberDeviceClass.WEIGHT,
             native_unit_of_measurement=UnitOfMass.GRAMS,
             mode=NumberMode.AUTO,
-            force_disabled_default=True,
+            entity_registry_enabled_default=False,
         ),
         HCNumberEntityDescription(
             key="number_oven_display_brightness",
@@ -1371,7 +1372,7 @@ COOKING_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             key="button_hood_regenerative_carbon_filter_reset",
             entity="Cooking.Common.Command.Hood.RegenerativeCarbonFilterReset",
             entity_category=EntityCategory.CONFIG,
-            force_disabled_default=True,
+            entity_registry_enabled_default=False,
         ),
         HCButtonEntityDescription(
             key="button_hood_regenerative_carbon_filter_lifetime_reset",
@@ -1390,7 +1391,7 @@ COOKING_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             entity="Cooking.Common.Event.Hood.RegenerativeCarbonFilterLifeTimeExceeded",
             entity_category=EntityCategory.DIAGNOSTIC,
             device_class=BinarySensorDeviceClass.PROBLEM,
-            force_disabled_default=True,
+            entity_registry_enabled_default=False,
             value_on={"Present", "Confirmed"},
             value_off={"Off"},
         ),
@@ -1399,7 +1400,7 @@ COOKING_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             entity="Cooking.Common.Event.Hood.RegenerativeCarbonFilterLifeTimeNearlyExceeded",
             entity_category=EntityCategory.DIAGNOSTIC,
             device_class=BinarySensorDeviceClass.PROBLEM,
-            force_disabled_default=True,
+            entity_registry_enabled_default=False,
             value_on={"Present", "Confirmed"},
             value_off={"Off"},
         ),

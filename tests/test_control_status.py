@@ -42,7 +42,7 @@ async def test_sensor_created_with_the_status(
     description = _sensor_description(get_available_entities(appliance), key)
     assert description is not None
     assert description.entity == status
-    assert description.force_disabled_default
+    assert not description.entity_registry_enabled_default
 
 
 @pytest.mark.parametrize(("key", "status"), CASES)

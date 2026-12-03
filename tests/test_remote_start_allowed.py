@@ -38,7 +38,7 @@ async def test_sensor_created_with_the_status(
     description = _sensor_description(get_available_entities(appliance))
     assert description is not None
     assert description.entity == STATUS
-    assert description.force_disabled_default
+    assert not description.entity_registry_enabled_default
 
 
 async def test_no_sensor_without_the_status(

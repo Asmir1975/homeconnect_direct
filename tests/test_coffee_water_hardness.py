@@ -24,7 +24,7 @@ async def test_water_hardness_select_is_disabled_by_default(
     appliance = await mock_homeconnect_appliance(description=fixture["entry_data"]["description"])
     descriptions = get_available_entities(appliance)
     select = next(d for d in descriptions["select"] if d.key == "select_eq700_water_hardness")
-    assert select.force_disabled_default
+    assert not select.entity_registry_enabled_default
     assert select.entity == "ConsumerProducts.CoffeeMaker.Setting.WaterHardness"
     assert any(d.key == "sensor_eq700_water_hardness" for d in descriptions["sensor"])
 

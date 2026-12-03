@@ -40,7 +40,7 @@ async def test_cavity_meatprobe_gets_a_sensor(
     assert KEY in sensors
     assert sensors[KEY].entity == CAVITY_PROBE
     assert sensors[KEY].device_class is SensorDeviceClass.TEMPERATURE
-    assert not sensors[KEY].force_disabled_default
+    assert sensors[KEY].entity_registry_enabled_default
 
 
 async def test_general_meatprobe_is_not_doubled(
@@ -108,4 +108,4 @@ async def test_target_temperature_comes_from_the_status(
     description = sensors["sensor_oven_meatprobe_target_temperature_001"]
     assert description.entity == name
     assert description.device_class is SensorDeviceClass.TEMPERATURE
-    assert not description.force_disabled_default
+    assert description.entity_registry_enabled_default
