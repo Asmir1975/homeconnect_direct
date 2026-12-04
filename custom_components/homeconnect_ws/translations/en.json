@@ -183,7 +183,7 @@
         "name": "Gap Illumination"
       },
       "switch_dishwasher_interior_light": {
-        "name": "Emotion Light"
+        "name": "emotionLight"
       },
       "switch_super_freezer": {
         "name": "Super mode Freezer"
