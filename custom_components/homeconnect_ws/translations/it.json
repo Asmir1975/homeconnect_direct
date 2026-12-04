@@ -179,6 +179,9 @@
       "switch_dishwasher_gap_illumination": {
         "name": "Luce di stato"
       },
+      "switch_dishwasher_interior_light": {
+        "name": "Luce interna"
+      },
       "switch_super_freezer": {
         "name": "Modalità super congelatore"
       },

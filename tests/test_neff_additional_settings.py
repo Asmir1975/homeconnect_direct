@@ -52,6 +52,13 @@ MAPPINGS = (
     ),
     (
         DISHCARE_ENTITY_DESCRIPTIONS,
+        "switch",
+        "switch_dishwasher_interior_light",
+        "Dishcare.Dishwasher.Setting.InteriorLight",
+        EntityCategory.CONFIG,
+    ),
+    (
+        DISHCARE_ENTITY_DESCRIPTIONS,
         "select",
         "select_dishwasher_interior_light_mode",
         "Dishcare.Dishwasher.Setting.InteriorLightMode",

@@ -364,6 +364,12 @@ DISHCARE_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             entity_category=EntityCategory.CONFIG,
         ),
         HCSwitchEntityDescription(
+            key="switch_dishwasher_interior_light",
+            entity="Dishcare.Dishwasher.Setting.InteriorLight",
+            device_class=SwitchDeviceClass.SWITCH,
+            entity_category=EntityCategory.CONFIG,
+        ),
+        HCSwitchEntityDescription(
             key="switch_half_load",
             entity="Dishcare.Dishwasher.Option.HalfLoad",
             device_class=SwitchDeviceClass.SWITCH,
