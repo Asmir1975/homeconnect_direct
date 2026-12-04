@@ -176,6 +176,9 @@
       "switch_dishwasher_gap_illumination": {
         "name": "Gap Illumination"
       },
+      "switch_dishwasher_interior_light": {
+        "name": "Innenbeleuchtung"
+      },
       "switch_super_freezer": {
         "name": "Super Modus Gefrierschrank"
       },
