@@ -25,6 +25,7 @@ from .helpers import (
     full_option_set_select_options,
     start_option_entities,
     start_option_running,
+    without_unavailable_options,
     write_with_start,
 )
 from .program_names import (
@@ -361,10 +362,15 @@ class HCProgram(HCSelect):
             # read-only fallback; only this path actually writes SelectedProgram.
             ensure_writable(self._entity)
             # Don't carry option shadows from the previously selected program.
-            await selected_program.select(
-                full_option_set_select_options(self._runtime_data, selected_program),
-                override_options=True,
-            )
+            options = full_option_set_select_options(self._runtime_data, selected_program)
+            try:
+                await selected_program.select(options, override_options=True)
+            except CodeResponsError as exc:
+                # 516 with an option the oven reports as unavailable: select without it.
+                retry = without_unavailable_options(self._runtime_data, options)
+                if exc.code != 516 or not retry or retry == options:
+                    raise
+                await selected_program.select(retry, override_options=True)
         elif selected_program.execution == Execution.START_ONLY:
             if venting_options := hood_venting_start_options(
                 self._runtime_data.appliance, selected_program

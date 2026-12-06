@@ -1,0 +1,1484 @@
+{
+  "entry_data": {
+    "description": {
+      "activeProgram": {
+        "access": "read",
+        "name": "BSH.Common.Root.ActiveProgram",
+        "uid": 256
+      },
+      "command": [
+        {
+          "access": "writeonly",
+          "available": true,
+          "contentType": "uidValue",
+          "name": "BSH.Common.Command.AcknowledgeEvent",
+          "protocolType": "Integer",
+          "refCID": 21,
+          "refDID": 129,
+          "uid": 6
+        },
+        {
+          "access": "writeonly",
+          "available": true,
+          "contentType": "boolean",
+          "name": "BSH.Common.Command.DeactivateWiFi",
+          "protocolType": "Boolean",
+          "refCID": 1,
+          "refDID": 0,
+          "uid": 1
+        },
+        {
+          "access": "writeonly",
+          "available": true,
+          "contentType": "boolean",
+          "name": "BSH.Common.Command.DisallowCustomerServiceConnection",
+          "protocolType": "Boolean",
+          "refCID": 1,
+          "refDID": 0,
+          "uid": 560
+        },
+        {
+          "access": "writeonly",
+          "available": true,
+          "contentType": "uidValue",
+          "name": "BSH.Common.Command.RejectEvent",
+          "protocolType": "Integer",
+          "refCID": 21,
+          "refDID": 129,
+          "uid": 16
+        },
+        {
+          "access": "writeonly",
+          "available": false,
+          "contentType": "boolean",
+          "name": "BSH.Common.Command.AbortProgram",
+          "protocolType": "Boolean",
+          "refCID": 1,
+          "refDID": 0,
+          "uid": 512
+        },
+        {
+          "access": "writeonly",
+          "available": true,
+          "contentType": "boolean",
+          "name": "BSH.Common.Command.ApplyFactoryReset",
+          "protocolType": "Boolean",
+          "refCID": 1,
+          "refDID": 0,
+          "uid": 553
+        },
+        {
+          "access": "writeonly",
+          "available": true,
+          "contentType": "boolean",
+          "name": "BSH.Common.Command.ApplyNetworkReset",
+          "protocolType": "Boolean",
+          "refCID": 1,
+          "refDID": 0,
+          "uid": 554
+        },
+        {
+          "access": "writeonly",
+          "available": true,
+          "contentType": "boolean",
+          "name": "BSH.Common.Command.DeactivateRemoteControl",
+          "protocolType": "Boolean",
+          "refCID": 1,
+          "refDID": 0,
+          "uid": 541
+        },
+        {
+          "access": "writeonly",
+          "available": false,
+          "contentType": "boolean",
+          "name": "BSH.Common.Command.DeactivateRemoteControlStart",
+          "protocolType": "Boolean",
+          "refCID": 1,
+          "refDID": 0,
+          "uid": 555
+        },
+        {
+          "access": "writeonly",
+          "available": false,
+          "contentType": "boolean",
+          "name": "BSH.Common.Command.PauseProgram",
+          "protocolType": "Boolean",
+          "refCID": 1,
+          "refDID": 0,
+          "uid": 537
+        },
+        {
+          "access": "writeonly",
+          "available": false,
+          "contentType": "boolean",
+          "name": "BSH.Common.Command.ResumeProgram",
+          "protocolType": "Boolean",
+          "refCID": 1,
+          "refDID": 0,
+          "uid": 546
+        },
+        {
+          "access": "writeonly",
+          "available": true,
+          "contentType": "waterHardness",
+          "name": "BSH.Common.Command.SetWaterHardness",
+          "protocolType": "Integer",
+          "refCID": 24,
+          "refDID": 129,
+          "uid": 556
+        },
+        {
+          "access": "none",
+          "available": true,
+          "contentType": "timeSpan",
+          "name": "Cooking.Oven.Command.Server.EstimatedRemainingTimeBakingSensor",
+          "protocolType": "Integer",
+          "refCID": 16,
+          "refDID": 130,
+          "uid": 2048
+        },
+        {
+          "access": "none",
+          "available": true,
+          "contentType": "timeSpan",
+          "name": "Cooking.Oven.Command.Server.EstimatedRemainingTimeMeatProbe",
+          "protocolType": "Integer",
+          "refCID": 16,
+          "refDID": 130,
+          "uid": 2049
+        }
+      ],
+      "event": [
+        {
+          "contentType": "enumeration",
+          "enumeration": {
+            "0": "Off",
+            "1": "Present",
+            "2": "Confirmed"
+          },
+          "handling": "none",
+          "level": "hint",
+          "name": "BSH.Common.Event.CustomerServiceRequest",
+          "protocolType": "Integer",
+          "refCID": 3,
+          "refDID": 128,
+          "uid": 559
+        },
+        {
+          "contentType": "enumeration",
+          "enumeration": {
+            "0": "Off",
+            "1": "Present",
+            "2": "Confirmed"
+          },
+          "handling": "acknowledge",
+          "level": "hint",
+          "name": "BSH.Common.Event.SoftwareUpdateAvailable",
+          "protocolType": "Integer",
+          "refCID": 3,
+          "refDID": 128,
+          "uid": 21
+        },
+        {
+          "contentType": "enumeration",
+          "enumeration": {
+            "0": "Off",
+            "1": "Present",
+            "2": "Confirmed"
+          },
+          "handling": "acknowledge",
+          "level": "hint",
+          "name": "BSH.Common.Event.ProgramAborted",
+          "protocolType": "Integer",
+          "refCID": 3,
+          "refDID": 128,
+          "uid": 545
+        },
+        {
+          "contentType": "enumeration",
+          "enumeration": {
+            "0": "Off",
+            "1": "Present",
+            "2": "Confirmed"
+          },
+          "handling": "acknowledge",
+          "level": "hint",
+          "name": "BSH.Common.Event.ProgramFinished",
+          "protocolType": "Integer",
+          "refCID": 3,
+          "refDID": 128,
+          "uid": 540
+        },
+        {
+          "contentType": "enumeration",
+          "enumeration": {
+            "0": "Off",
+            "1": "Present",
+            "2": "Confirmed"
+          },
+          "handling": "acknowledge",
+          "level": "hint",
+          "name": "BSH.Common.Event.AlarmClockElapsed",
+          "protocolType": "Integer",
+          "refCID": 3,
+          "refDID": 128,
+          "uid": 567
+        },
+        {
+          "contentType": "enumeration",
+          "enumeration": {
+            "0": "Off",
+            "1": "Present",
+            "2": "Confirmed"
+          },
+          "handling": "none",
+          "level": "warning",
+          "name": "Cooking.Oven.Event.InsertWaterContainer",
+          "protocolType": "Integer",
+          "refCID": 3,
+          "refDID": 128,
+          "uid": 4608
+        },
+        {
+          "contentType": "enumeration",
+          "enumeration": {
+            "0": "Off",
+            "1": "Present",
+            "2": "Confirmed"
+          },
+          "handling": "none",
+          "level": "warning",
+          "name": "Cooking.Oven.Event.CloseFrontPanel",
+          "protocolType": "Integer",
+          "refCID": 3,
+          "refDID": 128,
+          "uid": 4609
+        },
+        {
+          "contentType": "enumeration",
+          "enumeration": {
+            "0": "Off",
+            "1": "Present",
+            "2": "Confirmed"
+          },
+          "handling": "none",
+          "level": "hint",
+          "name": "Cooking.Oven.Event.WaterContainerNearlyEmpty",
+          "protocolType": "Integer",
+          "refCID": 3,
+          "refDID": 128,
+          "uid": 4610
+        },
+        {
+          "contentType": "enumeration",
+          "enumeration": {
+            "0": "Off",
+            "1": "Present",
+            "2": "Confirmed"
+          },
+          "handling": "acknowledge",
+          "level": "warning",
+          "name": "Cooking.Oven.Event.WaterContainerEmpty",
+          "protocolType": "Integer",
+          "refCID": 3,
+          "refDID": 128,
+          "uid": 4611
+        },
+        {
+          "contentType": "enumeration",
+          "enumeration": {
+            "0": "Off",
+            "1": "Present",
+            "2": "Confirmed"
+          },
+          "handling": "acknowledge",
+          "level": "hint",
+          "name": "Cooking.Oven.Event.PreheatFinished",
+          "protocolType": "Integer",
+          "refCID": 3,
+          "refDID": 128,
+          "uid": 4612
+        },
+        {
+          "contentType": "enumeration",
+          "enumeration": {
+            "0": "Off",
+            "1": "Present",
+            "2": "Confirmed"
+          },
+          "handling": "none",
+          "level": "warning",
+          "name": "Cooking.Oven.Event.ForceFlushing",
+          "protocolType": "Integer",
+          "refCID": 3,
+          "refDID": 128,
+          "uid": 4613
+        },
+        {
+          "contentType": "enumeration",
+          "enumeration": {
+            "0": "Off",
+            "1": "Present",
+            "2": "Confirmed"
+          },
+          "handling": "none",
+          "level": "warning",
+          "name": "Cooking.Oven.Event.ForceDraining",
+          "protocolType": "Integer",
+          "refCID": 3,
+          "refDID": 128,
+          "uid": 4614
+        },
+        {
+          "contentType": "enumeration",
+          "enumeration": {
+            "0": "Off",
+            "1": "Present",
+            "2": "Confirmed"
+          },
+          "handling": "acknowledge",
+          "level": "warning",
+          "name": "Cooking.Oven.Event.BakingSensorProgramAborted",
+          "protocolType": "Integer",
+          "refCID": 3,
+          "refDID": 128,
+          "uid": 4615
+        },
+        {
+          "contentType": "enumeration",
+          "enumeration": {
+            "0": "Off",
+            "1": "Present",
+            "2": "Confirmed"
+          },
+          "handling": "none",
+          "level": "warning",
+          "name": "Cooking.Oven.Event.CavityTemperatureTooHigh",
+          "protocolType": "Integer",
+          "refCID": 3,
+          "refDID": 128,
+          "uid": 4617
+        },
+        {
+          "contentType": "enumeration",
+          "enumeration": {
+            "0": "Off",
+            "1": "Present",
+            "2": "Confirmed"
+          },
+          "handling": "decision",
+          "level": "hint",
+          "name": "Cooking.Oven.Event.SubsequentCookingRequest",
+          "protocolType": "Integer",
+          "refCID": 3,
+          "refDID": 128,
+          "uid": 4618
+        },
+        {
+          "contentType": "enumeration",
+          "enumeration": {
+            "0": "Off",
+            "1": "Present",
+            "2": "Confirmed"
+          },
+          "handling": "acknowledge",
+          "level": "hint",
+          "name": "Cooking.Oven.Event.UserInteractionRequired",
+          "protocolType": "Integer",
+          "refCID": 3,
+          "refDID": 128,
+          "uid": 4619
+        },
+        {
+          "contentType": "enumeration",
+          "enumeration": {
+            "0": "Off",
+            "1": "Present",
+            "2": "Confirmed"
+          },
+          "handling": "decision",
+          "level": "hint",
+          "name": "Cooking.Oven.Event.DescalingRequest",
+          "protocolType": "Integer",
+          "refCID": 3,
+          "refDID": 128,
+          "uid": 4620
+        },
+        {
+          "contentType": "enumeration",
+          "enumeration": {
+            "0": "Off",
+            "1": "Present",
+            "2": "Confirmed"
+          },
+          "handling": "none",
+          "level": "hint",
+          "name": "Cooking.Oven.Event.CavityHeatup",
+          "protocolType": "Integer",
+          "refCID": 3,
+          "refDID": 128,
+          "uid": 4622
+        },
+        {
+          "contentType": "enumeration",
+          "enumeration": {
+            "0": "Off",
+            "1": "Present",
+            "2": "Confirmed"
+          },
+          "handling": "none",
+          "level": "warning",
+          "name": "Cooking.Oven.Event.OperatingTimeLimitReached",
+          "protocolType": "Integer",
+          "refCID": 3,
+          "refDID": 128,
+          "uid": 4623
+        },
+        {
+          "contentType": "enumeration",
+          "enumeration": {
+            "0": "Off",
+            "1": "Present",
+            "2": "Confirmed"
+          },
+          "handling": "none",
+          "level": "warning",
+          "name": "Cooking.Oven.Event.MeatprobeIncompatibleOperation",
+          "protocolType": "Integer",
+          "refCID": 3,
+          "refDID": 128,
+          "uid": 4624
+        },
+        {
+          "contentType": "enumeration",
+          "enumeration": {
+            "0": "Off",
+            "1": "Present",
+            "2": "Confirmed"
+          },
+          "handling": "none",
+          "level": "alert",
+          "name": "Cooking.Oven.Event.ApplianceModuleError",
+          "protocolType": "Integer",
+          "refCID": 3,
+          "refDID": 128,
+          "uid": 4625
+        },
+        {
+          "contentType": "enumeration",
+          "enumeration": {
+            "0": "Off",
+            "1": "Present",
+            "2": "Confirmed"
+          },
+          "handling": "none",
+          "level": "warning",
+          "name": "Cooking.Oven.Event.EmptyWaterContainer",
+          "protocolType": "Integer",
+          "refCID": 3,
+          "refDID": 128,
+          "uid": 4626
+        }
+      ],
+      "info": {
+        "brand": "BOSCH",
+        "customerIndex": "81",
+        "deviceID": "fixture-hsg636xs6",
+        "deviceInfo": "Oven",
+        "deviceType": "Oven",
+        "eNumber": "HSG636XS6/81",
+        "fdString": "0010",
+        "haVersion": "65.8",
+        "hwVersion": "1.0.3.3",
+        "model": "HSG636XS6",
+        "revision": 3,
+        "swVersion": "2.17.1.13549",
+        "type": "Oven",
+        "version": 65,
+        "vib": "HSG636XS6",
+        "wifiInterfaces": 1
+      },
+      "option": [
+        {
+          "access": "readwrite",
+          "available": true,
+          "contentType": "timeSpan",
+          "default": "60",
+          "max": "266400",
+          "min": "1",
+          "name": "BSH.Common.Option.Duration",
+          "protocolType": "Integer",
+          "refCID": 16,
+          "refDID": 130,
+          "uid": 548
+        },
+        {
+          "access": "read",
+          "available": true,
+          "contentType": "timeSpan",
+          "name": "BSH.Common.Option.ElapsedProgramTime",
+          "protocolType": "Integer",
+          "refCID": 16,
+          "refDID": 130,
+          "uid": 528
+        },
+        {
+          "access": "readwrite",
+          "available": true,
+          "contentType": "timeSpan",
+          "name": "BSH.Common.Option.FinishInRelative",
+          "protocolType": "Integer",
+          "refCID": 16,
+          "refDID": 130,
+          "uid": 551
+        },
+        {
+          "access": "readwrite",
+          "available": true,
+          "contentType": "timeSpan",
+          "default": "0",
+          "max": "86340",
+          "min": "0",
+          "name": "BSH.Common.Option.StartInRelative",
+          "protocolType": "Integer",
+          "refCID": 16,
+          "refDID": 130,
+          "uid": 558
+        },
+        {
+          "access": "read",
+          "available": true,
+          "contentType": "timeSpan",
+          "name": "BSH.Common.Option.RemainingProgramTime",
+          "protocolType": "Integer",
+          "refCID": 16,
+          "refDID": 130,
+          "uid": 544
+        },
+        {
+          "access": "read",
+          "available": true,
+          "contentType": "percent",
+          "name": "BSH.Common.Option.ProgramProgress",
+          "protocolType": "Float",
+          "refCID": 17,
+          "refDID": 160,
+          "uid": 542
+        },
+        {
+          "access": "read",
+          "available": true,
+          "contentType": "boolean",
+          "name": "BSH.Common.Option.RemainingProgramTimeIsEstimated",
+          "protocolType": "Boolean",
+          "refCID": 1,
+          "refDID": 0,
+          "uid": 549
+        },
+        {
+          "access": "readwrite",
+          "available": true,
+          "contentType": "temperatureCelsius",
+          "max": "300",
+          "min": "30",
+          "name": "Cooking.Oven.Option.SetpointTemperature",
+          "protocolType": "Float",
+          "refCID": 7,
+          "refDID": 161,
+          "uid": 5120
+        },
+        {
+          "access": "readwrite",
+          "available": false,
+          "contentType": "temperatureCelsius",
+          "default": "60",
+          "max": "99",
+          "min": "30",
+          "name": "Cooking.Oven.Option.MeatProbeTemperature",
+          "protocolType": "Float",
+          "refCID": 7,
+          "refDID": 161,
+          "uid": 5121
+        },
+        {
+          "access": "readwrite",
+          "available": true,
+          "contentType": "enumeration",
+          "default": "3",
+          "enumeration": {
+            "1": "Level01",
+            "2": "Level02",
+            "3": "Level03"
+          },
+          "max": "3",
+          "min": "1",
+          "name": "Cooking.Oven.Option.Level",
+          "protocolType": "Integer",
+          "refCID": 3,
+          "refDID": 128,
+          "uid": 5122
+        },
+        {
+          "access": "readwrite",
+          "available": true,
+          "contentType": "boolean",
+          "default": "false",
+          "name": "Cooking.Oven.Option.FastPreHeat",
+          "protocolType": "Boolean",
+          "refCID": 1,
+          "refDID": 0,
+          "uid": 5123
+        },
+        {
+          "access": "readwrite",
+          "available": true,
+          "contentType": "enumeration",
+          "default": "0",
+          "enumeration": {
+            "0": "Off",
+            "1": "Low",
+            "2": "Medium",
+            "3": "High"
+          },
+          "max": "3",
+          "min": "0",
+          "name": "Cooking.Oven.Option.SteamAssistLevel",
+          "protocolType": "Integer",
+          "refCID": 3,
+          "refDID": 128,
+          "uid": 5125
+        },
+        {
+          "access": "readwrite",
+          "available": true,
+          "contentType": "weight",
+          "min": "0",
+          "name": "Cooking.Oven.Option.Weight",
+          "protocolType": "Integer",
+          "refCID": 19,
+          "refDID": 129,
+          "uid": 5126
+        },
+        {
+          "access": "none",
+          "available": true,
+          "contentType": "enumeration",
+          "enumeration": {
+            "0": "AutomaticOperation",
+            "1": "AutomaticOperationWithMicrowave",
+            "10": "HotAir",
+            "11": "HotAirEco",
+            "12": "HotAirGrilling",
+            "13": "IntensiveHeat",
+            "14": "KeepWarm",
+            "15": "Microwave",
+            "16": "PizzaSetting",
+            "17": "PreheatOvenware",
+            "18": "Reheat",
+            "19": "SabbathProgramme",
+            "2": "BakingSensorOperation",
+            "20": "SlowCook",
+            "21": "Steam",
+            "22": "TopBottomHeating",
+            "23": "TopBottomHeatingEco",
+            "24": "BreadBaking",
+            "25": "SteamWithSteamSet",
+            "3": "BottomHeating",
+            "4": "Defrosting",
+            "5": "Desiccation",
+            "6": "DoughProving",
+            "7": "FrozenHeatupSpecial",
+            "8": "GrillLargeArea",
+            "9": "GrillSmallArea"
+          },
+          "name": "Cooking.Oven.Option.UsedHeatingMode",
+          "protocolType": "Integer",
+          "refCID": 3,
+          "refDID": 128,
+          "uid": 5127
+        },
+        {
+          "access": "readwrite",
+          "available": true,
+          "contentType": "timeSpan",
+          "max": "86340",
+          "min": "1",
+          "name": "Cooking.Oven.Option.SubsequentCookingDuration",
+          "protocolType": "Integer",
+          "refCID": 16,
+          "refDID": 130,
+          "uid": 5128
+        }
+      ],
+      "program": [
+        {
+          "available": true,
+          "name": "Cooking.Oven.Program.HeatingMode.HotAir",
+          "options": [
+            {
+              "access": "readwrite",
+              "available": true,
+              "refUID": 5121
+            },
+            {
+              "access": "readwrite",
+              "available": true,
+              "default": "160",
+              "refUID": 5120
+            },
+            {
+              "access": "readwrite",
+              "available": true,
+              "default": "60",
+              "refUID": 548
+            },
+            {
+              "access": "read",
+              "available": true,
+              "refUID": 549
+            },
+            {
+              "access": "readwrite",
+              "available": true,
+              "refUID": 5123
+            },
+            {
+              "access": "readwrite",
+              "available": true,
+              "refUID": 5125
+            },
+            {
+              "access": "readwrite",
+              "available": true,
+              "default": "0",
+              "refUID": 558
+            },
+            {
+              "access": "read",
+              "available": true,
+              "refUID": 528
+            },
+            {
+              "access": "read",
+              "available": true,
+              "refUID": 544
+            },
+            {
+              "access": "read",
+              "available": true,
+              "refUID": 542
+            }
+          ],
+          "uid": 8208
+        },
+        {
+          "available": true,
+          "name": "Cooking.Oven.Program.HeatingMode.TopBottomHeating",
+          "options": [
+            {
+              "access": "readwrite",
+              "available": true,
+              "refUID": 5121
+            },
+            {
+              "access": "readwrite",
+              "available": true,
+              "default": "170",
+              "refUID": 5120
+            },
+            {
+              "access": "readwrite",
+              "available": true,
+              "default": "60",
+              "refUID": 548
+            },
+            {
+              "access": "read",
+              "available": true,
+              "refUID": 549
+            },
+            {
+              "access": "readwrite",
+              "available": true,
+              "refUID": 5123
+            },
+            {
+              "access": "readwrite",
+              "available": true,
+              "refUID": 5125
+            },
+            {
+              "access": "readwrite",
+              "available": true,
+              "default": "0",
+              "refUID": 558
+            },
+            {
+              "access": "read",
+              "available": true,
+              "refUID": 528
+            },
+            {
+              "access": "read",
+              "available": true,
+              "refUID": 544
+            },
+            {
+              "access": "read",
+              "available": true,
+              "refUID": 542
+            }
+          ],
+          "uid": 8209
+        }
+      ],
+      "protectionPort": {
+        "access": "none",
+        "available": false,
+        "name": "BSH.Common.Root.ProtectionPort",
+        "uid": 264
+      },
+      "selectedProgram": {
+        "access": "readwrite",
+        "fullOptionSet": true,
+        "name": "BSH.Common.Root.SelectedProgram",
+        "uid": 257
+      },
+      "setting": [
+        {
+          "access": "readwrite",
+          "available": true,
+          "contentType": "boolean",
+          "name": "BSH.Common.Setting.AllowBackendConnection",
+          "protocolType": "Boolean",
+          "refCID": 1,
+          "refDID": 0,
+          "uid": 3
+        },
+        {
+          "access": "readwrite",
+          "available": true,
+          "contentType": "boolean",
+          "name": "BSH.Common.Setting.AllowConsumerInsights",
+          "protocolType": "Boolean",
+          "refCID": 1,
+          "refDID": 0,
+          "uid": 514
+        },
+        {
+          "access": "readwrite",
+          "available": true,
+          "contentType": "dateTime",
+          "name": "BSH.Common.Setting.ApplianceDateTime",
+          "protocolType": "String",
+          "refCID": 6,
+          "refDID": 138,
+          "uid": 520
+        },
+        {
+          "access": "readwrite",
+          "available": true,
+          "contentType": "boolean",
+          "name": "BSH.Common.Setting.ChildLock",
+          "protocolType": "Boolean",
+          "refCID": 1,
+          "refDID": 0,
+          "uid": 524
+        },
+        {
+          "access": "readwrite",
+          "available": true,
+          "contentType": "enumeration",
+          "enumeration": {
+            "1": "Ar",
+            "11": "Es",
+            "13": "Et",
+            "14": "Fi",
+            "15": "Fr",
+            "17": "He",
+            "19": "Hr",
+            "20": "Hu",
+            "23": "It",
+            "27": "Lt",
+            "28": "Lv",
+            "29": "Mk",
+            "3": "Bg",
+            "32": "Nl",
+            "33": "No",
+            "34": "Pl",
+            "35": "Pt",
+            "37": "Ro",
+            "38": "Ru",
+            "39": "Sk",
+            "40": "Sl",
+            "41": "Sq",
+            "42": "Sr",
+            "43": "Sv",
+            "45": "Tr",
+            "46": "Uk",
+            "48": "Zh",
+            "49": "ZhHk",
+            "5": "Cs",
+            "50": "ZhTw",
+            "51": "Fa",
+            "6": "Da",
+            "7": "De",
+            "8": "El",
+            "9": "En"
+          },
+          "name": "BSH.Common.Setting.Language",
+          "protocolType": "Integer",
+          "refCID": 3,
+          "refDID": 128,
+          "uid": 533
+        },
+        {
+          "access": "readwrite",
+          "available": true,
+          "contentType": "enumeration",
+          "enumeration": {
+            "2": "On",
+            "3": "Standby"
+          },
+          "initValue": "2",
+          "name": "BSH.Common.Setting.PowerState",
+          "protocolType": "Integer",
+          "refCID": 3,
+          "refDID": 128,
+          "uid": 539
+        },
+        {
+          "access": "readwrite",
+          "available": true,
+          "contentType": "boolean",
+          "name": "BSH.Common.Setting.SynchronizeWithTimeServer",
+          "protocolType": "Boolean",
+          "refCID": 1,
+          "refDID": 0,
+          "uid": 547
+        },
+        {
+          "access": "readwrite",
+          "available": true,
+          "contentType": "timeSpan",
+          "name": "BSH.Common.Setting.AlarmClock",
+          "protocolType": "Integer",
+          "refCID": 16,
+          "refDID": 130,
+          "uid": 565
+        },
+        {
+          "access": "readwrite",
+          "available": true,
+          "contentType": "boolean",
+          "name": "Cooking.Oven.Setting.ButtonTones",
+          "protocolType": "Boolean",
+          "refCID": 1,
+          "refDID": 0,
+          "uid": 4353
+        },
+        {
+          "access": "readwrite",
+          "available": true,
+          "contentType": "enumeration",
+          "enumeration": {
+            "0": "Off",
+            "1": "Clock01",
+            "2": "Clock02"
+          },
+          "name": "Cooking.Oven.Setting.ClockDisplay",
+          "protocolType": "Integer",
+          "refCID": 3,
+          "refDID": 128,
+          "uid": 4354
+        },
+        {
+          "access": "readwrite",
+          "available": true,
+          "contentType": "enumeration",
+          "enumeration": {
+            "0": "Recommended",
+            "1": "Short"
+          },
+          "name": "Cooking.Oven.Setting.CoolingFanRunOnTime",
+          "protocolType": "Integer",
+          "refCID": 3,
+          "refDID": 128,
+          "uid": 4356
+        },
+        {
+          "access": "readwrite",
+          "available": true,
+          "contentType": "boolean",
+          "name": "Cooking.Oven.Setting.DisplayBrandLogo",
+          "protocolType": "Boolean",
+          "refCID": 1,
+          "refDID": 0,
+          "uid": 4357
+        },
+        {
+          "access": "readwrite",
+          "available": true,
+          "contentType": "integer",
+          "max": "4",
+          "min": "0",
+          "name": "Cooking.Oven.Setting.DisplayBrightness",
+          "protocolType": "Integer",
+          "refCID": 2,
+          "refDID": 128,
+          "uid": 4358
+        },
+        {
+          "access": "readwrite",
+          "available": true,
+          "contentType": "boolean",
+          "name": "Cooking.Oven.Setting.NightDimout",
+          "protocolType": "Boolean",
+          "refCID": 1,
+          "refDID": 0,
+          "uid": 4360
+        },
+        {
+          "access": "readwrite",
+          "available": true,
+          "contentType": "enumeration",
+          "enumeration": {
+            "0": "MainMenue",
+            "1": "HeatingModes",
+            "4": "SteamModes",
+            "5": "Dishes"
+          },
+          "name": "Cooking.Oven.Setting.OperationAfterRestart",
+          "protocolType": "Integer",
+          "refCID": 3,
+          "refDID": 128,
+          "uid": 4361
+        },
+        {
+          "access": "readwrite",
+          "available": true,
+          "contentType": "boolean",
+          "name": "Cooking.Oven.Setting.OvenLightDuringOperation",
+          "protocolType": "Boolean",
+          "refCID": 1,
+          "refDID": 0,
+          "uid": 4362
+        },
+        {
+          "access": "readwrite",
+          "available": true,
+          "contentType": "boolean",
+          "name": "Cooking.Oven.Setting.SabbathMode",
+          "protocolType": "Boolean",
+          "refCID": 1,
+          "refDID": 0,
+          "uid": 4363
+        },
+        {
+          "access": "readwrite",
+          "available": true,
+          "contentType": "enumeration",
+          "enumeration": {
+            "0": "Short",
+            "1": "Medium",
+            "2": "Long"
+          },
+          "name": "Cooking.Oven.Setting.SignalDuration",
+          "protocolType": "Integer",
+          "refCID": 3,
+          "refDID": 128,
+          "uid": 4364
+        },
+        {
+          "access": "readwrite",
+          "available": true,
+          "contentType": "integer",
+          "max": "4",
+          "min": "0",
+          "name": "Cooking.Oven.Setting.SoundVolume",
+          "protocolType": "Integer",
+          "refCID": 2,
+          "refDID": 128,
+          "uid": 4365
+        },
+        {
+          "access": "readwrite",
+          "available": true,
+          "contentType": "enumeration",
+          "enumeration": {
+            "0": "Softened",
+            "1": "Soft",
+            "2": "Medium",
+            "3": "Hard",
+            "4": "VeryHard"
+          },
+          "name": "Cooking.Oven.Setting.WaterHardness",
+          "protocolType": "Integer",
+          "refCID": 3,
+          "refDID": 128,
+          "uid": 4367
+        }
+      ],
+      "status": [
+        {
+          "access": "read",
+          "available": true,
+          "contentType": "boolean",
+          "name": "BSH.Common.Status.BackendConnected",
+          "protocolType": "Boolean",
+          "refCID": 1,
+          "refDID": 0,
+          "uid": 5
+        },
+        {
+          "access": "read",
+          "available": true,
+          "contentType": "boolean",
+          "name": "BSH.Common.Status.CustomerServiceConnectionAllowed",
+          "protocolType": "Boolean",
+          "refCID": 1,
+          "refDID": 0,
+          "uid": 557
+        },
+        {
+          "access": "read",
+          "available": true,
+          "contentType": "dbm",
+          "name": "BSH.Common.Status.WiFiSignalStrength",
+          "notifyOnChange": false,
+          "protocolType": "Integer",
+          "refCID": 18,
+          "refDID": 132,
+          "uid": 27
+        },
+        {
+          "access": "read",
+          "available": true,
+          "contentType": "enumeration",
+          "enumeration": {
+            "0": "Open",
+            "1": "Closed",
+            "2": "Locked"
+          },
+          "name": "BSH.Common.Status.DoorState",
+          "protocolType": "Integer",
+          "refCID": 3,
+          "refDID": 128,
+          "uid": 527
+        },
+        {
+          "access": "read",
+          "available": true,
+          "contentType": "boolean",
+          "name": "BSH.Common.Status.InteriorIlluminationActive",
+          "protocolType": "Boolean",
+          "refCID": 1,
+          "refDID": 0,
+          "uid": 532
+        },
+        {
+          "access": "read",
+          "available": true,
+          "contentType": "boolean",
+          "name": "BSH.Common.Status.LocalControlActive",
+          "protocolType": "Boolean",
+          "refCID": 1,
+          "refDID": 0,
+          "uid": 535
+        },
+        {
+          "access": "read",
+          "available": true,
+          "contentType": "boolean",
+          "name": "BSH.Common.Status.RemoteControlStartAllowed",
+          "protocolType": "Boolean",
+          "refCID": 1,
+          "refDID": 0,
+          "uid": 517
+        },
+        {
+          "access": "read",
+          "available": true,
+          "contentType": "boolean",
+          "name": "BSH.Common.Status.RemoteControlActive",
+          "protocolType": "Boolean",
+          "refCID": 1,
+          "refDID": 0,
+          "uid": 523
+        },
+        {
+          "access": "read",
+          "available": true,
+          "contentType": "enumeration",
+          "enumeration": {
+            "0": "Inactive",
+            "1": "Ready",
+            "2": "DelayedStart",
+            "3": "Run",
+            "4": "Pause",
+            "5": "ActionRequired",
+            "6": "Finished",
+            "7": "Error",
+            "8": "Aborting"
+          },
+          "name": "BSH.Common.Status.OperationState",
+          "protocolType": "Integer",
+          "refCID": 3,
+          "refDID": 128,
+          "uid": 552
+        },
+        {
+          "access": "read",
+          "available": true,
+          "contentType": "temperatureCelsius",
+          "name": "Cooking.Oven.Status.CurrentCavityTemperature",
+          "notifyOnChange": false,
+          "protocolType": "Float",
+          "refCID": 7,
+          "refDID": 161,
+          "uid": 4096
+        },
+        {
+          "access": "read",
+          "available": false,
+          "contentType": "temperatureCelsius",
+          "name": "Cooking.Oven.Status.CurrentMeatprobeTemperature",
+          "notifyOnChange": false,
+          "protocolType": "Float",
+          "refCID": 7,
+          "refDID": 161,
+          "uid": 4097
+        },
+        {
+          "access": "read",
+          "available": true,
+          "contentType": "boolean",
+          "name": "Cooking.Oven.Status.FrontPanelOpen",
+          "protocolType": "Boolean",
+          "refCID": 1,
+          "refDID": 0,
+          "uid": 4098
+        },
+        {
+          "access": "read",
+          "available": true,
+          "contentType": "time",
+          "name": "Cooking.Oven.Status.LastRemoteStartRelease",
+          "protocolType": "String",
+          "refCID": 23,
+          "refDID": 169,
+          "uid": 4099
+        },
+        {
+          "access": "read",
+          "available": true,
+          "contentType": "boolean",
+          "name": "Cooking.Oven.Status.MeatprobePlugged",
+          "protocolType": "Boolean",
+          "refCID": 1,
+          "refDID": 0,
+          "uid": 4100
+        },
+        {
+          "access": "read",
+          "available": true,
+          "contentType": "boolean",
+          "name": "Cooking.Oven.Status.WaterTankEmpty",
+          "protocolType": "Boolean",
+          "refCID": 1,
+          "refDID": 0,
+          "uid": 4101
+        },
+        {
+          "access": "read",
+          "available": true,
+          "contentType": "boolean",
+          "name": "Cooking.Oven.Status.WaterTankUnplugged",
+          "protocolType": "Boolean",
+          "refCID": 1,
+          "refDID": 0,
+          "uid": 4102
+        },
+        {
+          "access": "read",
+          "available": true,
+          "contentType": "temperatureCelsius",
+          "name": "Cooking.Oven.Status.Server.Pt500Temperature",
+          "protocolType": "Float",
+          "refCID": 7,
+          "refDID": 161,
+          "uid": 2050
+        },
+        {
+          "access": "read",
+          "available": true,
+          "contentType": "integer",
+          "name": "Cooking.Oven.Status.Server.HeatingModeId",
+          "protocolType": "Integer",
+          "refCID": 2,
+          "refDID": 128,
+          "uid": 2051
+        },
+        {
+          "access": "read",
+          "available": true,
+          "contentType": "temperatureCelsius",
+          "name": "Cooking.Oven.Status.Server.HeatingModeTemperature",
+          "protocolType": "Float",
+          "refCID": 7,
+          "refDID": 161,
+          "uid": 2052
+        },
+        {
+          "access": "read",
+          "available": true,
+          "contentType": "enumeration",
+          "enumeration": {
+            "0": "Left",
+            "1": "Right"
+          },
+          "name": "Cooking.Oven.Status.Server.HeatingModeFanDirection",
+          "protocolType": "Integer",
+          "refCID": 3,
+          "refDID": 128,
+          "uid": 2053
+        },
+        {
+          "access": "read",
+          "available": true,
+          "contentType": "percent",
+          "name": "Cooking.Oven.Status.Server.HeatingModeFanSpeed",
+          "protocolType": "Float",
+          "refCID": 17,
+          "refDID": 136,
+          "uid": 2054
+        },
+        {
+          "access": "read",
+          "available": true,
+          "contentType": "integer",
+          "name": "Cooking.Oven.Status.Server.HeatingModeAddedSteamLevel",
+          "protocolType": "Integer",
+          "refCID": 2,
+          "refDID": 128,
+          "uid": 2055
+        },
+        {
+          "access": "read",
+          "available": true,
+          "contentType": "timeSpan",
+          "name": "Cooking.Oven.Status.Server.HeatingModeAddedSteamTime",
+          "protocolType": "Integer",
+          "refCID": 16,
+          "refDID": 130,
+          "uid": 2056
+        },
+        {
+          "access": "read",
+          "available": true,
+          "contentType": "percent",
+          "name": "Cooking.Oven.Status.Server.BakingSensorOxygen",
+          "protocolType": "Float",
+          "refCID": 17,
+          "refDID": 136,
+          "uid": 2058
+        },
+        {
+          "access": "read",
+          "available": true,
+          "contentType": "percent",
+          "name": "Cooking.Oven.Status.Server.BakingSensorOxygenManipulated",
+          "protocolType": "Float",
+          "refCID": 17,
+          "refDID": 136,
+          "uid": 2059
+        },
+        {
+          "access": "read",
+          "available": true,
+          "contentType": "hexBinary",
+          "name": "Cooking.Oven.Status.Server.BakingSensorParameters",
+          "protocolType": "String",
+          "refCID": 10,
+          "refDID": 7,
+          "uid": 2060
+        },
+        {
+          "access": "read",
+          "available": true,
+          "contentType": "integer",
+          "name": "Cooking.Oven.Status.Server.BakingSensorStatus",
+          "protocolType": "Integer",
+          "refCID": 2,
+          "refDID": 128,
+          "uid": 2061
+        },
+        {
+          "access": "read",
+          "available": true,
+          "contentType": "enumeration",
+          "enumeration": {
+            "0": "Unplugged",
+            "1": "SinglePoint",
+            "2": "MultiPoint"
+          },
+          "name": "Cooking.Oven.Status.Server.MeatProbeType",
+          "protocolType": "Integer",
+          "refCID": 3,
+          "refDID": 128,
+          "uid": 2062
+        },
+        {
+          "access": "read",
+          "available": true,
+          "contentType": "integer",
+          "name": "Cooking.Oven.Status.Server.DishCategory",
+          "protocolType": "Integer",
+          "refCID": 2,
+          "refDID": 129,
+          "uid": 2063
+        },
+        {
+          "access": "read",
+          "available": true,
+          "contentType": "boolean",
+          "name": "Cooking.Oven.Status.Server.EstimatedBakingSensorTimeRequired",
+          "protocolType": "Boolean",
+          "refCID": 1,
+          "refDID": 0,
+          "uid": 2064
+        },
+        {
+          "access": "read",
+          "available": true,
+          "contentType": "boolean",
+          "name": "Cooking.Oven.Status.Server.EstimatedMeatProbeTimeRequired",
+          "protocolType": "Boolean",
+          "refCID": 1,
+          "refDID": 0,
+          "uid": 2065
+        },
+        {
+          "access": "read",
+          "available": true,
+          "contentType": "integer",
+          "name": "Cooking.Oven.Status.Server.BakingSensorFinishConditionCounter",
+          "protocolType": "Integer",
+          "refCID": 2,
+          "refDID": 129,
+          "uid": 2066
+        },
+        {
+          "access": "read",
+          "available": true,
+          "contentType": "temperatureCelsius",
+          "name": "Cooking.Oven.Status.Server.MeatProbeTemperatureForeCast",
+          "protocolType": "Float",
+          "refCID": 7,
+          "refDID": 136,
+          "uid": 2067
+        }
+      ]
+    }
+  }
+}

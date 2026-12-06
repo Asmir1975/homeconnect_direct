@@ -276,6 +276,17 @@ def full_option_set_select_options(
     return options
 
 
+def without_unavailable_options(runtime_data: HCData, options: dict[int, Any]) -> dict[int, Any]:
+    """Leave out options the oven reports as not writable or not available right now."""
+    entities = runtime_data.appliance.entities_uid
+    return {
+        uid: value
+        for uid, value in options.items()
+        if (option := entities.get(uid)) is None
+        or (option.access == Access.READ_WRITE and option.available)
+    }
+
+
 async def write_through_selected_program(
     runtime_data: HCData, entity: HcEntity, value: float
 ) -> bool:
