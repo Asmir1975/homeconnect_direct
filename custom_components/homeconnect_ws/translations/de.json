@@ -2924,10 +2924,10 @@
         "name": "Wasserverbrauch gesamt"
       },
       "sensor_laundry_detergent_consumed": {
-        "name": "Waschmittelverbrauch gesamt"
+        "name": "i-DOS Waschmittel dosiert"
       },
       "sensor_laundry_softener_consumed": {
-        "name": "Weichspülerverbrauch gesamt"
+        "name": "i-DOS Weichspüler dosiert"
       },
       "sensor_washer_textile_type": {
         "name": "Erkannte Textilart",
