@@ -142,6 +142,14 @@ class HCNumber(HCEntity, NumberEntity):
                 self._runtime_data, self._entity, int(value)
             ):
                 return
+            if (
+                exc.code == 527
+                and self._runtime_data.appliance.selected_program is None
+                and self._entity.name in self._runtime_data.appliance.options
+            ):
+                raise ServiceValidationError(
+                    translation_domain=DOMAIN, translation_key="option_needs_program"
+                ) from None
             if exc.code == 400 and self._entity.name == FILL_QUANTITY:
                 raise ServiceValidationError(
                     translation_domain=DOMAIN, translation_key="coffee_quantity_rejected"
