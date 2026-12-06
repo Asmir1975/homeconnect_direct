@@ -8,12 +8,14 @@ from typing import TYPE_CHECKING
 
 from aiohttp.client_exceptions import ClientConnectionResetError
 from homeassistant.components.sensor import SensorEntity
-from homeassistant.const import CONF_HOST
+from homeassistant.const import CONF_HOST, Platform
 from homeassistant.core import callback
+from homeassistant.helpers import entity_registry as er
 from homeconnect_websocket import DisconnectedError, NotConnectedError
 
+from .const import DOMAIN
 from .entity import HCEntity
-from .helpers import create_entities
+from .helpers import create_entities, entity_is_available
 from .program_names import favorite_name_settings, program_labels
 
 _LOGGER = logging.getLogger(__name__)
@@ -23,6 +25,7 @@ if TYPE_CHECKING:
 
     from homeassistant.core import HomeAssistant
     from homeassistant.helpers.entity_platform import AddEntitiesCallback
+    from homeconnect_websocket.entities import Entity as HcEntity
 
     from . import HCConfigEntry, HCData
     from .entity_descriptions.descriptions_definitions import HCSensorEntityDescription
@@ -43,7 +46,7 @@ _RESET_OPERATION_STATES = frozenset({"finished", "inactive", "error", "aborting"
 
 
 async def async_setup_entry(
-    hass: HomeAssistant,  # noqa: ARG001
+    hass: HomeAssistant,
     config_entry: HCConfigEntry,
     async_add_entites: AddEntitiesCallback,
 ) -> None:
@@ -59,6 +62,54 @@ async def async_setup_entry(
         config_entry.runtime_data,
     )
     async_add_entites(entities)
+    _add_when_reported(hass, config_entry, async_add_entites)
+
+
+def _add_when_reported(
+    hass: HomeAssistant,
+    config_entry: HCConfigEntry,
+    async_add_entities: AddEntitiesCallback,
+) -> None:
+    """Add the sensors that need a first value, known ones right away."""
+    runtime_data = config_entry.runtime_data
+    registry = er.async_get(hass)
+    for description in runtime_data.available_entity_descriptions.get("sensor", []):
+        if getattr(description, "create_when_reported", False) is not True:
+            continue
+        unique_id = f"{runtime_data.appliance.info['deviceID']}-{description.key}"
+        if registry.async_get_entity_id(Platform.SENSOR, DOMAIN, unique_id):
+            async_add_entities([HCSensor(description, runtime_data)])
+        else:
+            _add_with_first_value(config_entry, description, async_add_entities)
+
+
+def _add_with_first_value(
+    config_entry: HCConfigEntry,
+    description: HCSensorEntityDescription,
+    async_add_entities: AddEntitiesCallback,
+) -> None:
+    """Add the sensor as soon as the Appliance lets it be read and sends a value."""
+    runtime_data = config_entry.runtime_data
+    source = runtime_data.appliance.entities[description.entity]
+    added = False
+
+    @callback
+    def add_if_reported() -> None:
+        nonlocal added
+        if (
+            not added
+            and source.value is not None
+            and entity_is_available(source, description.available_access)
+        ):
+            added = True
+            async_add_entities([HCSensor(description, runtime_data)])
+
+    async def on_update(_: HcEntity) -> None:
+        add_if_reported()
+
+    source.register_callback(on_update)
+    config_entry.async_on_unload(lambda: source.unregister_callback(on_update))
+    add_if_reported()
 
 
 class HCSensor(HCEntity, SensorEntity):

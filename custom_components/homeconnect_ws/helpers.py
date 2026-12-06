@@ -59,6 +59,8 @@ def create_entities(
     for entity_key, entity_class in entities_classes.items():
         if entity_key in runtime_data.available_entity_descriptions:
             for entity_description in runtime_data.available_entity_descriptions[entity_key]:
+                if getattr(entity_description, "create_when_reported", False) is True:
+                    continue
                 _LOGGER.debug("Creating Entity %s", entity_description.key)
                 try:
                     entity = entity_class(

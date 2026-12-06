@@ -75,6 +75,9 @@ class HCSensorEntityDescription(
     also_reset_when_ready: bool = False
     # State from an object value, like the error codes list.
     value_fn: Callable[[HcEntity], StateType] | None = None
+    # Some Appliances list the feature but never report it, so the sensor is
+    # only created with the first value.
+    create_when_reported: bool = False
 
 
 class HCBinarySensorEntityDescription(
