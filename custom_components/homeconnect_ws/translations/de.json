@@ -49,6 +49,7 @@
       "invalid_profile_file": "Profildatei ist ungültig"
     },
     "abort": {
+      "already_in_progress": "Konfigurationsablauf wird bereits ausgeführt",
       "auth_failed": "Authentifizierung fehlgeschlagen",
       "reauth_successful": "Erneute Authentifizierung war erfolgreich",
       "invalid_profile_file": "Profildatei ist ungültig",
