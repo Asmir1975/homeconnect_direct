@@ -49,6 +49,7 @@
       "invalid_profile_file": "Profile File is invalid"
     },
     "abort": {
+      "already_in_progress": "Configuration flow is already in progress",
       "auth_failed": "Authentication failed",
       "reauth_successful": "Re-authentication successful",
       "invalid_profile_file": "Profile File is invalid",

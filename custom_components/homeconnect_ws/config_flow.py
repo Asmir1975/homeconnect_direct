@@ -27,6 +27,7 @@ from homeassistant.const import (
     CONF_NAME,
 )
 from homeassistant.core import callback
+from homeassistant.data_entry_flow import AbortFlow
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.selector import (
     FileSelector,
@@ -261,6 +262,8 @@ class HomeConnectConfigFlow(ConfigFlow, domain=DOMAIN):
                     code = self._downloader.extract_code_from_redirect(redirect_url)
                     self._access_token = await self._downloader.async_get_access_token(code)
                     return await self.async_step_authorize_finish()
+                except AbortFlow:
+                    raise
                 except HCAuthError as err:
                     _LOGGER.warning("Home Connect authentication failed: %s", err)
                     errors["base"] = "invalid_auth"
@@ -309,6 +312,8 @@ class HomeConnectConfigFlow(ConfigFlow, domain=DOMAIN):
             if self.unique_id:
                 return await self.async_step_set_data()
             return await self.async_step_device_select()
+        except AbortFlow:
+            raise
         except HCAuthError as err:
             _LOGGER.warning("Home Connect profile download failed: %s", err)
             return self.async_abort(

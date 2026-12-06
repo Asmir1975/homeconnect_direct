@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import logging
 from binascii import Error as BinasciiError
 from typing import TYPE_CHECKING
 from unittest.mock import ANY, AsyncMock, MagicMock, Mock, call, patch
@@ -18,7 +19,7 @@ from custom_components.homeconnect_ws.const import (
     DOMAIN,
 )
 from custom_components.homeconnect_ws.hc_auth import HCAppliance
-from homeassistant.config_entries import SOURCE_IGNORE, SOURCE_USER
+from homeassistant.config_entries import SOURCE_IGNORE, SOURCE_USER, SOURCE_ZEROCONF
 from homeassistant.const import (
     CONF_DESCRIPTION,
     CONF_DEVICE,
@@ -43,6 +44,7 @@ from .const import (
     MOCK_TLS_DEVICE_ID_2,
     MOCK_TLS_DEVICE_INFO,
 )
+from .test_zeroconf import MOCK_ZEROCONF_DATA
 
 if TYPE_CHECKING:
     import pytest
@@ -1091,3 +1093,58 @@ async def test_process_profile(
         any_order=True,
     )
     mock_process_uploaded_file.assert_called_with(ANY, UPLOADED_FILE)
+
+
+async def test_user_login_aborts_when_discovery_in_progress(
+    hass: HomeAssistant,
+    monkeypatch: pytest.MonkeyPatch,
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    """Test the login path aborts quietly when a discovery flow for the appliance is open."""
+    monkeypatch.setattr(
+        config_flow,
+        "parse_device_description",
+        Mock(return_value=MOCK_TLS_DEVICE_DESCRIPTION),
+    )
+    downloaded = HCAppliance(
+        ha_id=MOCK_TLS_DEVICE_ID,
+        brand=MOCK_TLS_DEVICE_INFO["brand"],
+        vib=MOCK_TLS_DEVICE_INFO["vib"],
+        mac=MOCK_TLS_DEVICE_INFO["mac"],
+        appliance_type=MOCK_TLS_DEVICE_INFO["type"],
+        identifier=MOCK_TLS_DEVICE_ID,
+        connection_type="TLS",
+        key=MOCK_TLS_DEVICE_INFO["key"],
+        iv=None,
+        feature_mapping_filename="features.xml",
+        device_description_filename="description.xml",
+        device_description_xml=b"description",
+        feature_mapping_xml=b"features",
+    )
+    downloader = MagicMock()
+    downloader.get_authorize_url.return_value = "https://example.test/authorize"
+    downloader.extract_code_from_redirect.return_value = "code"
+    downloader.async_get_access_token = AsyncMock(return_value="token")
+    downloader.async_get_appliances = AsyncMock(return_value=[downloaded])
+    monkeypatch.setattr(config_flow, "HCProfileDownloader", Mock(return_value=downloader))
+
+    discovery = await hass.config_entries.flow.async_init(
+        DOMAIN, context={"source": SOURCE_ZEROCONF}, data=MOCK_ZEROCONF_DATA
+    )
+    assert discovery["type"] is FlowResultType.FORM
+
+    result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": SOURCE_USER})
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], user_input={"method": "login"}
+    )
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], user_input={"region": "eu"}
+    )
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"],
+        user_input={"redirect_url": "hcauth://auth/prod?code=code"},
+    )
+
+    assert result["type"] is FlowResultType.ABORT
+    assert result["reason"] == "already_in_progress"
+    assert not [r for r in caplog.records if r.levelno >= logging.ERROR]
