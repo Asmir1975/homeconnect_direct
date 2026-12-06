@@ -5877,6 +5877,9 @@
     "start_in_needs_program": {
       "message": "Bitte zuerst ein Programm wählen, dann die Startverzögerung setzen."
     },
+    "option_needs_program": {
+      "message": "Bitte zuerst ein Programm wählen, dann diese Option ändern."
+    },
     "start_in_not_supported": {
       "message": "Dieses Programm unterstützt keine Startverzögerung."
     },

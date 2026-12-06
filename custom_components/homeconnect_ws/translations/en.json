@@ -5877,6 +5877,9 @@
     "start_in_needs_program": {
       "message": "Select a program first, then set the delayed start."
     },
+    "option_needs_program": {
+      "message": "Select a program first, then change this option."
+    },
     "start_in_not_supported": {
       "message": "This program does not support delayed start."
     },
