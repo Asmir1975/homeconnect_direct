@@ -34,6 +34,11 @@ Control Bosch, Siemens and Neff appliances from Home Assistant over your local n
 
 ## Get started
 
+> [!NOTE]
+> Only relevant if you come from another Home Connect Local integration.<br>
+> Both use the `homeconnect_ws` folder, so only one can be installed and the Marketplace refuses this one.<br>
+> If you want to switch, see [#201](https://github.com/Asmir1975/homeconnect_direct/issues/201).
+
 1. Add the repository and install it.
 
    [![Open your Home Assistant instance and open this repository.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Asmir1975&repository=homeconnect_direct&category=integration)
