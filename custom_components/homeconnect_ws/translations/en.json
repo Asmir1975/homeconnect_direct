@@ -2924,10 +2924,10 @@
         "name": "Total water consumption"
       },
       "sensor_laundry_detergent_consumed": {
-        "name": "Total detergent consumption"
+        "name": "i-DOS detergent dosed"
       },
       "sensor_laundry_softener_consumed": {
-        "name": "Total softener consumption"
+        "name": "i-DOS softener dosed"
       },
       "sensor_washer_textile_type": {
         "name": "Detected textile type",
