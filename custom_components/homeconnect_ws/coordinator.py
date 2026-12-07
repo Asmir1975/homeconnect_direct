@@ -6,11 +6,14 @@ import asyncio
 import logging
 import time
 from copy import deepcopy
+from datetime import timedelta
 from typing import TYPE_CHECKING
 
 from aiohttp import WSServerHandshakeError
 from homeassistant.const import CONF_DESCRIPTION, CONF_DEVICE_ID, CONF_HOST
+from homeassistant.core import callback
 from homeassistant.exceptions import ConfigEntryError
+from homeassistant.helpers.event import async_track_time_interval
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
 from homeconnect_websocket import (
     AllreadyConnectedError,
@@ -24,12 +27,15 @@ from .const import (
     CONF_AES_IV,
     CONF_PSK,
     CONNECT_FAILURES_BEFORE_NOTICE,
+    CONNECTION_CHECK_INTERVAL,
     INITIAL_CONNECT_BACKOFF,
     MAX_CONNECT_BACKOFF,
     MAX_RECONECT_TIME,
 )
 
 if TYPE_CHECKING:
+    from datetime import datetime
+
     from homeassistant.core import HomeAssistant
 
     from . import HCConfigEntry
@@ -83,6 +89,11 @@ class HomeConnectCoordinator(DataUpdateCoordinator):
     async def _async_setup(self) -> None:
         self.config_entry.async_create_background_task(
             self.hass, self._connect(), f"homeconnect_ws_{self.name}"
+        )
+        self.config_entry.async_on_unload(
+            async_track_time_interval(
+                self.hass, self._check_connection, timedelta(seconds=CONNECTION_CHECK_INTERVAL)
+            )
         )
 
     async def _connect(self) -> None:
@@ -142,10 +153,7 @@ class HomeConnectCoordinator(DataUpdateCoordinator):
         if event == ConnectionState.RECONNECTING:
             if not self._reconnecting:
                 self._reconnecting = True
-                reconnect_timeout = int(self.hass.loop.time()) + MAX_RECONECT_TIME
-                self._reconnect_timer = self.hass.loop.call_at(
-                    reconnect_timeout, self._connection_reconnect_callback
-                )
+                self._start_reconnect_timer()
 
         elif event == ConnectionState.CONNECTED:
             self.connected = True
@@ -163,6 +171,27 @@ class HomeConnectCoordinator(DataUpdateCoordinator):
 
         self.async_set_updated_data(None)
 
+    @callback
+    def _check_connection(self, _now: datetime) -> None:
+        # The socket can close without a state callback. The session then stays
+        # in CONNECTED, so start the grace period here.
+        session = self.appliance.session
+        if (
+            self.connected
+            and self._reconnect_timer is None
+            and session.connection_state == ConnectionState.CONNECTED
+            and not session.connected
+        ):
+            self._start_reconnect_timer()
+            self.async_set_updated_data(None)
+
+    def _start_reconnect_timer(self) -> None:
+        if self._reconnect_timer is None:
+            reconnect_timeout = int(self.hass.loop.time()) + MAX_RECONECT_TIME
+            self._reconnect_timer = self.hass.loop.call_at(
+                reconnect_timeout, self._connection_reconnect_callback
+            )
+
     def _cancel_reconnect_timer(self) -> None:
         # A stale timer from an earlier disconnect must not fire during a later
         # one and mark the coordinator disconnected before that cycle's own
@@ -175,4 +204,11 @@ class HomeConnectCoordinator(DataUpdateCoordinator):
         self._reconnect_timer = None
         if not self.appliance.session.connected:
             self.connected = False
+            if self.appliance.session.connection_state == ConnectionState.CONNECTED:
+                # Closed without a state callback, so no reconnect is running.
+                self.logger.warning(
+                    "Lost the connection to %s and no reconnect is running. "
+                    "Reload the integration entry of this appliance to reconnect",
+                    self.name,
+                )
             self.async_set_updated_data(None)

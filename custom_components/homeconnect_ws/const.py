@@ -27,6 +27,7 @@ CONF_DEV_OVERRIDE_HOST: Final = "override_host"
 CONF_DEV_OVERRIDE_PSK: Final = "override_psk"
 
 MAX_RECONECT_TIME: Final = 300
+CONNECTION_CHECK_INTERVAL: Final = 60
 
 # Backoff for the initial connect loop in the coordinator (seconds). Separate from
 # the library's own reconnect backoff, which only covers an already-established session.
