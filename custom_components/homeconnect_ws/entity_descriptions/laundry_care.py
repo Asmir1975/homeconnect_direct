@@ -454,6 +454,11 @@ LAUNDRY_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             has_state_translation=True,
         ),
         HCSelectEntityDescription(
+            key="select_laundry_drying_target_fine_adjust",
+            entity="LaundryCare.Dryer.Option.DryingTargetAdjustment",
+            has_state_translation=True,
+        ),
+        HCSelectEntityDescription(
             key="select_laundry_refresher",
             entity="LaundryCare.Dryer.Option.Refresher",
             has_state_translation=True,

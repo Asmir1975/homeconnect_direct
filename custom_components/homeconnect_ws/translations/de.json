@@ -4663,6 +4663,15 @@
           "extradry": "Extratrocken"
         }
       },
+      "select_laundry_drying_target_fine_adjust": {
+        "name": "Trockenziel Feineinstellung",
+        "state": {
+          "off": "Aus",
+          "plus1": "Plus 1",
+          "plus2": "Plus 2",
+          "plus3": "Plus 3"
+        }
+      },
       "select_laundry_refresher": {
         "name": "Auffrischen",
         "state": {

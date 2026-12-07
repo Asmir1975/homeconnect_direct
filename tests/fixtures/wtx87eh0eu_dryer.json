@@ -1,0 +1,157 @@
+{
+  "entry_data": {
+    "description": {
+      "info": {
+        "brand": "BOSCH",
+        "type": "Dryer",
+        "model": "WTX87EH0EU",
+        "vib": "WTX87EH0EU",
+        "deviceID": "**REDACTED**"
+      },
+      "option": [
+        {
+          "access": "none",
+          "available": false,
+          "contentType": "enumeration",
+          "enumeration": {
+            "0": "IronDry",
+            "1": "GentleDry",
+            "2": "CupboardDry",
+            "3": "CupboardDryPlus",
+            "4": "ExtraDry"
+          },
+          "initValue": "2",
+          "max": "4",
+          "min": "0",
+          "name": "LaundryCare.Dryer.Option.DryingTarget",
+          "protocolType": "Integer",
+          "refCID": 3,
+          "refDID": 128,
+          "uid": 25857
+        },
+        {
+          "access": "none",
+          "available": false,
+          "contentType": "enumeration",
+          "enumeration": {
+            "0": "Off",
+            "1": "Plus1",
+            "2": "Plus2",
+            "3": "Plus3"
+          },
+          "initValue": "0",
+          "name": "LaundryCare.Dryer.Option.DryingTargetAdjustment",
+          "protocolType": "Integer",
+          "refCID": 3,
+          "refDID": 128,
+          "uid": 25862
+        },
+        {
+          "access": "none",
+          "available": false,
+          "contentType": "boolean",
+          "default": "false",
+          "initValue": "false",
+          "name": "LaundryCare.Dryer.Option.Gentle",
+          "protocolType": "Boolean",
+          "refCID": 1,
+          "refDID": 0,
+          "uid": 25860
+        },
+        {
+          "access": "none",
+          "available": false,
+          "contentType": "enumeration",
+          "default": "60",
+          "enumeration": {
+            "0": "Off",
+            "120": "Min120",
+            "180": "Min180",
+            "30": "Min30",
+            "60": "Min60",
+            "90": "Min90"
+          },
+          "initValue": "60",
+          "max": "180",
+          "min": "0",
+          "name": "LaundryCare.Dryer.Option.WrinkleGuard",
+          "protocolType": "Integer",
+          "refCID": 3,
+          "refDID": 128,
+          "uid": 25859
+        }
+      ],
+      "program": [
+        {
+          "available": false,
+          "name": "LaundryCare.Dryer.Program.Cotton",
+          "options": [
+            {
+              "access": "readwrite",
+              "available": true,
+              "liveUpdate": true,
+              "refUID": 25857
+            },
+            {
+              "access": "readwrite",
+              "available": true,
+              "liveUpdate": true,
+              "refUID": 25862
+            },
+            {
+              "access": "readwrite",
+              "available": true,
+              "liveUpdate": true,
+              "refUID": 25860
+            },
+            {
+              "access": "readwrite",
+              "available": true,
+              "liveUpdate": true,
+              "refUID": 25859
+            }
+          ],
+          "uid": 29953
+        }
+      ],
+      "status": [
+        {
+          "access": "read",
+          "available": true,
+          "contentType": "enumeration",
+          "enumeration": {
+            "0": "Inactive",
+            "1": "Ready",
+            "2": "DelayedStart",
+            "3": "Run",
+            "4": "Pause",
+            "5": "ActionRequired",
+            "6": "Finished",
+            "7": "Error",
+            "8": "Aborting"
+          },
+          "initValue": "0",
+          "name": "BSH.Common.Status.OperationState",
+          "protocolType": "Integer",
+          "refCID": 3,
+          "refDID": 128,
+          "uid": 552
+        }
+      ],
+      "activeProgram": {
+        "access": "read",
+        "available": true,
+        "fullOptionSet": false,
+        "name": "BSH.Common.Root.ActiveProgram",
+        "uid": 256
+      },
+      "selectedProgram": {
+        "access": "readwrite",
+        "available": true,
+        "fullOptionSet": false,
+        "name": "BSH.Common.Root.SelectedProgram",
+        "uid": 257
+      }
+    }
+  }
+}

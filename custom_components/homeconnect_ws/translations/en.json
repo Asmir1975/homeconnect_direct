@@ -4772,6 +4772,15 @@
           "extradry": "Extra dry"
         }
       },
+      "select_laundry_drying_target_fine_adjust": {
+        "name": "Drying target fine adjust",
+        "state": {
+          "off": "Off",
+          "plus1": "Plus 1",
+          "plus2": "Plus 2",
+          "plus3": "Plus 3"
+        }
+      },
       "select_laundry_refresher": {
         "name": "Refresher",
         "state": {
