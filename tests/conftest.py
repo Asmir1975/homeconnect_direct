@@ -10,7 +10,7 @@ from zipfile import ZipFile
 
 import pytest
 from custom_components import homeconnect_ws
-from custom_components.homeconnect_ws import coordinator, entity_descriptions
+from custom_components.homeconnect_ws import config_flow, coordinator, entity_descriptions
 from homeconnect_websocket.testutils import MockAppliance
 
 if TYPE_CHECKING:
@@ -36,6 +36,17 @@ pytest_plugins = ["homeconnect_websocket.testutils"]
 def auto_enable_custom_integrations(enable_custom_integrations: None) -> None:  # noqa: ARG001
     """Enable custom integrations defined in the test dir."""
     return
+
+
+@pytest.fixture(autouse=True)
+def mock_ipv4_resolver(monkeypatch: pytest.MonkeyPatch) -> MagicMock:
+    """Mock the IPv4 lookup of the config flow, without an answer by default."""
+    resolver = MagicMock(async_request=AsyncMock())
+    resolver.return_value = resolver
+    resolver.ip_addresses_by_version.return_value = []
+    monkeypatch.setattr(config_flow, "AddressResolverIPv4", resolver)
+    monkeypatch.setattr(config_flow, "async_get_instance", AsyncMock())
+    return resolver
 
 
 @pytest.fixture

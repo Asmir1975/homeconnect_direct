@@ -8,6 +8,8 @@ from typing import TYPE_CHECKING
 from unittest.mock import ANY, Mock
 from uuid import uuid4
 
+import pytest
+from aiohttp import ClientConnectionError
 from custom_components.homeconnect_ws import config_flow
 from custom_components.homeconnect_ws.const import (
     CONF_AES_IV,
@@ -21,6 +23,7 @@ from homeassistant.const import CONF_DESCRIPTION, CONF_DEVICE_ID, CONF_HOST, CON
 from homeassistant.data_entry_flow import FlowResultType
 from homeassistant.helpers.service_info.zeroconf import ZeroconfServiceInfo
 from pytest_homeassistant_custom_component.common import MockConfigEntry
+from zeroconf import NotRunningException
 
 from . import MockAppliance
 from .const import (
@@ -33,7 +36,6 @@ from .const import (
 if TYPE_CHECKING:
     from unittest.mock import AsyncMock, MagicMock
 
-    import pytest
     from homeassistant.core import HomeAssistant
 
 MOCK_ZEROCONF_DATA = ZeroconfServiceInfo(
@@ -271,6 +273,116 @@ async def test_zeroconf_updates_ipv6_host(
     assert result["reason"] == "already_configured"
     assert mock_config.data[CONF_HOST] == "2001:db8::1"
     mock_setup_entry.assert_not_awaited()
+
+
+async def test_zeroconf_replaces_ipv6_host(
+    hass: HomeAssistant,
+    mock_setup_entry: AsyncMock,
+) -> None:
+    """Test a stored IPv6 host is replaced once the appliance is found with IPv4."""
+    mock_config = MockConfigEntry(
+        domain=DOMAIN,
+        data={**MOCK_CONFIG_DATA, CONF_HOST: "2001:db8::1"},
+        unique_id=MOCK_TLS_DEVICE_ID,
+    )
+    mock_config.add_to_hass(hass)
+
+    result = await hass.config_entries.flow.async_init(
+        DOMAIN,
+        context={"source": SOURCE_ZEROCONF},
+        data=replace(MOCK_ZEROCONF_DATA, ip_address=IPV4_ADDRESS, ip_addresses=[IPV4_ADDRESS]),
+    )
+
+    assert result["type"] is FlowResultType.ABORT
+    assert result["reason"] == "already_configured"
+    assert mock_config.data[CONF_HOST] == "192.168.1.23"
+    mock_setup_entry.assert_not_awaited()
+
+
+async def async_start_ipv6_flow(hass: HomeAssistant) -> dict:
+    """Run the setup of an appliance found with IPv6 only up to the connection test."""
+    result = await hass.config_entries.flow.async_init(
+        DOMAIN,
+        context={"source": SOURCE_ZEROCONF},
+        data=replace(MOCK_ZEROCONF_DATA, ip_address=IPV6_ADDRESS, ip_addresses=[IPV6_ADDRESS]),
+    )
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], user_input={"method": "upload"}
+    )
+    return await hass.config_entries.flow.async_configure(
+        result["flow_id"], user_input={CONF_FILE: UPLOADED_FILE}
+    )
+
+
+async def test_zeroconf_unreachable_ipv6(
+    hass: HomeAssistant,
+    mock_process_profile_file: MagicMock,  # noqa: ARG001
+    mock_setup_entry: AsyncMock,
+    mock_ipv4_resolver: MagicMock,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Test the announced IPv4 address replaces an unreachable IPv6 address."""
+    appliance = MockAppliance(MOCK_TLS_DEVICE_INFO)
+    monkeypatch.setattr(config_flow, "HomeAppliance", appliance)
+    appliance._connect.side_effect = [ClientConnectionError(), None]
+    mock_ipv4_resolver.ip_addresses_by_version.return_value = [IPV4_ADDRESS]
+
+    result = await async_start_ipv6_flow(hass)
+
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert result["data"][CONF_HOST] == "192.168.1.23"
+    assert CONF_MANUAL_HOST not in result["data"]
+    mock_ipv4_resolver.assert_called_once_with(MOCK_ZEROCONF_DATA.hostname)
+    mock_setup_entry.assert_awaited_once()
+
+
+async def test_zeroconf_reachable_ipv6(
+    hass: HomeAssistant,
+    mock_process_profile_file: MagicMock,  # noqa: ARG001
+    mock_setup_entry: AsyncMock,
+    mock_ipv4_resolver: MagicMock,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Test a working IPv6 address is kept without a lookup."""
+    monkeypatch.setattr(config_flow, "HomeAppliance", MockAppliance(MOCK_TLS_DEVICE_INFO))
+
+    result = await async_start_ipv6_flow(hass)
+
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert result["data"][CONF_HOST] == "2001:db8::1"
+    mock_ipv4_resolver.assert_not_called()
+    mock_setup_entry.assert_awaited_once()
+
+
+@pytest.mark.parametrize("lookup_error", [None, NotRunningException()])
+async def test_zeroconf_confirmed_host_is_not_manual(  # noqa: PLR0913, PLR0917
+    hass: HomeAssistant,
+    mock_process_profile_file: MagicMock,  # noqa: ARG001
+    mock_setup_entry: AsyncMock,
+    mock_ipv4_resolver: MagicMock,
+    monkeypatch: pytest.MonkeyPatch,
+    lookup_error: Exception | None,
+) -> None:
+    """Test confirming the suggested host keeps it open for updates from discovery."""
+    appliance = MockAppliance(MOCK_TLS_DEVICE_INFO)
+    monkeypatch.setattr(config_flow, "HomeAppliance", appliance)
+    appliance._connect.side_effect = [ClientConnectionError(), None]
+    mock_ipv4_resolver.async_request.side_effect = lookup_error
+
+    result = await async_start_ipv6_flow(hass)
+
+    assert result["type"] is FlowResultType.FORM
+    assert result["step_id"] == "host"
+    assert result["errors"]["base"] == "cannot_connect"
+
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], user_input={CONF_HOST: "2001:db8::1"}
+    )
+
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert result["data"][CONF_HOST] == "2001:db8::1"
+    assert CONF_MANUAL_HOST not in result["data"]
+    mock_setup_entry.assert_awaited_once()
 
 
 async def test_zeroconf_invalid_discovery_info(

@@ -17,6 +17,7 @@ import homeassistant.helpers.config_validation as cv
 import voluptuous as vol
 from aiohttp import ClientConnectionError, ClientConnectorSSLError, WSServerHandshakeError
 from homeassistant.components.file_upload import process_uploaded_file
+from homeassistant.components.zeroconf import async_get_instance
 from homeassistant.config_entries import SOURCE_IGNORE, ConfigFlow, OptionsFlowWithReload
 from homeassistant.const import (
     CONF_DESCRIPTION,
@@ -47,6 +48,8 @@ from homeconnect_websocket import (
     ParserError,
     parse_device_description,
 )
+from zeroconf import AddressResolverIPv4, IPVersion
+from zeroconf import Error as ZeroconfError
 
 from . import HC_KEY, HCConfig
 from .const import (
@@ -73,6 +76,8 @@ if TYPE_CHECKING:
 _LOGGER = logging.getLogger(__name__)
 
 CONF_REGION = "region"
+
+IPV4_LOOKUP_TIMEOUT_MS = 3000
 
 CONFIG_FILE_SCHEMA = vol.Schema(
     {
@@ -155,6 +160,7 @@ class HomeConnectConfigFlow(ConfigFlow, domain=DOMAIN):
         self.global_config: HCConfig | None = None
         self._downloader: HCProfileDownloader | None = None
         self._access_token: str | None = None
+        self._mdns_name: str | None = None
 
     def _process_profile_file(
         self, uploaded_file_id: str
@@ -167,6 +173,29 @@ class HomeConnectConfigFlow(ConfigFlow, domain=DOMAIN):
             msg = "Unexpected profile file suffix: %s"
             raise ValueError(msg, config_path.name)
 
+    async def _async_find_ipv4_host(self) -> bool:
+        """Replace an unreachable IPv6 address or host name by the announced IPv4 address."""
+        if (
+            self.reauth_entry
+            or self.data.get(CONF_MANUAL_HOST)
+            or self._mdns_name is None
+            or is_ipv4(self.data[CONF_HOST])
+        ):
+            return False
+        zeroconf = await async_get_instance(self.hass)
+        try:
+            resolver = AddressResolverIPv4(self._mdns_name)
+            await resolver.async_request(zeroconf, IPV4_LOOKUP_TIMEOUT_MS)
+        except ZeroconfError as ex:
+            _LOGGER.debug("IPv4 lookup failed: %r", ex)
+            return False
+        for address in resolver.ip_addresses_by_version(IPVersion.V4Only):
+            if not address.is_link_local and not address.is_unspecified:
+                _LOGGER.debug("Using IPv4 %s instead of %s", address, self.data[CONF_HOST])
+                self.data[CONF_HOST] = str(address)
+                return True
+        return False
+
     def _set_encryption_keys(self, appliance_info: dict) -> None:
         self.data[CONF_MODE] = appliance_info["connectionType"]
         if self.data[CONF_MODE] == "TLS":
@@ -174,6 +203,7 @@ class HomeConnectConfigFlow(ConfigFlow, domain=DOMAIN):
                 self.data[CONF_HOST] = (
                     f"{appliance_info['brand']}-{appliance_info['type']}-{appliance_info['haId']}"
                 )
+                self._mdns_name = f"{self.data[CONF_HOST]}.local."
                 _LOGGER.debug("Set Host to: %s", self.data[CONF_HOST])
             self.data[CONF_PSK] = appliance_info["key"]
         else:
@@ -470,6 +500,8 @@ class HomeConnectConfigFlow(ConfigFlow, domain=DOMAIN):
         finally:
             await appliance.close()
         if self.errors:
+            if await self._async_find_ipv4_host():
+                return await self.async_step_test_connection()
             _LOGGER.debug("Connection error, showing host step")
             return await self.async_step_host()
         _LOGGER.debug("config vaild, adding config entry")
@@ -478,7 +510,8 @@ class HomeConnectConfigFlow(ConfigFlow, domain=DOMAIN):
     async def async_step_host(self, user_input: dict[str, Any] | None = None) -> FlowResult:
         """Handle Host setting."""
         if user_input is not None:
-            self.data[CONF_MANUAL_HOST] = True
+            if user_input[CONF_HOST] != self.data[CONF_HOST]:
+                self.data[CONF_MANUAL_HOST] = True
             self.data[CONF_HOST] = user_input[CONF_HOST]
             _LOGGER.debug("User set Host to: %s", self.data[CONF_HOST])
             return await self.async_step_test_connection()
@@ -557,6 +590,7 @@ class HomeConnectConfigFlow(ConfigFlow, domain=DOMAIN):
                 updates = {CONF_HOST: host}
             self._abort_if_unique_id_configured(updates=updates)
             self.data[CONF_HOST] = host
+            self._mdns_name = discovery_info.hostname
             self.data[CONF_NAME] = (
                 f"{discovery_info.properties['brand']} {discovery_info.properties['type']}"
             )
