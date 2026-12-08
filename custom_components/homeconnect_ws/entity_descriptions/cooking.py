@@ -16,6 +16,7 @@ from homeassistant.const import (
     UnitOfTemperature,
     UnitOfTime,
 )
+from homeconnect_websocket.entities import Access
 
 from custom_components.homeconnect_ws.helpers import get_groups_from_regex
 
@@ -37,6 +38,9 @@ if TYPE_CHECKING:
     from collections.abc import Callable
 
     from homeconnect_websocket import HomeAppliance
+    from homeconnect_websocket.entities import Entity as HcEntity
+
+    from .descriptions_definitions import ExtraAttributeDict
 
 
 def _append_oven_cavity_extra_status(
@@ -503,6 +507,51 @@ def _append_hob_zone_program_status(
         )
 
 
+def _moveable_zone_attributes(appliance: HomeAppliance, zone: str) -> list[ExtraAttributeDict]:
+    """
+    Return where the pot stands and how big it is, for zones that follow the pot.
+
+    Seen on CIT36YWBB: zones 001 to 016 report Position, LengthX and LengthY with access
+    read while a pot is moved. Hobs with fixed zones (EX851LYV5E) report them readstatic.
+    The unit depends on the model, so the values stay as sent.
+    """
+    attributes: list[ExtraAttributeDict] = []
+    for name, field in (("Position", "Position"), ("Length X", "LengthX"), ("Length Y", "LengthY")):
+        entity = appliance.entities.get(f"Cooking.Hob.Status.Zone.{zone}.{field}")
+        if entity is not None and entity.access == Access.READ:
+            attributes.append({"name": name, "entity": entity.name, "update": True})
+    return attributes
+
+
+_HOB_FIXED_ZONE_STATE = re.compile(r"^Cooking\.Hob\.Status\.Zone\.(F[0-9]+)\.State$")
+
+
+def hob_hot_area_lists(appliance: HomeAppliance) -> dict[int, tuple[str, HcEntity]]:
+    """
+    Status lists of the fixed zones of a full-surface hob, by list uid.
+
+    Seen on CIT36YWBB: the fixed zones F00 to F55 have a static state, and the
+    status list of a zone is available while the glass there is hot. Its uid
+    is one below the uid of the zone's Position.
+    """
+    lists = {}
+    for name, entity in appliance.entities.items():
+        match = _HOB_FIXED_ZONE_STATE.match(name)
+        if match is None or getattr(entity, "access", None) != Access.READ_STATIC:
+            continue
+        position = appliance.entities.get(f"Cooking.Hob.Status.Zone.{match[1]}.Position")
+        if position is not None:
+            lists[position.uid - 1] = (match[1], position)
+    return lists
+
+
+def generate_hob_hot_areas(appliance: HomeAppliance) -> HCSensorEntityDescription | None:
+    """Get the hot areas sensor of a full-surface hob."""
+    if not hob_hot_area_lists(appliance):
+        return None
+    return HCSensorEntityDescription(key="sensor_hob_hot_areas")
+
+
 def generate_hob_zones(appliance: HomeAppliance) -> HCFanEntityDescription:
     """Get Oven status descriptions."""
     pattern = re.compile(r"^Cooking\.Hob\.Status\.Zone\.([0-9]*)\..*$")
@@ -548,7 +597,8 @@ def generate_hob_zones(appliance: HomeAppliance) -> HCFanEntityDescription:
                         {
                             "name": "Type",
                             "entity": f"Cooking.Hob.Status.Zone.{group[0]}.Type",
-                        }
+                        },
+                        *_moveable_zone_attributes(appliance, group[0]),
                     ],
                 )
             )
@@ -1357,6 +1407,7 @@ COOKING_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
     "light": [generate_hood_light, generate_hood_ambient_light, generate_oven_cavity_light],
     "fan": [generate_hood_fan],
     "hood_level": [generate_hood_level_select],
+    "hot_areas": [generate_hob_hot_areas],
     "button": [
         HCButtonEntityDescription(
             key="button_hood_carbon_filter_reset",

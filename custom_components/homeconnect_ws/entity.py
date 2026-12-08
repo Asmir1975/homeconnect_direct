@@ -40,6 +40,7 @@ class HCEntity(CoordinatorEntity, Entity):
     _entity: HcEntity | None = None
     _entities: list[HcEntity]
     _extra_attributes: list[ExtraAttributeDict]
+    _attribute_entities: list[HcEntity]
     _has_callback: bool = False
     _lockable_setting: bool = False
 
@@ -58,6 +59,7 @@ class HCEntity(CoordinatorEntity, Entity):
 
         self._entities = []
         self._extra_attributes = []
+        self._attribute_entities = []
         if entity_description.entity:
             self._entity = self._runtime_data.appliance.entities[entity_description.entity]
             self._entities.append(self._runtime_data.appliance.entities[entity_description.entity])
@@ -80,14 +82,17 @@ class HCEntity(CoordinatorEntity, Entity):
             for extra_attribute in entity_description.extra_attributes:
                 if extra_attribute["entity"] in self._runtime_data.appliance.entities:
                     self._extra_attributes.append(extra_attribute)
+                    entity = self._runtime_data.appliance.entities[extra_attribute["entity"]]
+                    if extra_attribute.get("update") and entity not in self._entities:
+                        self._attribute_entities.append(entity)
 
     async def async_added_to_hass(self) -> None:
         await super().async_added_to_hass()
-        for entity in self._entities:
+        for entity in (*self._entities, *self._attribute_entities):
             entity.register_callback(self.callback)
 
     async def async_will_remove_from_hass(self) -> None:
-        for entity in self._entities:
+        for entity in (*self._entities, *self._attribute_entities):
             entity.unregister_callback(self.callback)
 
     @property

@@ -28,6 +28,7 @@ class ExtraAttributeDict(TypedDict):
     name: str
     entity: str
     value_fn: NotRequired[Callable[[HcEntity], StateType]]
+    update: NotRequired[bool]
 
 
 class HCEntityDescription(EntityDescription, frozen_or_thawed=True):
@@ -154,6 +155,7 @@ class EntityDescriptions(TypedDict):
     light: list[HCLightEntityDescription]
     fan: list[HCFanEntityDescription]
     hood_level: list[HCFanEntityDescription]
+    hot_areas: list[HCSensorEntityDescription]
 
 
 _EntityDescriptionsDefinitionsType = dict[
@@ -174,6 +176,7 @@ _EntityDescriptionsDefinitionsType = dict[
         "light",
         "fan",
         "hood_level",
+        "hot_areas",
         "dynamic",
     ],
     list[
@@ -200,6 +203,7 @@ _EntityDescriptionsType = dict[
         "light",
         "fan",
         "hood_level",
+        "hot_areas",
     ],
     list[HCEntityDescription],
 ]

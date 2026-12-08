@@ -1991,6 +1991,9 @@
           "none": "No message"
         }
       },
+      "sensor_hob_hot_areas": {
+        "name": "Hot areas"
+      },
       "sensor_hob_message": {
         "name": "Message",
         "state": {

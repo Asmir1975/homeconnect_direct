@@ -1991,6 +1991,9 @@
           "none": "Keine Meldung"
         }
       },
+      "sensor_hob_hot_areas": {
+        "name": "Heiße Bereiche"
+      },
       "sensor_hob_message": {
         "name": "Meldung",
         "state": {

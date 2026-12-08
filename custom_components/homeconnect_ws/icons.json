@@ -421,6 +421,9 @@
             "sensor_finish_in": {
                 "default": "mdi:clock-end"
             },
+            "sensor_hob_hot_areas": {
+                "default": "mdi:heat-wave"
+            },
             "sensor_hob_message": {
                 "default": "mdi:message-alert-outline",
                 "state": {

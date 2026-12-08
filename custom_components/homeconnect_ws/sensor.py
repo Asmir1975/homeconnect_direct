@@ -15,6 +15,7 @@ from homeconnect_websocket import DisconnectedError, NotConnectedError
 
 from .const import DOMAIN
 from .entity import HCEntity
+from .entity_descriptions.cooking import hob_hot_area_lists
 from .helpers import create_entities, entity_is_available
 from .program_names import favorite_name_settings, program_labels
 
@@ -58,6 +59,7 @@ async def async_setup_entry(
             "active_program": HCActiveProgram,
             "wifi": HCWiFI,
             "host": HCHost,
+            "hot_areas": HCHotAreas,
         },
         config_entry.runtime_data,
     )
@@ -302,3 +304,45 @@ class HCHost(HCEntity, SensorEntity):
     @property
     def native_value(self) -> str:
         return self._runtime_data.coordinator.config_entry.data[CONF_HOST]
+
+
+class HCHotAreas(HCEntity, SensorEntity):
+    """Fixed zones of a full-surface hob where the glass is still hot."""
+
+    def __init__(
+        self,
+        entity_description: HCSensorEntityDescription,
+        runtime_data: HCData,
+    ) -> None:
+        super().__init__(entity_description, runtime_data)
+        self._lists = hob_hot_area_lists(runtime_data.appliance)
+
+    async def async_added_to_hass(self) -> None:
+        await super().async_added_to_hass()
+        self._runtime_data.appliance.register_list_callback(self._list_callback)
+
+    async def async_will_remove_from_hass(self) -> None:
+        self._runtime_data.appliance.unregister_list_callback(self._list_callback)
+        await super().async_will_remove_from_hass()
+
+    async def _list_callback(self, uid: int) -> None:
+        if uid in self._lists:
+            self.async_write_ha_state()
+
+    def _hot_areas(self) -> list[tuple[str, HcEntity]]:
+        # A list left out of the description changes is at its default: not available.
+        availability = self._runtime_data.appliance.list_availability
+        return [area for uid, area in sorted(self._lists.items()) if availability.get(uid)]
+
+    @property
+    def native_value(self) -> int:
+        return len(self._hot_areas())
+
+    @property
+    def extra_state_attributes(self) -> dict:
+        return {
+            "Areas": [
+                {"name": zone, "x": position.value["x"], "y": position.value["y"]}
+                for zone, position in self._hot_areas()
+            ]
+        }
