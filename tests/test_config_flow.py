@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import logging
 from binascii import Error as BinasciiError
+from ipaddress import ip_address
 from typing import TYPE_CHECKING
 from unittest.mock import ANY, AsyncMock, MagicMock, Mock, call, patch
 from uuid import uuid4
@@ -610,6 +611,70 @@ async def test_user_set_host(
     appliance._close.assert_awaited_once()
 
     mock_setup_entry.assert_awaited_once()
+
+
+async def test_user_unresolvable_host_name(
+    hass: HomeAssistant,
+    mock_process_profile_file: MagicMock,  # noqa: ARG001
+    mock_setup_entry: AsyncMock,
+    mock_ipv4_resolver: MagicMock,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Test the announced IPv4 address replaces a host name that can not be reached."""
+    appliance = MockAppliance(MOCK_TLS_DEVICE_INFO)
+    monkeypatch.setattr(config_flow, "HomeAppliance", appliance)
+    appliance._connect.side_effect = [ClientConnectionError(), None]
+    mock_ipv4_resolver.ip_addresses_by_version.return_value = [
+        ip_address("169.254.1.2"),
+        ip_address("192.168.1.23"),
+    ]
+
+    result = await async_start_upload_flow(hass)
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], user_input={CONF_FILE: UPLOADED_FILE}
+    )
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], user_input={CONF_DEVICE: MOCK_TLS_DEVICE_ID}
+    )
+
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert result["data"][CONF_HOST] == "192.168.1.23"
+    assert CONF_MANUAL_HOST not in result["data"]
+    mock_ipv4_resolver.assert_called_once_with("Test_Brand-Test_TLS-010203040506070809.local.")
+    assert appliance._connect.await_count == 2
+    assert appliance._close.await_count == 2
+    mock_setup_entry.assert_awaited_once()
+
+
+async def test_user_typed_host_is_not_replaced(
+    hass: HomeAssistant,
+    mock_process_profile_file: MagicMock,  # noqa: ARG001
+    mock_ipv4_resolver: MagicMock,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Test there is no IPv4 lookup for a host the user typed."""
+    appliance = MockAppliance(MOCK_TLS_DEVICE_INFO)
+    monkeypatch.setattr(config_flow, "HomeAppliance", appliance)
+    appliance._connect.side_effect = ClientConnectionError()
+
+    result = await async_start_upload_flow(hass)
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], user_input={CONF_FILE: UPLOADED_FILE}
+    )
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], user_input={CONF_DEVICE: MOCK_TLS_DEVICE_ID}
+    )
+    assert result["step_id"] == "host"
+    mock_ipv4_resolver.reset_mock()
+    mock_ipv4_resolver.ip_addresses_by_version.return_value = [ip_address("192.168.1.23")]
+
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], user_input={CONF_HOST: "my-oven.lan"}
+    )
+
+    assert result["step_id"] == "host"
+    assert appliance.host == "my-oven.lan"
+    mock_ipv4_resolver.assert_not_called()
 
 
 async def test_user_auth_failed_ssl_error(
