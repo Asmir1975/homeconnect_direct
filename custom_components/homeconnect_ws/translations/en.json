@@ -14,7 +14,7 @@
       },
       "host": {
         "title": "Enter Hostname",
-        "description": "Try manually entering your Appliance Hostname or IP-Address",
+        "description": "Enter the IP address of your appliance, usually the IPv4 address. Your router lists it.",
         "data": {
           "host": "Host / IP-Address"
         }
