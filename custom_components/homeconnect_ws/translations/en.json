@@ -5055,6 +5055,14 @@
           "highforce": "High"
         }
       },
+      "select_refrigerator_door_assistant_fridge_trigger": {
+        "name": "Fridge Door Assistant trigger",
+        "state": {
+          "push": "Push",
+          "pull": "Pull",
+          "pushpull": "PushPull"
+        }
+      },
       "select_refrigerator_door_assistant_fridge_force": {
         "name": "Fridge Door Assistant force",
         "state": {
@@ -5632,6 +5640,12 @@
       },
       "number_sabbath_mode_duration": {
         "name": "Sabbath mode duration"
+      },
+      "number_door_assistant_timeout_freezer": {
+        "name": "Freezer Door Assistant timeout"
+      },
+      "number_door_assistant_timeout_fridge": {
+        "name": "Fridge Door Assistant timeout"
       },
       "number_setpoint_freezer": {
         "name": "Freezer Temperature"
