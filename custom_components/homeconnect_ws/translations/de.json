@@ -14,7 +14,7 @@
       },
       "host": {
         "title": "Hostnamen eingeben",
-        "description": "Versuchen Sie, den Hostnamen oder die IP-Adresse Ihres Geräts manuell einzugeben",
+        "description": "Geben Sie die IP-Adresse Ihres Geräts ein, meist die IPv4-Adresse. Sie steht in Ihrem Router.",
         "data": {
           "host": "Host / IP-Adresse"
         }
