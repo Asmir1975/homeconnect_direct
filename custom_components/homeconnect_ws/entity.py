@@ -7,9 +7,11 @@ from typing import TYPE_CHECKING
 
 from homeassistant.const import CONF_DESCRIPTION
 from homeassistant.helpers.entity import Entity
+from homeassistant.helpers.translation import async_get_cached_translations
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from homeconnect_websocket.entities import Access, Setting
 
+from .const import DOMAIN, OVEN_CAVITY_POSITIONS
 from .helpers import (
     entity_is_available,
     is_access_only_command,
@@ -55,6 +57,11 @@ class HCEntity(CoordinatorEntity, Entity):
         self._attr_device_info: DeviceInfo = runtime_data.device_info
         if entity_description.translation_key is None:
             self._attr_translation_key = entity_description.key
+        position = (entity_description.translation_placeholders or {}).get("group_name", "").strip()
+        if position in OVEN_CAVITY_POSITIONS:
+            self._attr_translation_placeholders = {
+                "group_name": f" {self._position_name(position)}"
+            }
 
         self._entities = []
         self._extra_attributes = []
@@ -80,6 +87,13 @@ class HCEntity(CoordinatorEntity, Entity):
             for extra_attribute in entity_description.extra_attributes:
                 if extra_attribute["entity"] in self._runtime_data.appliance.entities:
                     self._extra_attributes.append(extra_attribute)
+
+    def _position_name(self, position: str) -> str:
+        """Return the translated position of an oven cavity."""
+        hass = self.coordinator.hass
+        translations = async_get_cached_translations(hass, hass.config.language, "entity", DOMAIN)
+        key = f"component.{DOMAIN}.entity.sensor.sensor_oven_cavity_selector.state"
+        return translations.get(f"{key}.{position.lower()}", position)
 
     async def async_added_to_hass(self) -> None:
         await super().async_added_to_hass()

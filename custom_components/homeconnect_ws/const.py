@@ -34,3 +34,6 @@ INITIAL_CONNECT_BACKOFF: Final = 2
 MAX_CONNECT_BACKOFF: Final = 60
 
 CONF_FILTER_UNSAVED_FAVORITES: Final = "filter_unsaved_favorites"
+
+# Cavity positions with a translated name, as listed by CavitySelector
+OVEN_CAVITY_POSITIONS = ("Bottom", "Top")

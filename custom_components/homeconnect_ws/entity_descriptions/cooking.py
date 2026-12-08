@@ -17,6 +17,7 @@ from homeassistant.const import (
     UnitOfTime,
 )
 
+from custom_components.homeconnect_ws.const import OVEN_CAVITY_POSITIONS
 from custom_components.homeconnect_ws.helpers import get_groups_from_regex
 
 from .common import software_messages
@@ -37,6 +38,17 @@ if TYPE_CHECKING:
     from collections.abc import Callable
 
     from homeconnect_websocket import HomeAppliance
+
+
+def _oven_group_name(appliance: HomeAppliance, groups: set[tuple[str]], group: tuple[str]) -> str:
+    """Get the name suffix that tells the cavities of an oven apart."""
+    if len(groups) == 1:
+        return ""
+    selector = appliance.entities.get(f"Cooking.Oven.Status.Cavity.{group[0]}.CavitySelector")
+    positions = (selector.enum if selector else None) or {}
+    if all(positions.get(int(cavity)) in OVEN_CAVITY_POSITIONS for (cavity,) in groups):
+        return f" {positions[int(group[0])]}"
+    return f" {int(group[0])}"
 
 
 def _append_oven_cavity_extra_status(
@@ -76,9 +88,7 @@ def generate_oven_status(appliance: HomeAppliance) -> EntityDescriptions:
     groups = get_groups_from_regex(appliance, pattern)
     descriptions = EntityDescriptions(binary_sensor=[], event_sensor=[], sensor=[])
     for group in groups:
-        group_name = f" {int(group[0])}"
-        if len(groups) == 1:
-            group_name = ""
+        group_name = _oven_group_name(appliance, groups, group)
 
         # Water Tank
         entities = (
@@ -313,9 +323,7 @@ def generate_oven_event(appliance: HomeAppliance) -> EntityDescriptions:
     groups = get_groups_from_regex(appliance, pattern)
     descriptions = EntityDescriptions(binary_sensor=[], event_sensor=[])
     for group in groups:
-        group_name = f" {int(group[0])}"
-        if len(groups) == 1:
-            group_name = ""
+        group_name = _oven_group_name(appliance, groups, group)
 
         # AlarmClockElapsed
         entity = f"Cooking.Oven.Event.Cavity.{group[0]}.AlarmClockElapsed"

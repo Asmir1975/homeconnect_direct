@@ -602,7 +602,11 @@
     },
     "sensor": {
       "sensor_oven_cavity_selector": {
-        "name": "Cavity Selector{group_name}"
+        "name": "Cavity Selector{group_name}",
+        "state": {
+          "bottom": "Bottom",
+          "top": "Top"
+        }
       },
       "sensor_oven_cavity_level": {
         "name": "Level{group_name}"

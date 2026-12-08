@@ -602,7 +602,11 @@
     },
     "sensor": {
       "sensor_oven_cavity_selector": {
-        "name": "Garraum-Auswahl{group_name}"
+        "name": "Garraum-Auswahl{group_name}",
+        "state": {
+          "bottom": "unten",
+          "top": "oben"
+        }
       },
       "sensor_oven_cavity_level": {
         "name": "Stufe{group_name}"
