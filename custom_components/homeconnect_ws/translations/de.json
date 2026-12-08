@@ -2314,7 +2314,7 @@
         }
       },
       "sensor_oven_current_temperature": {
-        "name": "Aktuelle Temperatur"
+        "name": "Aktuelle Temperatur{group_name}"
       },
       "sensor_stop_watch_state": {
         "name": "Stoppuhr",

@@ -796,7 +796,7 @@
         }
       },
       "sensor_oven_current_temperature": {
-        "name": "Temperatura attuale"
+        "name": "Temperatura attuale{group_name}"
       },
       "sensor_machine_care_reminder": {
         "name": "Promemoria cura lavastoviglie"
