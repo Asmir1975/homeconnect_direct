@@ -374,11 +374,14 @@ async def write_with_start(runtime_data: HCData, entity: HcEntity, value: Any) -
 
 async def start_coffee_favorite_with_fallback(program: Program) -> None:
     """
-    Start a coffee favorite, retrying once without unavailable options after a 400.
+    Start a program, retrying once without unavailable options after a 400.
 
-    The first attempt is the unchanged default start. Some coffee makers answer 400
-    when the favorite's options include values for currently unavailable options
-    (suspected cause on a Siemens TP713D09). Only such a 400 on the start resource is
+    Used for coffee favorites and oven programs. The first attempt is the unchanged
+    default start. Some coffee makers answer 400 when the favorite's options include
+    values for currently unavailable options (suspected cause on a Siemens TP713D09).
+    A Bosch oven (HNG6764B6) answers 400 when the start carries
+    Cooking.Oven.Option.MeatProbeTemperature while no probe is plugged in and the oven
+    reports that option as unavailable. Only such a 400 on the start resource is
     retried, once; any other error, timeout or disconnect is not, since the appliance
     might already have started.
     """
