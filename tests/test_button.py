@@ -460,19 +460,24 @@ async def test_favorite_start_keeps_option_with_unknown_availability(
     ]
 
 
-async def test_normal_coffee_program_400_is_not_retried(
+async def test_normal_coffee_program_retries_once_without_unavailable_options(
     hass: HomeAssistant,
     mock_appliance: MockAppliance,
     patch_entity_description: None,  # noqa: ARG001
 ) -> None:
-    """Only favorites are retried, a normal coffee program keeps the clean failure."""
+    """A normal coffee program gets the same single retry as a favorite."""
     entity_id = await _setup_program(hass, mock_appliance)
-    mock_appliance.session.send_sync.side_effect = CodeResponsError(400, "/ro/activeProgram")
+    mock_appliance.session.send_sync.side_effect = [
+        CodeResponsError(400, "/ro/activeProgram"),
+        None,
+    ]
 
-    with pytest.raises(HomeAssistantError):
-        await _press_start(hass, entity_id, mock_appliance, program_name=NORMAL)
+    await _press_start(hass, entity_id, mock_appliance, program_name=NORMAL)
 
-    assert mock_appliance.session.send_sync.await_count == 1
+    assert mock_appliance.session.send_sync.await_args_list == [
+        call(_start_message([{"uid": 401, "value": 5}, {"uid": 402, "value": 7}])),
+        call(_start_message([{"uid": 401, "value": 5}])),
+    ]
 
 
 async def test_other_appliance_type_400_is_not_retried(

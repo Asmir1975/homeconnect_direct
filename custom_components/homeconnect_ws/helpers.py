@@ -376,7 +376,7 @@ async def start_coffee_favorite_with_fallback(program: Program) -> None:
     """
     Start a program, retrying once without unavailable options after a 400.
 
-    Used for coffee favorites and oven programs. The first attempt is the unchanged
+    Used for coffee makers and ovens. The first attempt is the unchanged
     default start. Some coffee makers answer 400 when the favorite's options include
     values for currently unavailable options (suspected cause on a Siemens TP713D09).
     A Bosch oven (HNG6764B6) answers 400 when the start carries
