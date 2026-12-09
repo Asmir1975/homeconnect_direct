@@ -32,6 +32,7 @@ PARALLEL_UPDATES = 0
 
 COFFEE_MAKER_TYPE = "CoffeeMaker"
 COFFEE_FAVORITE_PREFIX = "BSH.Common.Program.Favorite."
+OVEN_TYPE = "Oven"
 REJECT_EVENT = "BSH.Common.Command.RejectEvent"
 
 
@@ -94,11 +95,16 @@ class HCStartButton(HCEntity, ButtonEntity):
     @error_decorator
     async def async_press(self) -> None:
         program = self._runtime_data.appliance.selected_program
-        is_coffee_maker = self._runtime_data.appliance.info.get("type") == COFFEE_MAKER_TYPE
-        if is_coffee_maker and program.name.startswith(COFFEE_FAVORITE_PREFIX):
-            # A Siemens coffee maker answered 400 to the start of a favorite that
-            # carried values for unavailable options. Only favorites on coffee
-            # makers get the single retry, everything else keeps the plain start.
+        appliance_type = self._runtime_data.appliance.info.get("type")
+        is_coffee_favorite = appliance_type == COFFEE_MAKER_TYPE and program.name.startswith(
+            COFFEE_FAVORITE_PREFIX
+        )
+        if is_coffee_favorite or appliance_type == OVEN_TYPE:
+            # A Siemens coffee maker answered 400 to the start of a favorite, and a
+            # Bosch oven (HNG6764B6) to the start of any program, when the payload
+            # carried values for unavailable options (on the oven the meat probe
+            # temperature without a probe plugged in). Only these get the single
+            # retry, everything else keeps the plain start.
             await start_coffee_favorite_with_fallback(program)
         else:
             await program.start()

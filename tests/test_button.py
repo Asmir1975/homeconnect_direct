@@ -490,6 +490,43 @@ async def test_other_appliance_type_400_is_not_retried(
     assert mock_appliance.session.send_sync.await_count == 1
 
 
+async def test_oven_program_start_retries_once_without_unavailable_options(
+    hass: HomeAssistant,
+    mock_appliance: MockAppliance,
+    patch_entity_description: None,  # noqa: ARG001
+) -> None:
+    """On an oven any program start is retried once without unavailable options."""
+    entity_id = await _setup_program(hass, mock_appliance)
+    mock_appliance.session.send_sync.side_effect = [
+        CodeResponsError(400, "/ro/activeProgram"),
+        None,
+    ]
+
+    await _press_start(hass, entity_id, mock_appliance, appliance_type="Oven", program_name=NORMAL)
+
+    assert mock_appliance.session.send_sync.await_args_list == [
+        call(_start_message([{"uid": 401, "value": 5}, {"uid": 402, "value": 7}])),
+        call(_start_message([{"uid": 401, "value": 5}])),
+    ]
+
+
+async def test_oven_program_start_no_retry_when_nothing_to_drop(
+    hass: HomeAssistant,
+    mock_appliance: MockAppliance,
+    patch_entity_description: None,  # noqa: ARG001
+) -> None:
+    """On an oven with every option available, a 400 is raised without a retry."""
+    entity_id = await _setup_program(hass, mock_appliance, unavailable=False)
+    mock_appliance.session.send_sync.side_effect = CodeResponsError(400, "/ro/activeProgram")
+
+    with pytest.raises(HomeAssistantError):
+        await _press_start(
+            hass, entity_id, mock_appliance, appliance_type="Oven", program_name=NORMAL
+        )
+
+    assert mock_appliance.session.send_sync.await_count == 1
+
+
 @pytest.mark.parametrize(
     "error",
     [
