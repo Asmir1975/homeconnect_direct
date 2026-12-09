@@ -67,9 +67,16 @@ class HCConnectionSensor(CoordinatorEntity, BinarySensorEntity):
     """Connection sensor Entity."""
 
     _attr_has_entity_name = True
-    _attr_should_poll = True
     _attr_available = True
     entity_description: HCBinarySensorEntityDescription
+
+    @property
+    def should_poll(self) -> bool:
+        """Enable polling despite inheriting CoordinatorEntity."""
+        return True
+
+    async def async_update(self) -> None:
+        """Nothing to fetch, the state is read from the session."""
 
     def __init__(
         self, entity_description: HCBinarySensorEntityDescription, runtime_data: HCData
