@@ -8,6 +8,7 @@ from unittest.mock import AsyncMock, MagicMock, patch
 from aiohttp import WSServerHandshakeError
 from custom_components.homeconnect_ws import coordinator
 from custom_components.homeconnect_ws.const import (
+    CONNECT_FAILURES_BEFORE_NOTICE,
     INITIAL_CONNECT_BACKOFF,
     MAX_CONNECT_BACKOFF,
 )
@@ -77,6 +78,7 @@ async def test_connect_logs_handshake_refusal_once() -> None:
     assert sleep.await_count == 3
     coord.logger.error.assert_called_once()
     assert "power cycle" in coord.logger.error.call_args.args[0]
+    coord.logger.warning.assert_not_called()
     coord.logger.exception.assert_not_called()
 
 
@@ -249,3 +251,43 @@ async def test_second_reconnect_cycle_gets_its_own_timer() -> None:
 
     assert coord._reconnect_timer is handle_b
     handle_a.cancel.assert_called_once()
+
+
+async def test_connect_transient_failure_warns_once() -> None:
+    """A failure that heals by itself warns once and never logs an error."""
+    attempts = 0
+
+    async def fail_then_ok() -> None:
+        nonlocal attempts
+        attempts += 1
+        if attempts < CONNECT_FAILURES_BEFORE_NOTICE:
+            raise ConnectionFailedError
+        coord.appliance.session.connected = True
+
+    coord = _make_coordinator(fail_then_ok)
+    with patch.object(coordinator.asyncio, "sleep", new=AsyncMock()):
+        await coord._connect()
+
+    assert coord.connected is True
+    coord.logger.warning.assert_called_once()
+    coord.logger.error.assert_not_called()
+
+
+async def test_connect_persistent_failure_warns_again_without_hint() -> None:
+    """A lasting failure warns a second time, without the power cycle hint."""
+    attempts = 0
+
+    async def fail() -> None:
+        nonlocal attempts
+        attempts += 1
+        if attempts >= CONNECT_FAILURES_BEFORE_NOTICE + 2:
+            coord._connecting = False
+        raise ConnectionFailedError
+
+    coord = _make_coordinator(fail)
+    with patch.object(coordinator.asyncio, "sleep", new=AsyncMock()):
+        await coord._connect()
+
+    assert coord.logger.warning.call_count == 2
+    assert "still retrying" in coord.logger.warning.call_args.args[0]
+    coord.logger.error.assert_not_called()

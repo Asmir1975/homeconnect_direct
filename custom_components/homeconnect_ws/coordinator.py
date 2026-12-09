@@ -23,6 +23,7 @@ from homeconnect_websocket import (
 from .const import (
     CONF_AES_IV,
     CONF_PSK,
+    CONNECT_FAILURES_BEFORE_NOTICE,
     INITIAL_CONNECT_BACKOFF,
     MAX_CONNECT_BACKOFF,
     MAX_RECONECT_TIME,
@@ -88,7 +89,8 @@ class HomeConnectCoordinator(DataUpdateCoordinator):
         self.logger.debug(
             "Connecting to %s", self.config_entry.data[CONF_DESCRIPTION]["info"].get("vib")
         )
-        first_failure = True
+        failures = 0
+        refusal_logged = False
         backoff = INITIAL_CONNECT_BACKOFF
         while self._connecting:
             try:
@@ -97,13 +99,25 @@ class HomeConnectCoordinator(DataUpdateCoordinator):
                     self.connected = True
                     self.async_set_updated_data(None)
                     return
-            except ConnectionFailedError, HCHandshakeError, WSServerHandshakeError:
+            except (ConnectionFailedError, HCHandshakeError, WSServerHandshakeError) as exc:
                 await self.appliance.close()
+                failures += 1
                 msg = f"Can't connect to {self.config_entry.data[CONF_HOST]}, retrying"
-                if first_failure:
-                    msg = f"{msg}. A short power cycle of the appliance can help."
-                    self.logger.error(msg)  # noqa: TRY400
-                    first_failure = False  # first_failure_fix
+                if isinstance(exc, WSServerHandshakeError) and exc.status == 503:
+                    if not refusal_logged:
+                        self.logger.error(  # noqa: TRY400
+                            "%s. A short power cycle of the appliance can help.", msg
+                        )
+                        refusal_logged = True
+                    else:
+                        self.logger.debug(msg)
+                elif failures == 1:
+                    self.logger.warning(msg)
+                elif failures == CONNECT_FAILURES_BEFORE_NOTICE:
+                    self.logger.warning(
+                        "Can't connect to %s, still retrying",
+                        self.config_entry.data[CONF_HOST],
+                    )
                 else:
                     self.logger.debug(msg)
             except AllreadyConnectedError:
