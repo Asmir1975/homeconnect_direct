@@ -5900,6 +5900,9 @@
     },
     "invalid_step": {
       "message": "Value not allowed: use a multiple of {step} {unit} from {min} to {max} {unit}"
+    },
+    "debug_log_written": {
+      "message": "Cleaned debug log: config/{file}. Please post this file. You don't need the log Home Assistant offers now, close it with X."
     }
   }
 }

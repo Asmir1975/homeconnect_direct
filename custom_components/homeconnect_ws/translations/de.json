@@ -5900,6 +5900,9 @@
     },
     "invalid_step": {
       "message": "Wert nicht erlaubt: bitte ein Vielfaches von {step} {unit} von {min} bis {max} {unit} wählen"
+    },
+    "debug_log_written": {
+      "message": "Bereinigtes Debug-Log: config/{file}. Bitte diese Datei posten. Das Log, das Home Assistant jetzt anbietet, braucht man nicht (X)."
     }
   }
 }

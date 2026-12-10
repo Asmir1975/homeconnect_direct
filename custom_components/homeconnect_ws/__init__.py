@@ -32,6 +32,7 @@ from .const import (
     PLATFORMS,
 )
 from .coordinator import HomeConnectCoordinator
+from .debug_log import async_setup_debug_log
 from .entity_descriptions import get_available_entities
 from .helpers import (
     error_decorator,
@@ -177,6 +178,7 @@ async def _set_finish_in_or_raise(
 async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     """Set up integration global config."""
     hass.data.setdefault(DOMAIN, HCConfig())
+    await async_setup_debug_log(hass)
     if DOMAIN in config:
         hass.data[HC_KEY].setup_from_dump = config[DOMAIN].get(CONF_DEV_SETUP_FROM_DUMP, False)
         hass.data[HC_KEY].override_host = config[DOMAIN].get(CONF_DEV_OVERRIDE_HOST)
