@@ -243,12 +243,14 @@ generate_resume_program_button = _program_control_button(
 
 def _has_own_fridge_doors(appliance: HomeAppliance) -> bool:
     """
-    Whether a fridge freezer reports a state for each of its doors.
+    Whether a fridge or freezer reports a state for each of its doors.
 
     Seen on KFI96AXEA: the general door state stays on "Open" while both doors
-    are closed, so it is left out and only the doors of the compartments stay.
+    are closed, so it is left out on a fridge freezer and only the doors of the
+    compartments stay. Seen on T36IR905SP and T18IF905SP: with a single door both
+    say the same, there the general door state is only off by default.
     """
-    return appliance.info.get("type") == "FridgeFreezer" and any(
+    return any(
         door in appliance.entities
         for door in (
             "Refrigeration.Common.Status.Door.Freezer",
@@ -263,25 +265,35 @@ def generate_door_state_binary_sensor(
     appliance: HomeAppliance,
 ) -> HCBinarySensorEntityDescription | None:
     """Get the door binary sensor, unless the compartments have their own doors."""
-    if "BSH.Common.Status.DoorState" not in appliance.entities or _has_own_fridge_doors(appliance):
+    own_doors = _has_own_fridge_doors(appliance)
+    if "BSH.Common.Status.DoorState" not in appliance.entities or (
+        own_doors and appliance.info.get("type") == "FridgeFreezer"
+    ):
         return None
     return HCBinarySensorEntityDescription(
         key="binary_sensor_door_state",
         entity="BSH.Common.Status.DoorState",
         value_on={"Open", "Ajar"},
         value_off={"Closed", "Locked"},
+        entity_registry_enabled_default=not own_doors,
     )
 
 
 def generate_door_state(appliance: HomeAppliance) -> HCSensorEntityDescription | None:
     """Get Door sensor description."""
     entity = appliance.entities.get("BSH.Common.Status.DoorState")
-    if entity and len(entity.enum) > 2 and not _has_own_fridge_doors(appliance):
+    own_doors = _has_own_fridge_doors(appliance)
+    if (
+        entity
+        and len(entity.enum) > 2
+        and not (own_doors and appliance.info.get("type") == "FridgeFreezer")
+    ):
         return HCSensorEntityDescription(
             key="sensor_door_state",
             entity="BSH.Common.Status.DoorState",
             device_class=SensorDeviceClass.ENUM,
             has_state_translation=True,
+            entity_registry_enabled_default=not own_doors,
         )
     return None
 

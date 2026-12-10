@@ -6,6 +6,7 @@ import re
 from typing import TYPE_CHECKING
 
 import pytest
+from aiohttp import ClientConnectionResetError
 from custom_components.homeconnect_ws.helpers import (
     EntityMatch,
     ensure_writable,
@@ -18,6 +19,7 @@ from custom_components.homeconnect_ws.helpers import (
     writable_in_profile,
 )
 from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
+from homeconnect_websocket.errors import DisconnectedError, NotConnectedError
 
 from .const import DEVICE_DESCRIPTION
 
@@ -57,6 +59,29 @@ async def test_error_decorator_timeout_becomes_homeassistant_error() -> None:
         await raises_timeout()
 
     assert exc_info.value.translation_key == "command_timeout"
+
+
+@pytest.mark.parametrize(
+    "error",
+    [
+        NotConnectedError(),
+        DisconnectedError(),
+        ClientConnectionResetError("Cannot write to closing transport"),
+    ],
+)
+async def test_error_decorator_lost_connection_becomes_homeassistant_error(
+    error: Exception,
+) -> None:
+    """Losing the connection during a command must not reach the frontend as-is."""
+
+    @error_decorator
+    async def raises_error() -> None:
+        raise error
+
+    with pytest.raises(HomeAssistantError) as exc_info:
+        await raises_error()
+
+    assert exc_info.value.translation_key == "not_connected"
 
 
 async def test_is_locked_option(mock_homeconnect_appliance: MockApplianceType) -> None:

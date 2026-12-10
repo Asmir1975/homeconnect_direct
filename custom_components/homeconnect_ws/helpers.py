@@ -7,6 +7,7 @@ import math
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, Never
 
+from aiohttp import ClientConnectionError
 from homeassistant.const import CONF_DESCRIPTION
 from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 from homeassistant.helpers.service import async_extract_config_entry_ids
@@ -18,7 +19,12 @@ from homeconnect_websocket.entities import (
     SelectedProgram,
     Setting,
 )
-from homeconnect_websocket.errors import AccessError, CodeResponsError, NotConnectedError
+from homeconnect_websocket.errors import (
+    AccessError,
+    CodeResponsError,
+    DisconnectedError,
+    NotConnectedError,
+)
 from homeconnect_websocket.helpers import TYPE_MAPPING
 
 from .const import DOMAIN
@@ -425,7 +431,7 @@ def error_decorator[T](func: Callable[..., Coroutine[T]]) -> Callable[..., Corou
                 translation_key="code_respons",
                 translation_placeholders={"message": exc.message},
             ) from None
-        except NotConnectedError:
+        except NotConnectedError, DisconnectedError, ClientConnectionError:
             raise HomeAssistantError(
                 translation_domain=DOMAIN,
                 translation_key="not_connected",

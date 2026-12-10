@@ -20,6 +20,8 @@ KNOWN_DEVICES = [
     "lc91klt60_hood",
     "tq703d07_coffeemaker",
     "wnc244070_washerdryer",
+    "t36ir905sp_refrigerator",
+    "t18if905sp_freezer",
 ]
 
 

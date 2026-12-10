@@ -375,6 +375,24 @@ REFRIGERATION_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             enforce_step=True,
         ),
         HCNumberEntityDescription(
+            key="number_door_assistant_timeout_freezer",
+            entity="Refrigeration.Common.Setting.Door.AssistantTimeoutFreezer",
+            device_class=NumberDeviceClass.DURATION,
+            native_unit_of_measurement=UnitOfTime.SECONDS,
+            entity_category=EntityCategory.CONFIG,
+            mode=NumberMode.AUTO,
+            enforce_step=True,
+        ),
+        HCNumberEntityDescription(
+            key="number_door_assistant_timeout_fridge",
+            entity="Refrigeration.Common.Setting.Door.AssistantTimeoutFridge",
+            device_class=NumberDeviceClass.DURATION,
+            native_unit_of_measurement=UnitOfTime.SECONDS,
+            entity_category=EntityCategory.CONFIG,
+            mode=NumberMode.AUTO,
+            enforce_step=True,
+        ),
+        HCNumberEntityDescription(
             key="number_setpoint_freezer",
             entity="Refrigeration.FridgeFreezer.Setting.SetpointTemperatureFreezer",
             native_unit_of_measurement=UnitOfTemperature.CELSIUS,
@@ -560,6 +578,12 @@ REFRIGERATION_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
         HCSelectEntityDescription(
             key="select_refrigerator_door_assistant_freezer_force",
             entity="Refrigeration.Common.Setting.Door.AssistantForceFreezer",
+            device_class=SensorDeviceClass.ENUM,
+            has_state_translation=True,
+        ),
+        HCSelectEntityDescription(
+            key="select_refrigerator_door_assistant_fridge_trigger",
+            entity="Refrigeration.Common.Setting.Door.AssistantTriggerFridge",
             device_class=SensorDeviceClass.ENUM,
             has_state_translation=True,
         ),

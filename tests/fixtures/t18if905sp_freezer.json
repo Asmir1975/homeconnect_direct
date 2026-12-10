@@ -1,0 +1,1054 @@
+{
+  "entry_data": {
+    "description": {
+      "status": [
+        {
+          "access": "read",
+          "available": true,
+          "contentType": "boolean",
+          "protocolType": "Boolean",
+          "refCID": 1,
+          "refDID": 0,
+          "uid": 5,
+          "name": "BSH.Common.Status.BackendConnected"
+        },
+        {
+          "access": "read",
+          "available": true,
+          "contentType": "boolean",
+          "protocolType": "Boolean",
+          "refCID": 1,
+          "refDID": 0,
+          "uid": 557,
+          "name": "BSH.Common.Status.CustomerServiceConnectionAllowed"
+        },
+        {
+          "access": "read",
+          "available": true,
+          "enumeration": {
+            "0": "Open",
+            "1": "Closed",
+            "2": "Locked",
+            "3": "Ajar"
+          },
+          "contentType": "enumeration",
+          "protocolType": "Integer",
+          "refCID": 3,
+          "refDID": 128,
+          "uid": 527,
+          "name": "BSH.Common.Status.DoorState"
+        },
+        {
+          "access": "read",
+          "available": true,
+          "notifyOnChange": false,
+          "contentType": "dbm",
+          "protocolType": "Integer",
+          "refCID": 18,
+          "refDID": 132,
+          "uid": 27,
+          "name": "BSH.Common.Status.WiFiSignalStrength"
+        },
+        {
+          "access": "read",
+          "available": true,
+          "contentType": "temperatureCelsius",
+          "protocolType": "Float",
+          "refCID": 7,
+          "refDID": 164,
+          "uid": 4112,
+          "name": "Refrigeration.Common.Status.TemperatureAmbient"
+        },
+        {
+          "access": "read",
+          "available": true,
+          "enumeration": {
+            "0": "Closed",
+            "1": "Open"
+          },
+          "contentType": "enumeration",
+          "protocolType": "Integer",
+          "refCID": 3,
+          "refDID": 128,
+          "uid": 4096,
+          "name": "Refrigeration.Common.Status.Door.Freezer"
+        },
+        {
+          "access": "read",
+          "available": true,
+          "contentType": "boolean",
+          "protocolType": "Boolean",
+          "refCID": 1,
+          "refDID": 0,
+          "uid": 4176,
+          "name": "Refrigeration.Common.Status.Freezer.Defrost"
+        },
+        {
+          "access": "read",
+          "available": false,
+          "contentType": "temperatureCelsius",
+          "protocolType": "Float",
+          "refCID": 7,
+          "refDID": 164,
+          "uid": 4113,
+          "name": "Refrigeration.Common.Status.Freezer.MemoryTemperature"
+        }
+      ],
+      "option": [],
+      "setting": [
+        {
+          "access": "readwrite",
+          "available": true,
+          "contentType": "boolean",
+          "protocolType": "Boolean",
+          "refCID": 1,
+          "refDID": 0,
+          "uid": 3,
+          "name": "BSH.Common.Setting.AllowBackendConnection"
+        },
+        {
+          "access": "readwrite",
+          "available": true,
+          "enumeration": {
+            "0": "Celsius",
+            "1": "Fahrenheit"
+          },
+          "contentType": "enumeration",
+          "protocolType": "Integer",
+          "refCID": 3,
+          "refDID": 128,
+          "uid": 570,
+          "name": "BSH.Common.Setting.TemperatureUnit"
+        },
+        {
+          "access": "readwrite",
+          "available": true,
+          "contentType": "boolean",
+          "protocolType": "Boolean",
+          "refCID": 1,
+          "refDID": 0,
+          "uid": 8224,
+          "name": "Refrigeration.Common.Setting.EcoMode"
+        },
+        {
+          "access": "readwrite",
+          "available": true,
+          "contentType": "boolean",
+          "protocolType": "Boolean",
+          "refCID": 1,
+          "refDID": 0,
+          "uid": 8226,
+          "name": "Refrigeration.Common.Setting.SabbathMode"
+        },
+        {
+          "access": "readwrite",
+          "available": true,
+          "max": "-16",
+          "min": "-24",
+          "contentType": "temperatureCelsius",
+          "protocolType": "Float",
+          "refCID": 7,
+          "refDID": 164,
+          "stepSize": "1",
+          "uid": 8192,
+          "name": "Refrigeration.Common.Setting.Freezer.SetpointTemperature"
+        },
+        {
+          "access": "readwrite",
+          "available": false,
+          "max": "3",
+          "min": "-11",
+          "contentType": "temperatureFahrenheit",
+          "protocolType": "Float",
+          "refCID": 8,
+          "refDID": 164,
+          "stepSize": "1",
+          "uid": 8195,
+          "name": "Refrigeration.Common.Setting.Freezer.SetpointTemperatureFahrenheit"
+        },
+        {
+          "access": "readwrite",
+          "available": true,
+          "contentType": "boolean",
+          "protocolType": "Boolean",
+          "refCID": 1,
+          "refDID": 0,
+          "uid": 8208,
+          "name": "Refrigeration.Common.Setting.Freezer.SuperMode"
+        },
+        {
+          "access": "readwrite",
+          "available": true,
+          "contentType": "boolean",
+          "protocolType": "Boolean",
+          "refCID": 1,
+          "refDID": 0,
+          "uid": 10496,
+          "name": "Refrigeration.Common.Setting.Door.AssistantFreezer"
+        },
+        {
+          "access": "readwrite",
+          "available": true,
+          "enumeration": {
+            "1": "Push",
+            "2": "Pull"
+          },
+          "contentType": "enumeration",
+          "protocolType": "Integer",
+          "refCID": 3,
+          "refDID": 128,
+          "uid": 10497,
+          "name": "Refrigeration.Common.Setting.Door.AssistantTriggerFreezer"
+        },
+        {
+          "access": "readwrite",
+          "available": true,
+          "enumeration": {
+            "0": "LowForce",
+            "1": "MiddleForce",
+            "2": "HighForce"
+          },
+          "contentType": "enumeration",
+          "protocolType": "Integer",
+          "refCID": 3,
+          "refDID": 128,
+          "uid": 10498,
+          "name": "Refrigeration.Common.Setting.Door.AssistantForceFreezer"
+        },
+        {
+          "access": "readwrite",
+          "available": true,
+          "max": "10",
+          "min": "1",
+          "contentType": "timeSpan",
+          "protocolType": "Integer",
+          "refCID": 16,
+          "refDID": 129,
+          "stepSize": "1",
+          "uid": 10499,
+          "name": "Refrigeration.Common.Setting.Door.AssistantTimeoutFreezer"
+        },
+        {
+          "access": "readwrite",
+          "available": true,
+          "initValue": "86400",
+          "max": "345600",
+          "min": "3600",
+          "contentType": "timeSpan",
+          "protocolType": "Integer",
+          "refCID": 16,
+          "refDID": 130,
+          "stepSize": "3600",
+          "uid": 8227,
+          "name": "Refrigeration.Common.Setting.SabbathModeDuration"
+        },
+        {
+          "access": "readwrite",
+          "available": true,
+          "enumeration": {
+            "10": "EnUs",
+            "12": "EsMx",
+            "16": "FrCa",
+            "255": "Sym"
+          },
+          "contentType": "enumeration",
+          "protocolType": "Integer",
+          "refCID": 3,
+          "refDID": 128,
+          "uid": 533,
+          "name": "BSH.Common.Setting.Language"
+        },
+        {
+          "access": "read",
+          "available": true,
+          "enumeration": {
+            "0": "MainsOff",
+            "1": "Off",
+            "2": "On",
+            "3": "Standby"
+          },
+          "initValue": "2",
+          "contentType": "enumeration",
+          "protocolType": "Integer",
+          "refCID": 3,
+          "refDID": 128,
+          "uid": 539,
+          "name": "BSH.Common.Setting.PowerState"
+        },
+        {
+          "access": "readwrite",
+          "available": true,
+          "contentType": "boolean",
+          "protocolType": "Boolean",
+          "refCID": 1,
+          "refDID": 0,
+          "uid": 5632,
+          "name": "Refrigeration.Common.Setting.Dispenser.Enabled"
+        },
+        {
+          "access": "readstatic",
+          "available": true,
+          "initValue": "true",
+          "contentType": "boolean",
+          "protocolType": "Boolean",
+          "refCID": 1,
+          "refDID": 0,
+          "uid": 20481,
+          "name": "Refrigeration.Common.Setting.Light.Internal.Power"
+        },
+        {
+          "access": "readwrite",
+          "available": true,
+          "contentType": "boolean",
+          "protocolType": "Boolean",
+          "refCID": 1,
+          "refDID": 0,
+          "uid": 20483,
+          "name": "Refrigeration.Common.Setting.Light.Internal.EnableTheaterMode"
+        }
+      ],
+      "event": [
+        {
+          "enumeration": {
+            "0": "Off",
+            "1": "Present",
+            "2": "Confirmed"
+          },
+          "handling": "none",
+          "level": "hint",
+          "contentType": "enumeration",
+          "protocolType": "Integer",
+          "refCID": 3,
+          "refDID": 128,
+          "uid": 559,
+          "name": "BSH.Common.Event.CustomerServiceRequest"
+        },
+        {
+          "enumeration": {
+            "0": "Off",
+            "1": "Present",
+            "2": "Confirmed"
+          },
+          "handling": "acknowledge",
+          "level": "hint",
+          "contentType": "enumeration",
+          "protocolType": "Integer",
+          "refCID": 3,
+          "refDID": 128,
+          "uid": 21,
+          "name": "BSH.Common.Event.SoftwareUpdateAvailable"
+        },
+        {
+          "enumeration": {
+            "0": "Off",
+            "1": "Present",
+            "2": "Confirmed"
+          },
+          "handling": "acknowledge",
+          "level": "hint",
+          "contentType": "enumeration",
+          "protocolType": "Integer",
+          "refCID": 3,
+          "refDID": 128,
+          "uid": 595,
+          "name": "BSH.Common.Event.SoftwareUpdateSuccessful"
+        },
+        {
+          "enumeration": {
+            "0": "Off",
+            "1": "Present",
+            "2": "Confirmed"
+          },
+          "handling": "none",
+          "level": "critical",
+          "contentType": "enumeration",
+          "protocolType": "Integer",
+          "refCID": 3,
+          "refDID": 128,
+          "uid": 12368,
+          "name": "Refrigeration.Common.Event.ApplianceError"
+        },
+        {
+          "enumeration": {
+            "0": "Off",
+            "1": "Present",
+            "2": "Confirmed"
+          },
+          "handling": "acknowledge",
+          "level": "warning",
+          "contentType": "enumeration",
+          "protocolType": "Integer",
+          "refCID": 3,
+          "refDID": 128,
+          "uid": 12369,
+          "name": "Refrigeration.Common.Event.LowVoltageHint"
+        },
+        {
+          "enumeration": {
+            "0": "Off",
+            "1": "Present",
+            "2": "Confirmed"
+          },
+          "handling": "none",
+          "level": "alert",
+          "contentType": "enumeration",
+          "protocolType": "Integer",
+          "refCID": 3,
+          "refDID": 128,
+          "uid": 12288,
+          "name": "Refrigeration.Common.Event.Door.AlarmFreezer"
+        },
+        {
+          "enumeration": {
+            "0": "Off",
+            "1": "Present",
+            "2": "Confirmed"
+          },
+          "handling": "none",
+          "level": "alert",
+          "contentType": "enumeration",
+          "protocolType": "Integer",
+          "refCID": 3,
+          "refDID": 128,
+          "uid": 12304,
+          "name": "Refrigeration.Common.Event.Freezer.TemperatureAlarm"
+        }
+      ],
+      "command": [
+        {
+          "access": "writeonly",
+          "available": true,
+          "contentType": "uidValue",
+          "protocolType": "Integer",
+          "refCID": 21,
+          "refDID": 129,
+          "uid": 6,
+          "name": "BSH.Common.Command.AcknowledgeEvent"
+        },
+        {
+          "access": "writeonly",
+          "available": true,
+          "contentType": "boolean",
+          "protocolType": "Boolean",
+          "refCID": 1,
+          "refDID": 0,
+          "uid": 576,
+          "name": "BSH.Common.Command.AllowCustomerServiceConnectionLocalWiFi"
+        },
+        {
+          "access": "writeonly",
+          "available": true,
+          "contentType": "boolean",
+          "protocolType": "Boolean",
+          "refCID": 1,
+          "refDID": 0,
+          "uid": 575,
+          "name": "BSH.Common.Command.AllowSoftwareUpdateLocalWiFi"
+        },
+        {
+          "access": "writeonly",
+          "available": true,
+          "contentType": "boolean",
+          "protocolType": "Boolean",
+          "refCID": 1,
+          "refDID": 0,
+          "uid": 554,
+          "name": "BSH.Common.Command.ApplyNetworkReset"
+        },
+        {
+          "access": "writeonly",
+          "available": true,
+          "contentType": "boolean",
+          "protocolType": "Boolean",
+          "refCID": 1,
+          "refDID": 0,
+          "uid": 1,
+          "name": "BSH.Common.Command.DeactivateWiFi"
+        },
+        {
+          "access": "writeonly",
+          "available": true,
+          "contentType": "boolean",
+          "protocolType": "Boolean",
+          "refCID": 1,
+          "refDID": 0,
+          "uid": 560,
+          "name": "BSH.Common.Command.DisallowCustomerServiceConnection"
+        },
+        {
+          "access": "writeonly",
+          "available": true,
+          "contentType": "uidValue",
+          "protocolType": "Integer",
+          "refCID": 21,
+          "refDID": 129,
+          "uid": 16,
+          "name": "BSH.Common.Command.RejectEvent"
+        },
+        {
+          "access": "writeonly",
+          "available": true,
+          "contentType": "boolean",
+          "protocolType": "Boolean",
+          "refCID": 1,
+          "refDID": 0,
+          "uid": 553,
+          "name": "BSH.Common.Command.ApplyFactoryReset"
+        }
+      ],
+      "program": [],
+      "info": {
+        "brand": "THERMADOR",
+        "type": "Freezer",
+        "model": "T18IF905SP",
+        "version": 5,
+        "revision": 4,
+        "deviceID": "fixture-t18if905sp",
+        "eNumber": "T18IF905SP/06",
+        "vib": "T18IF905SP",
+        "haVersion": "5.3588",
+        "swVersion": "2.11.6.13174",
+        "hwVersion": "1.0.3.3",
+        "deviceType": "Freezer",
+        "deviceInfo": "",
+        "customerIndex": "06",
+        "fdString": "0101",
+        "wifiInterfaces": 1
+      },
+      "activeProgram": {
+        "access": "readwrite",
+        "uid": 256,
+        "name": "BSH.Common.Root.ActiveProgram"
+      },
+      "selectedProgram": {
+        "access": "readwrite",
+        "fullOptionSet": false,
+        "uid": 257,
+        "name": "BSH.Common.Root.SelectedProgram"
+      }
+    }
+  },
+  "appliance_state": {
+    "entities": [
+      {
+        "uid": 5,
+        "name": "BSH.Common.Status.BackendConnected",
+        "value": true,
+        "value_raw": true,
+        "enum": null,
+        "min": null,
+        "max": null,
+        "step": null,
+        "available": true,
+        "access": "read"
+      },
+      {
+        "uid": 557,
+        "name": "BSH.Common.Status.CustomerServiceConnectionAllowed",
+        "value": false,
+        "value_raw": false,
+        "enum": null,
+        "min": null,
+        "max": null,
+        "step": null,
+        "available": true,
+        "access": "read"
+      },
+      {
+        "uid": 527,
+        "name": "BSH.Common.Status.DoorState",
+        "value": "Closed",
+        "value_raw": 1,
+        "enum": {
+          "0": "Open",
+          "1": "Closed",
+          "2": "Locked",
+          "3": "Ajar"
+        },
+        "min": null,
+        "max": null,
+        "step": null,
+        "available": true,
+        "access": "read"
+      },
+      {
+        "uid": 27,
+        "name": "BSH.Common.Status.WiFiSignalStrength",
+        "value": 0,
+        "value_raw": 0,
+        "enum": null,
+        "min": null,
+        "max": null,
+        "step": null,
+        "available": true,
+        "access": "read"
+      },
+      {
+        "uid": 4112,
+        "name": "Refrigeration.Common.Status.TemperatureAmbient",
+        "value": 25.0,
+        "value_raw": 25.0,
+        "enum": null,
+        "min": null,
+        "max": null,
+        "step": null,
+        "available": true,
+        "access": "read"
+      },
+      {
+        "uid": 4096,
+        "name": "Refrigeration.Common.Status.Door.Freezer",
+        "value": "Closed",
+        "value_raw": 0,
+        "enum": {
+          "0": "Closed",
+          "1": "Open"
+        },
+        "min": null,
+        "max": null,
+        "step": null,
+        "available": true,
+        "access": "read"
+      },
+      {
+        "uid": 4176,
+        "name": "Refrigeration.Common.Status.Freezer.Defrost",
+        "value": false,
+        "value_raw": false,
+        "enum": null,
+        "min": null,
+        "max": null,
+        "step": null,
+        "available": true,
+        "access": "read"
+      },
+      {
+        "uid": 4113,
+        "name": "Refrigeration.Common.Status.Freezer.MemoryTemperature",
+        "value": -64.0,
+        "value_raw": -64.0,
+        "enum": null,
+        "min": null,
+        "max": null,
+        "step": null,
+        "available": false,
+        "access": "read"
+      },
+      {
+        "uid": 3,
+        "name": "BSH.Common.Setting.AllowBackendConnection",
+        "value": true,
+        "value_raw": true,
+        "enum": null,
+        "min": null,
+        "max": null,
+        "step": null,
+        "available": true,
+        "access": "readwrite"
+      },
+      {
+        "uid": 570,
+        "name": "BSH.Common.Setting.TemperatureUnit",
+        "value": "Fahrenheit",
+        "value_raw": 1,
+        "enum": {
+          "0": "Celsius",
+          "1": "Fahrenheit"
+        },
+        "min": null,
+        "max": null,
+        "step": null,
+        "available": true,
+        "access": "readwrite"
+      },
+      {
+        "uid": 8224,
+        "name": "Refrigeration.Common.Setting.EcoMode",
+        "value": false,
+        "value_raw": false,
+        "enum": null,
+        "min": null,
+        "max": null,
+        "step": null,
+        "available": true,
+        "access": "readwrite"
+      },
+      {
+        "uid": 8226,
+        "name": "Refrigeration.Common.Setting.SabbathMode",
+        "value": false,
+        "value_raw": false,
+        "enum": null,
+        "min": null,
+        "max": null,
+        "step": null,
+        "available": true,
+        "access": "readwrite"
+      },
+      {
+        "uid": 8192,
+        "name": "Refrigeration.Common.Setting.Freezer.SetpointTemperature",
+        "value": 0,
+        "value_raw": 0,
+        "enum": null,
+        "min": -24.0,
+        "max": -16.0,
+        "step": 1.0,
+        "available": false,
+        "access": "readwrite"
+      },
+      {
+        "uid": 8195,
+        "name": "Refrigeration.Common.Setting.Freezer.SetpointTemperatureFahrenheit",
+        "value": 0.0,
+        "value_raw": 0.0,
+        "enum": null,
+        "min": -11.0,
+        "max": 7.0,
+        "step": 1.0,
+        "available": true,
+        "access": "readwrite"
+      },
+      {
+        "uid": 8208,
+        "name": "Refrigeration.Common.Setting.Freezer.SuperMode",
+        "value": false,
+        "value_raw": false,
+        "enum": null,
+        "min": null,
+        "max": null,
+        "step": null,
+        "available": true,
+        "access": "readwrite"
+      },
+      {
+        "uid": 10496,
+        "name": "Refrigeration.Common.Setting.Door.AssistantFreezer",
+        "value": false,
+        "value_raw": false,
+        "enum": null,
+        "min": null,
+        "max": null,
+        "step": null,
+        "available": true,
+        "access": "readwrite"
+      },
+      {
+        "uid": 10497,
+        "name": "Refrigeration.Common.Setting.Door.AssistantTriggerFreezer",
+        "value": "Push",
+        "value_raw": 1,
+        "enum": {
+          "1": "Push",
+          "2": "Pull"
+        },
+        "min": null,
+        "max": null,
+        "step": null,
+        "available": true,
+        "access": "readwrite"
+      },
+      {
+        "uid": 10498,
+        "name": "Refrigeration.Common.Setting.Door.AssistantForceFreezer",
+        "value": "LowForce",
+        "value_raw": 0,
+        "enum": {
+          "0": "LowForce",
+          "1": "MiddleForce",
+          "2": "HighForce"
+        },
+        "min": null,
+        "max": null,
+        "step": null,
+        "available": true,
+        "access": "readwrite"
+      },
+      {
+        "uid": 10499,
+        "name": "Refrigeration.Common.Setting.Door.AssistantTimeoutFreezer",
+        "value": 1,
+        "value_raw": 1,
+        "enum": null,
+        "min": 1.0,
+        "max": 10.0,
+        "step": 1.0,
+        "available": true,
+        "access": "readwrite"
+      },
+      {
+        "uid": 8227,
+        "name": "Refrigeration.Common.Setting.SabbathModeDuration",
+        "value": 86400,
+        "value_raw": 86400,
+        "enum": null,
+        "min": 3600.0,
+        "max": 345600.0,
+        "step": 3600.0,
+        "available": true,
+        "access": "readwrite"
+      },
+      {
+        "uid": 533,
+        "name": "BSH.Common.Setting.Language",
+        "value": "EnUs",
+        "value_raw": 10,
+        "enum": {
+          "10": "EnUs",
+          "12": "EsMx",
+          "16": "FrCa",
+          "255": "Sym"
+        },
+        "min": null,
+        "max": null,
+        "step": null,
+        "available": true,
+        "access": "readwrite"
+      },
+      {
+        "uid": 539,
+        "name": "BSH.Common.Setting.PowerState",
+        "value": "On",
+        "value_raw": 2,
+        "enum": {
+          "0": "MainsOff",
+          "1": "Off",
+          "2": "On",
+          "3": "Standby"
+        },
+        "min": null,
+        "max": null,
+        "step": null,
+        "available": true,
+        "access": "read"
+      },
+      {
+        "uid": 5632,
+        "name": "Refrigeration.Common.Setting.Dispenser.Enabled",
+        "value": true,
+        "value_raw": true,
+        "enum": null,
+        "min": null,
+        "max": null,
+        "step": null,
+        "available": true,
+        "access": "readwrite"
+      },
+      {
+        "uid": 20481,
+        "name": "Refrigeration.Common.Setting.Light.Internal.Power",
+        "value": true,
+        "value_raw": true,
+        "enum": null,
+        "min": null,
+        "max": null,
+        "step": null,
+        "available": true,
+        "access": "readstatic"
+      },
+      {
+        "uid": 20483,
+        "name": "Refrigeration.Common.Setting.Light.Internal.EnableTheaterMode",
+        "value": true,
+        "value_raw": true,
+        "enum": null,
+        "min": null,
+        "max": null,
+        "step": null,
+        "available": true,
+        "access": "readwrite"
+      },
+      {
+        "uid": 559,
+        "name": "BSH.Common.Event.CustomerServiceRequest",
+        "value": "Off",
+        "value_raw": 0,
+        "enum": {
+          "0": "Off",
+          "1": "Present",
+          "2": "Confirmed"
+        }
+      },
+      {
+        "uid": 21,
+        "name": "BSH.Common.Event.SoftwareUpdateAvailable",
+        "value": "Off",
+        "value_raw": 0,
+        "enum": {
+          "0": "Off",
+          "1": "Present",
+          "2": "Confirmed"
+        }
+      },
+      {
+        "uid": 595,
+        "name": "BSH.Common.Event.SoftwareUpdateSuccessful",
+        "value": "Off",
+        "value_raw": 0,
+        "enum": {
+          "0": "Off",
+          "1": "Present",
+          "2": "Confirmed"
+        }
+      },
+      {
+        "uid": 12368,
+        "name": "Refrigeration.Common.Event.ApplianceError",
+        "value": "Off",
+        "value_raw": 0,
+        "enum": {
+          "0": "Off",
+          "1": "Present",
+          "2": "Confirmed"
+        }
+      },
+      {
+        "uid": 12369,
+        "name": "Refrigeration.Common.Event.LowVoltageHint",
+        "value": "Off",
+        "value_raw": 0,
+        "enum": {
+          "0": "Off",
+          "1": "Present",
+          "2": "Confirmed"
+        }
+      },
+      {
+        "uid": 12288,
+        "name": "Refrigeration.Common.Event.Door.AlarmFreezer",
+        "value": "Off",
+        "value_raw": 0,
+        "enum": {
+          "0": "Off",
+          "1": "Present",
+          "2": "Confirmed"
+        }
+      },
+      {
+        "uid": 12304,
+        "name": "Refrigeration.Common.Event.Freezer.TemperatureAlarm",
+        "value": "Off",
+        "value_raw": 0,
+        "enum": {
+          "0": "Off",
+          "1": "Present",
+          "2": "Confirmed"
+        }
+      },
+      {
+        "uid": 6,
+        "name": "BSH.Common.Command.AcknowledgeEvent",
+        "value": null,
+        "value_raw": null,
+        "enum": null,
+        "min": null,
+        "max": null,
+        "step": null,
+        "available": true,
+        "access": "writeonly"
+      },
+      {
+        "uid": 576,
+        "name": "BSH.Common.Command.AllowCustomerServiceConnectionLocalWiFi",
+        "value": null,
+        "value_raw": null,
+        "enum": null,
+        "min": null,
+        "max": null,
+        "step": null,
+        "available": true,
+        "access": "writeonly"
+      },
+      {
+        "uid": 575,
+        "name": "BSH.Common.Command.AllowSoftwareUpdateLocalWiFi",
+        "value": null,
+        "value_raw": null,
+        "enum": null,
+        "min": null,
+        "max": null,
+        "step": null,
+        "available": true,
+        "access": "writeonly"
+      },
+      {
+        "uid": 554,
+        "name": "BSH.Common.Command.ApplyNetworkReset",
+        "value": null,
+        "value_raw": null,
+        "enum": null,
+        "min": null,
+        "max": null,
+        "step": null,
+        "available": true,
+        "access": "writeonly"
+      },
+      {
+        "uid": 1,
+        "name": "BSH.Common.Command.DeactivateWiFi",
+        "value": null,
+        "value_raw": null,
+        "enum": null,
+        "min": null,
+        "max": null,
+        "step": null,
+        "available": true,
+        "access": "writeonly"
+      },
+      {
+        "uid": 560,
+        "name": "BSH.Common.Command.DisallowCustomerServiceConnection",
+        "value": null,
+        "value_raw": null,
+        "enum": null,
+        "min": null,
+        "max": null,
+        "step": null,
+        "available": true,
+        "access": "writeonly"
+      },
+      {
+        "uid": 16,
+        "name": "BSH.Common.Command.RejectEvent",
+        "value": null,
+        "value_raw": null,
+        "enum": null,
+        "min": null,
+        "max": null,
+        "step": null,
+        "available": true,
+        "access": "writeonly"
+      },
+      {
+        "uid": 553,
+        "name": "BSH.Common.Command.ApplyFactoryReset",
+        "value": null,
+        "value_raw": null,
+        "enum": null,
+        "min": null,
+        "max": null,
+        "step": null,
+        "available": true,
+        "access": "writeonly"
+      },
+      {
+        "uid": 256,
+        "name": "BSH.Common.Root.ActiveProgram",
+        "value": null,
+        "value_raw": null,
+        "enum": null,
+        "available": true,
+        "access": "readwrite"
+      },
+      {
+        "uid": 257,
+        "name": "BSH.Common.Root.SelectedProgram",
+        "value": null,
+        "value_raw": null,
+        "enum": null,
+        "available": true,
+        "access": "readwrite"
+      }
+    ]
+  }
+}

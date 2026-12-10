@@ -5055,6 +5055,14 @@
           "highforce": "Hoch"
         }
       },
+      "select_refrigerator_door_assistant_fridge_trigger": {
+        "name": "Kühlschrank-Türassistent Auslöser",
+        "state": {
+          "push": "Drücken",
+          "pull": "Ziehen",
+          "pushpull": "Drücken/Ziehen"
+        }
+      },
       "select_refrigerator_door_assistant_fridge_force": {
         "name": "Kühlschrank-Türassistent Stärke",
         "state": {
@@ -5632,6 +5640,12 @@
       },
       "number_sabbath_mode_duration": {
         "name": "Sabbat-Modus Dauer"
+      },
+      "number_door_assistant_timeout_freezer": {
+        "name": "Gefrierschrank-Türassistent Zeitlimit"
+      },
+      "number_door_assistant_timeout_fridge": {
+        "name": "Kühlschrank-Türassistent Zeitlimit"
       },
       "number_setpoint_freezer": {
         "name": "Temperatur Gefrierschrank"
