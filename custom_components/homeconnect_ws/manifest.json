@@ -2,7 +2,8 @@
   "domain": "homeconnect_ws",
   "name": "Home Connect Direct",
   "after_dependencies": [
-    "file_upload"
+    "file_upload",
+    "logger"
   ],
   "codeowners": [
     "@Asmir1975"
