@@ -373,6 +373,45 @@ async def _setup_program(
     return entity_id
 
 
+@pytest.mark.parametrize(
+    ("appliance_type", "sent"),
+    [
+        ("Washer", [{"uid": 401, "value": 5}]),
+        ("Dishwasher", [{"uid": 401, "value": 5}, {"uid": 402, "value": 7}]),
+    ],
+)
+async def test_washer_start_leaves_out_unavailable_options(
+    hass: HomeAssistant,
+    mock_appliance: MockAppliance,
+    patch_entity_description: None,  # noqa: ARG001
+    appliance_type: str,
+    sent: list[dict],
+) -> None:
+    """Only a washer start leaves out options that are unavailable right now."""
+    entity_id = await _setup_program(hass, mock_appliance)
+
+    await _press_start(hass, entity_id, mock_appliance, appliance_type=appliance_type)
+
+    mock_appliance.session.send_sync.assert_awaited_once_with(_start_message(sent))
+
+
+@pytest.mark.parametrize("code", [400, 501])
+async def test_washer_start_error_is_raised_without_a_retry(
+    hass: HomeAssistant,
+    mock_appliance: MockAppliance,
+    patch_entity_description: None,  # noqa: ARG001
+    code: int,
+) -> None:
+    """The washer may already run after an error, so the start is sent only once."""
+    entity_id = await _setup_program(hass, mock_appliance)
+    mock_appliance.session.send_sync.side_effect = CodeResponsError(code, "/ro/activeProgram")
+
+    with pytest.raises(HomeAssistantError):
+        await _press_start(hass, entity_id, mock_appliance, appliance_type="Washer")
+
+    assert mock_appliance.session.send_sync.await_count == 1
+
+
 async def test_favorite_start_unchanged_when_it_works(
     hass: HomeAssistant,
     mock_appliance: MockAppliance,
