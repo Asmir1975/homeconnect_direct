@@ -1,5 +1,5 @@
 [project]
-version = "1.13.3"
+version = "1.13.4"
 name = "homeconnect_ws"
 authors = [{ name = "chris-mc1" }, { name = "Asmir1975" }]
 description = "Home Connect Direct for Homeassistant"
