@@ -20,7 +20,7 @@
     "homeconnect_websocket"
   ],
   "requirements": [
-    "homeconnect-websocket@git+https://github.com/Asmir1975/homeconnect_websocket.git@ae738d8800bf5e44e0560e9fe7b0e406596f75cd"
+    "homeconnect-websocket@git+https://github.com/Asmir1975/homeconnect_websocket.git@0e74659babafd90987756d1e95583dd8f373a8c4"
   ],
   "version": "0.0.0",
   "zeroconf": [
