@@ -66,7 +66,7 @@ Control Bosch, Siemens and Neff appliances from Home Assistant over your local n
 
 4. If your appliance isn't found, enter its IP address. Your router lists it.
 
-   <sub>Appliance in another VLAN or subnet? It may only answer devices in its own. Source NAT on your router can help, see this [MikroTik example](https://github.com/Asmir1975/homeconnect_direct/discussions/216).</sub>
+   Appliance in another VLAN or subnet? It may only answer devices in its own. Source NAT on your router can help, see this [MikroTik example](https://github.com/Asmir1975/homeconnect_direct/discussions/216).
 
 ## Issues & feature requests
 
@@ -76,19 +76,25 @@ Control Bosch, Siemens and Neff appliances from Home Assistant over your local n
 - the **diagnostics** of the appliance:<br>
   Settings → Devices & Services → Home Connect Direct → your appliance → **Download diagnostics**.<br>
   The file contains the appliance profile and current values.<br>
-  Keys, serial number and MAC address are removed.
+  Keys, serial number, device IDs, MAC address and favorite and program names you entered are removed. The IP address is replaced by its type, for example `ipv4 private`.
 
   <img src="https://raw.githubusercontent.com/Asmir1975/homeconnect_direct/main/assets/diagnostics_button.png" alt="Download diagnostics" width="300">
 
 ## Debug logging
 
-**In the UI**: Settings → Devices & Services → Home Connect Direct → ⋮ → **Enable debug logging**.<br>
-Reproduce the problem and disable it again. The log downloads automatically.
+**In the UI (recommended)**: Settings → Devices & Services → Home Connect Direct → ⋮ → **Enable debug logging**. Reproduce the problem and disable it again. For problems during startup, restart Home Assistant once in between.
 
 <img src="https://raw.githubusercontent.com/Asmir1975/homeconnect_direct/main/assets/debug_menu.png" alt="Enable debug logging" width="220">
 
-Optional (preferred, includes startup):<br>
-Add this to `configuration.yaml`, restart Home Assistant and download the full log:
+The integration writes its own cleaned log to `config/homeconnect_direct_export/`. Attach that file to your issue.<br>
+You can get it with the File editor or Samba, for example. You don't need the log Home Assistant offers for download.
+
+- Replaced or removed: IP and MAC addresses, serial numbers and device IDs, keys, Wi-Fi names, your device names, names of paired phones and entity IDs, favorite and program names you entered.
+- Kept: model, firmware, setting and status values, error codes and timestamps. Addresses keep their type (IPv4 or IPv6, local or public), so network problems stay visible.
+- Messages of other integrations are left out unless they concern this integration.
+- Each time you enable debug logging a new file is created. Delete old ones when you no longer need them.
+
+**Optional, `configuration.yaml`**: add this and restart Home Assistant to get the full log from the start. No cleaned file is written, so check the log before you post it.
 
 ```yaml
 logger:
