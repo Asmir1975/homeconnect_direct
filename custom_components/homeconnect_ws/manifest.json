@@ -5,10 +5,12 @@
     "file_upload",
     "logger"
   ],
+  "categories": ["appliances_cleaning"],
   "codeowners": [
     "@Asmir1975"
   ],
   "config_flow": true,
+  "connectivity": ["network"],
   "documentation": "https://github.com/Asmir1975/homeconnect_direct",
   "integration_type": "device",
   "iot_class": "local_push",
