@@ -891,6 +891,7 @@ COOKING_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
         ),
         HCSensorEntityDescription(
             key="sensor_oven_current_temperature",
+            translation_placeholders={"group_name": ""},
             entity="Cooking.Oven.Status.CurrentCavityTemperature",
             device_class=SensorDeviceClass.TEMPERATURE,
             native_unit_of_measurement=UnitOfTemperature.CELSIUS,
