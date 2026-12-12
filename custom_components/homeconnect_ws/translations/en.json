@@ -171,6 +171,9 @@
       "switch_laundry_vario_perfect": {
         "name": "Vario perfect"
       },
+      "switch_laundry_washer_dryer_low_temperature_hygiene": {
+        "name": "Low Temperature Hygiene"
+      },
       "switch_laundry_gentle": {
         "name": "Gentle"
       },
@@ -4760,6 +4763,14 @@
           "rpm1500": "1500 rpm",
           "rpm1600": "1600 rpm",
           "auto": "Auto"
+        }
+      },
+      "select_laundry_washer_dryer_program_mode": {
+        "name": "Program mode",
+        "state": {
+          "washing": "Washing",
+          "washinganddrying": "Washing and drying",
+          "drying": "Drying"
         }
       },
       "select_laundry_drying_target": {
