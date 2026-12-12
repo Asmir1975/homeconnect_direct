@@ -165,6 +165,9 @@
       "switch_laundry_speed_perfect": {
         "name": "SpeedPerfect"
       },
+      "switch_laundry_washer_dryer_low_temperature_hygiene": {
+        "name": "HygieneCare"
+      },
       "switch_laundry_gentle": {
         "name": "Sanft"
       },
@@ -229,7 +232,7 @@
         "name": "Intensiv Plus"
       },
       "switch_laundry_less_ironing": {
-        "name": "Weniger Bügeln"
+        "name": "Bügelleicht"
       },
       "switch_laundry_silent_wash": {
         "name": "Leise Waschen"
@@ -4653,10 +4656,18 @@
           "auto": "Auto"
         }
       },
+      "select_laundry_washer_dryer_program_mode": {
+        "name": "Programmmodus",
+        "state": {
+          "washing": "Waschen",
+          "washinganddrying": "Waschen und Trocknen",
+          "drying": "Trocknen"
+        }
+      },
       "select_laundry_drying_target": {
         "name": "Trockenziel",
         "state": {
-          "irondry": "Mangelfeucht",
+          "irondry": "Bügeltrocken",
           "gentledry": "schonende Trocknung",
           "cupboarddry": "Schranktrocken",
           "cupboarddryplus": "Schranktrocken Plus",

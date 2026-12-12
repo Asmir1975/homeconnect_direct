@@ -454,6 +454,17 @@ LAUNDRY_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             has_state_translation=True,
         ),
         HCSelectEntityDescription(
+            key="select_laundry_washer_dryer_drying_target",
+            entity="LaundryCare.WasherDryer.Option.DryingTarget",
+            has_state_translation=True,
+            translation_key="select_laundry_drying_target",
+        ),
+        HCSelectEntityDescription(
+            key="select_laundry_washer_dryer_program_mode",
+            entity="LaundryCare.WasherDryer.Option.ProgramMode",
+            has_state_translation=True,
+        ),
+        HCSelectEntityDescription(
             key="select_laundry_drying_target_fine_adjust",
             entity="LaundryCare.Dryer.Option.DryingTargetAdjustment",
             has_state_translation=True,
@@ -593,6 +604,11 @@ LAUNDRY_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
         HCSwitchEntityDescription(
             key="switch_laundry_low_temperature_hygiene",
             entity="LaundryCare.Common.Option.LowTemperatureHygiene",
+            device_class=SwitchDeviceClass.SWITCH,
+        ),
+        HCSwitchEntityDescription(
+            key="switch_laundry_washer_dryer_low_temperature_hygiene",
+            entity="LaundryCare.WasherDryer.Option.LowTemperatureHygiene",
             device_class=SwitchDeviceClass.SWITCH,
         ),
         HCSwitchEntityDescription(
