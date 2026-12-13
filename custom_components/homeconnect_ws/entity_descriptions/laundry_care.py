@@ -657,6 +657,11 @@ LAUNDRY_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             device_class=SwitchDeviceClass.SWITCH,
         ),
         HCSwitchEntityDescription(
+            key="switch_laundry_mini_load",
+            entity="LaundryCare.Washer.Option.MiniLoad",
+            device_class=SwitchDeviceClass.SWITCH,
+        ),
+        HCSwitchEntityDescription(
             key="switch_laundry_silent_wash",
             entity="LaundryCare.Washer.Option.SilentWash",
             device_class=SwitchDeviceClass.SWITCH,

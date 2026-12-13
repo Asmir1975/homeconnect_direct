@@ -213,6 +213,9 @@
       "switch_laundry_less_ironing": {
         "name": "Less Ironing"
       },
+      "switch_laundry_mini_load": {
+        "name": "Miniload"
+      },
       "switch_laundry_silent_wash": {
         "name": "Silent Wash"
       },
