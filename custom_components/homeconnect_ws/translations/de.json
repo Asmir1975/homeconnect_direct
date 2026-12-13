@@ -234,6 +234,9 @@
       "switch_laundry_less_ironing": {
         "name": "Bügelleicht"
       },
+      "switch_laundry_mini_load": {
+        "name": "Miniload"
+      },
       "switch_laundry_silent_wash": {
         "name": "Leise Waschen"
       },
