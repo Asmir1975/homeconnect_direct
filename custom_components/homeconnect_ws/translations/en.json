@@ -335,6 +335,9 @@
       }
     },
     "binary_sensor": {
+      "binary_sensor_oven_front_panel": {
+        "name": "Front panel"
+      },
       "binary_sensor_eq700_problem": {
         "name": "Problem"
       },
