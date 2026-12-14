@@ -1,6 +1,5 @@
 name: Feature request
 description: Report a missing feature
-labels: ["feature request"]
 body:
   - type: markdown
     attributes:
