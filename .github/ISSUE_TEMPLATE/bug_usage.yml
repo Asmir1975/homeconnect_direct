@@ -1,6 +1,5 @@
 name: Issue using the Integration
 description: Report an issue with using Home Connect Direct integration.
-labels: ["bug"]
 body:
   - type: markdown
     attributes:
