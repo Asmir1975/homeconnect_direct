@@ -115,6 +115,9 @@ class HCNumberEntityDescription(
     # The last of entities is an event that marks a timer as used up. The appliance does
     # not always report 0 when a timer ends, so the value reads 0 until it reports a new one.
     zero_when_event_present: bool = False
+    # The appliance exposes a numeric option as an integer-keyed enum (e.g. 0='Off', 30='30dC').
+    # Read/write raw integer keys and validate against the entity's enum keys before sending.
+    enum_as_number: bool = False
 
 
 class HCLightEntityDescription(HCEntityDescription, LightEntityDescription, frozen_or_thawed=True):
