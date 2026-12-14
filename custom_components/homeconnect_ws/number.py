@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 from typing import TYPE_CHECKING
 
 from homeassistant.components.number import DEFAULT_MAX_VALUE, DEFAULT_MIN_VALUE, NumberEntity
@@ -29,6 +30,22 @@ if TYPE_CHECKING:
 PARALLEL_UPDATES = 0
 
 _STEP_TOLERANCE = 1e-6
+
+
+def _format_allowed_values(values: list[int]) -> str:
+    """Summarize sorted integer enum keys into compact ranges (e.g. '0, 30-99')."""
+    if not values:
+        return ""
+    ranges: list[str] = []
+    start = prev = values[0]
+    for item in values[1:]:
+        if item == prev + 1:
+            prev = item
+            continue
+        ranges.append(str(start) if start == prev else f"{start}-{prev}")
+        start = prev = item
+    ranges.append(str(start) if start == prev else f"{start}-{prev}")
+    return ", ".join(ranges)
 
 
 async def async_setup_entry(
@@ -66,10 +83,18 @@ class HCNumber(HCEntity, NumberEntity):
                 self._expired = False
         await super().callback(entity)
 
+    def _numeric_enum(self) -> dict[int, str] | None:
+        if not self.entity_description.enum_as_number:
+            return None
+        return getattr(self._entity, "enum", None) or None
+
     @property
-    def native_value(self) -> int | float:
+    def native_value(self) -> int | float | None:
         if self._expired:
             return 0
+        if enum := self._numeric_enum():
+            raw = self._entity.value_raw
+            return raw if raw in enum else None
         return self._entity.value
 
     @property
@@ -78,6 +103,8 @@ class HCNumber(HCEntity, NumberEntity):
             return self._entity.min
         if self.entity_description.native_min_value is not None:
             return self.entity_description.native_min_value
+        if enum := self._numeric_enum():
+            return min(enum)
         return DEFAULT_MIN_VALUE
 
     @property
@@ -86,6 +113,8 @@ class HCNumber(HCEntity, NumberEntity):
             return self._entity.max
         if self.entity_description.native_max_value is not None:
             return self.entity_description.native_max_value
+        if enum := self._numeric_enum():
+            return max(enum)
         return DEFAULT_MAX_VALUE
 
     @property
@@ -122,6 +151,31 @@ class HCNumber(HCEntity, NumberEntity):
             },
         )
 
+    def _raise_invalid_enum_number(self, value: float, enum: dict[int, str]) -> None:
+        raise ServiceValidationError(
+            translation_domain=DOMAIN,
+            translation_key="invalid_enum_number",
+            translation_placeholders={
+                "value": f"{value:g}",
+                "allowed": _format_allowed_values(sorted(enum)),
+                "unit": str(self.native_unit_of_measurement or ""),
+            },
+        )
+
+    def _resolve_enum_value(self, value: float, enum: dict[int, str]) -> int:
+        """Validate a float write against an integer-keyed enum without accidental truncation."""
+        converted = self.unit_of_measurement != self.native_unit_of_measurement
+        rounded = round(value)
+        if not converted:
+            if not math.isclose(value, rounded, abs_tol=_STEP_TOLERANCE):
+                self._raise_invalid_enum_number(value, enum)
+        elif rounded == 0 and not math.isclose(value, 0.0, abs_tol=_STEP_TOLERANCE):
+            # Never turn off an option (0 = Off) by rounding a non-zero converted value.
+            self._raise_invalid_enum_number(value, enum)
+        if rounded not in enum:
+            self._raise_invalid_enum_number(value, enum)
+        return rounded
+
     @error_decorator
     async def async_set_native_value(self, value: float) -> None:
         ensure_writable(self._entity)
@@ -135,11 +189,16 @@ class HCNumber(HCEntity, NumberEntity):
             raise ServiceValidationError(
                 translation_domain=DOMAIN, translation_key="invalid_coffee_quantity"
             )
+        enum = self._numeric_enum()
+        raw_value = self._resolve_enum_value(value, enum) if enum else int(value)
         try:
-            await self._entity.set_value(int(value))
+            if enum:
+                await self._entity.set_value_raw(raw_value)
+            else:
+                await self._entity.set_value(raw_value)
         except CodeResponsError as exc:
             if exc.code == 527 and await write_through_selected_program(
-                self._runtime_data, self._entity, int(value)
+                self._runtime_data, self._entity, raw_value
             ):
                 return
             if (

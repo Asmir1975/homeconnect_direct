@@ -37,6 +37,57 @@ if TYPE_CHECKING:
     from collections.abc import Callable
 
     from homeconnect_websocket import HomeAppliance
+    from homeconnect_websocket.entities import Entity as HcEntity
+
+
+def _is_celsius_meatprobe_v2_enum(entity: HcEntity) -> bool:
+    """Check that MeatProbeTemperatureV2 uses integer Celsius keys (plus optional 0='Off')."""
+    enum = getattr(entity, "enum", None)
+    if not enum:
+        return False
+    has_temperature = False
+    for key, label in enum.items():
+        if not isinstance(key, int):
+            return False
+        if key == 0:
+            if label != "Off":
+                return False
+        elif label == f"{key}dC":
+            has_temperature = True
+        else:
+            return False
+    return has_temperature
+
+
+def _meatprobe_temperature_v2(entity: HcEntity) -> int | None:
+    """Return the integer MeatProbeTemperatureV2 target, or None when Off or unknown."""
+    raw = entity.value_raw
+    enum = getattr(entity, "enum", None)
+    if raw is None or raw == 0 or (enum and raw not in enum):
+        return None
+    return int(raw)
+
+
+def _generate_meatprobe_v2_number(appliance: HomeAppliance) -> EntityDescriptions:
+    """Expose MeatProbeTemperatureV2 as a writable number when V1 option is absent."""
+    descriptions: EntityDescriptions = {"number": []}
+    v2_option = appliance.entities.get("Cooking.Oven.Option.MeatProbeTemperatureV2")
+    if (
+        "Cooking.Oven.Option.MeatProbeTemperature" not in appliance.entities
+        and v2_option is not None
+        and _is_celsius_meatprobe_v2_enum(v2_option)
+    ):
+        descriptions["number"].append(
+            HCNumberEntityDescription(
+                key="number_oven_meatprobe_temperature",
+                entity="Cooking.Oven.Option.MeatProbeTemperatureV2",
+                device_class=NumberDeviceClass.TEMPERATURE,
+                native_unit_of_measurement=UnitOfTemperature.CELSIUS,
+                mode=NumberMode.AUTO,
+                enum_as_number=True,
+            )
+        )
+    return descriptions
 
 
 def _append_oven_cavity_extra_status(
@@ -128,14 +179,30 @@ def generate_oven_status(appliance: HomeAppliance) -> EntityDescriptions:
                 )
             )
 
-        entity = f"Cooking.Oven.Status.Server.Cavity.{group[0]}.MeatProbeSetpointTemperatureCelsius"
-        if entity in appliance.entities:
+        v2_target = f"Cooking.Oven.Status.Cavity.{group[0]}.MeatProbeTemperatureV2"
+        server_target = (
+            f"Cooking.Oven.Status.Server.Cavity.{group[0]}.MeatProbeSetpointTemperatureCelsius"
+        )
+        v2_entity = appliance.entities.get(v2_target)
+        if v2_entity is not None and _is_celsius_meatprobe_v2_enum(v2_entity):
             descriptions["sensor"].append(
                 HCSensorEntityDescription(
                     key=f"sensor_oven_meatprobe_target_temperature_{group[0]}",
                     translation_key="sensor_oven_meatprobe_target_temperature",
                     translation_placeholders={"group_name": group_name},
-                    entity=entity,
+                    entity=v2_target,
+                    device_class=SensorDeviceClass.TEMPERATURE,
+                    native_unit_of_measurement=UnitOfTemperature.CELSIUS,
+                    value_fn=_meatprobe_temperature_v2,
+                )
+            )
+        elif server_target in appliance.entities:
+            descriptions["sensor"].append(
+                HCSensorEntityDescription(
+                    key=f"sensor_oven_meatprobe_target_temperature_{group[0]}",
+                    translation_key="sensor_oven_meatprobe_target_temperature",
+                    translation_placeholders={"group_name": group_name},
+                    entity=server_target,
                     device_class=SensorDeviceClass.TEMPERATURE,
                     native_unit_of_measurement=UnitOfTemperature.CELSIUS,
                 )
@@ -921,6 +988,7 @@ COOKING_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
         generate_hob_zones,
         generate_oven_event,
         generate_oven_settings,
+        _generate_meatprobe_v2_number,
     ],
     "number": [
         HCNumberEntityDescription(
