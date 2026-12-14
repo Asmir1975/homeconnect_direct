@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import re
 import time
 from copy import deepcopy
 from typing import TYPE_CHECKING
@@ -35,6 +36,13 @@ if TYPE_CHECKING:
     from . import HCConfigEntry
 
 _LOGGER = logging.getLogger(__name__)
+
+
+def _library_logger(config_entry: HCConfigEntry) -> logging.Logger:
+    """Name the appliance in the library's log lines, unique for two of one model."""
+    vib = config_entry.data[CONF_DESCRIPTION].get("info", {}).get("vib") or "Appliance"
+    label = re.sub(r"[^A-Za-z0-9-]", "_", f"{vib}_{config_entry.entry_id[-6:].lower()}")
+    return logging.getLogger(f"homeconnect_websocket.{label}")
 
 
 class HomeConnectCoordinator(DataUpdateCoordinator):
@@ -69,6 +77,7 @@ class HomeConnectCoordinator(DataUpdateCoordinator):
             psk64=config_entry.data[CONF_PSK],
             iv64=config_entry.data.get(CONF_AES_IV, None),
             connection_callback=self._connection_state_callback,
+            logger=_library_logger(config_entry),
         )
         self.disconnect_time = time.time()
         if not self.appliance.info:

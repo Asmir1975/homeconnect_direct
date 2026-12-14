@@ -19,7 +19,8 @@ from homeassistant.const import EVENT_HOMEASSISTANT_CLOSE, EVENT_LOGGING_CHANGED
 from homeassistant.helpers.translation import async_get_translations
 from homeassistant.util import dt as dt_util
 
-from .const import DEBUG_LOG_PREFIX, DOMAIN, EXPORT_DIR
+from .const import DEBUG_LOG_DIR, DEBUG_LOG_PREFIX, DOMAIN, EXPORT_DIR
+from .diag_export import async_notify_saved, async_save_diagnostics
 from .log_redact import (
     DATE_FORMAT,
     LOG_FORMAT,
@@ -60,7 +61,7 @@ def _newest_path(folder: Path) -> Path | None:
 
 
 def _open(folder: Path, stamp: str, *, resume: bool) -> RotatingFileHandler:
-    folder.mkdir(exist_ok=True)
+    folder.mkdir(parents=True, exist_ok=True)
     path = (_newest_path(folder) if resume else None) or _new_path(folder, stamp)
     return RotatingFileHandler(path, maxBytes=MAX_BYTES, backupCount=1, encoding="utf-8")
 
@@ -87,7 +88,7 @@ class DebugLogFile:
     def __init__(self, hass: HomeAssistant) -> None:
         """Nothing is written until debug logging is turned on."""
         self._hass = hass
-        self._folder = Path(hass.config.path(EXPORT_DIR))
+        self._folder = Path(hass.config.path(EXPORT_DIR, DEBUG_LOG_DIR))
         self._file_name = ""
         self._handler: QueueHandler | None = None
         self._listener: QueueListener | None = None
@@ -140,9 +141,15 @@ class DebugLogFile:
         )
         persistent_notification.async_create(
             self._hass,
-            message.replace("{file}", f"{EXPORT_DIR}/{self._file_name}"),
+            message.replace("{file}", f"{EXPORT_DIR}/{DEBUG_LOG_DIR}/{self._file_name}"),
             notification_id=f"{DOMAIN}_debug_log",
         )
+        # One diagnosis per appliance, as at the end of the log.
+        entries = self._hass.config_entries.async_loaded_entries(DOMAIN)
+        for entry in entries:
+            await async_save_diagnostics(self._hass, entry)
+        if entries:
+            await async_notify_saved(self._hass)
 
 
 async def async_setup_debug_log(hass: HomeAssistant) -> None:

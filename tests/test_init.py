@@ -60,6 +60,7 @@ async def test_load_unload_entry(
         psk64="PSK_KEY",
         iv64="AES_IV",
         connection_callback=ANY,
+        logger=ANY,
     )
 
     assert await hass.config_entries.async_unload(entry.entry_id)
