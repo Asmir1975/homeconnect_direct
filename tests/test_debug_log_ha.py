@@ -7,7 +7,12 @@ import os
 from typing import TYPE_CHECKING
 
 import pytest
-from custom_components.homeconnect_ws.const import DEBUG_LOG_PREFIX, DOMAIN, EXPORT_DIR
+from custom_components.homeconnect_ws.const import (
+    DEBUG_LOG_DIR,
+    DEBUG_LOG_PREFIX,
+    DOMAIN,
+    EXPORT_DIR,
+)
 from homeassistant.components.logger.helpers import (
     DATA_LOGGER,
     LoggerSetting,
@@ -63,6 +68,8 @@ async def _setup_entry(hass: HomeAssistant) -> None:
     entry.add_to_hass(hass)
     assert await hass.config_entries.async_setup(entry.entry_id)
     await hass.async_block_till_done()
+    # Debug off saves the diagnosis, a real session always has service versions.
+    entry.runtime_data.appliance.session.service_versions = {"ro": 1}
 
 
 def _logs(folder: Path) -> list[Path]:
@@ -77,7 +84,7 @@ def _notified(hass: HomeAssistant) -> str:
 async def test_button_writes_cleaned_log(hass: HomeAssistant, tmp_path: Path) -> None:
     """Each switch on gets its own file, the notice names it, old files stay."""
     hass.config.config_dir = str(tmp_path)
-    folder = tmp_path / EXPORT_DIR
+    folder = tmp_path / EXPORT_DIR / DEBUG_LOG_DIR
     assert await async_setup_component(hass, "logger", {})
     await _setup_entry(hass)
     assert not await hass.async_add_executor_job(folder.exists)
@@ -95,7 +102,7 @@ async def test_button_writes_cleaned_log(hass: HomeAssistant, tmp_path: Path) ->
     await _set_level(hass, "WARNING")
 
     (first,) = await hass.async_add_executor_job(_logs, folder)
-    assert f"config/{EXPORT_DIR}/{first.name}" in _notified(hass)
+    assert f"config/{EXPORT_DIR}/{DEBUG_LOG_DIR}/{first.name}" in _notified(hass)
     text = await hass.async_add_executor_job(first.read_text)
     for secret in ("HomeNetwork", "02:00:00:AA:BB:CC", "192.0.2.10", "1.2.3.4"):
         assert secret not in text
@@ -112,7 +119,7 @@ async def test_button_writes_cleaned_log(hass: HomeAssistant, tmp_path: Path) ->
     files = await hass.async_add_executor_job(_logs, folder)
     assert len(files) == 2
     second = next(path for path in files if path != first)
-    assert f"config/{EXPORT_DIR}/{second.name}" in _notified(hass)
+    assert f"config/{EXPORT_DIR}/{DEBUG_LOG_DIR}/{second.name}" in _notified(hass)
     assert await hass.async_add_executor_job(first.read_text) == text
     assert "second run" in await hass.async_add_executor_job(second.read_text)
 
@@ -144,8 +151,8 @@ async def test_yaml_debug_writes_nothing(
 @pytest.mark.usefixtures("mock_appliance", "patch_entity_description")
 async def test_restart_goes_on_in_newest_file(hass: HomeAssistant, tmp_path: Path) -> None:
     """Still on after a restart: the newest file gets a new header, no new file."""
-    folder = tmp_path / EXPORT_DIR
-    folder.mkdir()
+    folder = tmp_path / EXPORT_DIR / DEBUG_LOG_DIR
+    folder.mkdir(parents=True)
     older = folder / f"{DEBUG_LOG_PREFIX}20261201_0800.log"
     newest = folder / f"{DEBUG_LOG_PREFIX}20261202_0900.log"
     older.write_text("older\n", encoding="utf-8")
@@ -166,4 +173,4 @@ async def test_restart_goes_on_in_newest_file(hass: HomeAssistant, tmp_path: Pat
     assert text.startswith("newest\n")
     assert "Debug log start" in text
     assert "after restart" in text
-    assert f"config/{EXPORT_DIR}/{newest.name}" in _notified(hass)
+    assert f"config/{EXPORT_DIR}/{DEBUG_LOG_DIR}/{newest.name}" in _notified(hass)

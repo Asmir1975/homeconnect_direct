@@ -5931,6 +5931,12 @@
     },
     "debug_log_written": {
       "message": "Cleaned debug log: config/{file}. Please post this file. You don't need the log Home Assistant offers now, close it with X."
+    },
+    "diagnostics_written": {
+      "message": "Cleaned diagnostics for your appliances were created: config/{folder} (one file per appliance). Please post the file of the affected appliance."
+    },
+    "not_loaded": {
+      "message": "The appliance is not set up."
     }
   }
 }

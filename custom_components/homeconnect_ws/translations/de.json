@@ -5931,6 +5931,12 @@
     },
     "debug_log_written": {
       "message": "Bereinigtes Debug-Log: config/{file}. Bitte diese Datei posten. Das Log, das Home Assistant jetzt anbietet, braucht man nicht (X)."
+    },
+    "diagnostics_written": {
+      "message": "Bereinigte Diagnosen für deine Geräte wurden erstellt: config/{folder} (eine Datei je Gerät). Bitte die Datei des betroffenen Geräts posten."
+    },
+    "not_loaded": {
+      "message": "Das Gerät ist nicht eingerichtet."
     }
   }
 }

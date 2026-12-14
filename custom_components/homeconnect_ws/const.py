@@ -37,4 +37,7 @@ CONNECT_FAILURES_BEFORE_NOTICE: Final = 4
 CONF_FILTER_UNSAVED_FAVORITES: Final = "filter_unsaved_favorites"
 # Own folder in config/, so the config folder itself stays tidy.
 EXPORT_DIR: Final = "homeconnect_direct_export"
+# One debug log covers all appliances, diagnostics are one file per appliance.
+DEBUG_LOG_DIR: Final = "debug_logs"
+DIAGNOSTICS_DIR: Final = "diagnostics"
 DEBUG_LOG_PREFIX: Final = f"{DOMAIN}_debug_"
