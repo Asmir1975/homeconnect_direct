@@ -105,4 +105,7 @@ logger:
 
 [![Open your Home Assistant instance and show your logs.](https://my.home-assistant.io/badges/logs.svg)](https://my.home-assistant.io/redirect/logs/)
 
-<sub>Credits: [bruestel](https://github.com/bruestel) for the [profile downloader](https://github.com/bruestel/homeconnect-profile-downloader), our sign-in uses the same flow.</sub>
+Credits:
+
+- chris-mc1 for Home Connect Local and the homeconnect-websocket library.
+- bruestel for the profile downloader, our sign-in uses the same flow.

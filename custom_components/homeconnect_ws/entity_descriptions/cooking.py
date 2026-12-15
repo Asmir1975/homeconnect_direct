@@ -1450,6 +1450,12 @@ COOKING_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
     ],
     "binary_sensor": [
         HCBinarySensorEntityDescription(
+            key="binary_sensor_oven_front_panel",
+            entity="Cooking.Oven.Status.FrontPanelOpen",
+            device_class=BinarySensorDeviceClass.OPENING,
+            entity_registry_enabled_default=False,
+        ),
+        HCBinarySensorEntityDescription(
             key="binary_sensor_hob_join_zone",
             entity="Cooking.Hob.Option.JoinZone",
             entity_category=EntityCategory.DIAGNOSTIC,

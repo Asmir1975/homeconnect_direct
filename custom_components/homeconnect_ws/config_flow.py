@@ -504,7 +504,7 @@ class HomeConnectConfigFlow(ConfigFlow, domain=DOMAIN):
                 return await self.async_step_test_connection()
             _LOGGER.debug("Connection error, showing host step")
             return await self.async_step_host()
-        _LOGGER.debug("config vaild, adding config entry")
+        _LOGGER.debug("config valid, adding config entry")
         return await self.async_step_create_entry(self.data)
 
     async def async_step_host(self, user_input: dict[str, Any] | None = None) -> FlowResult:

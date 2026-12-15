@@ -337,7 +337,6 @@ DISHCARE_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             key="switch_zeolite_dry",
             entity="Dishcare.Dishwasher.Option.ZeoliteDry",
             device_class=SwitchDeviceClass.SWITCH,
-            entity_category=EntityCategory.CONFIG,
         ),
         HCSwitchEntityDescription(
             key="switch_extra_dry",
