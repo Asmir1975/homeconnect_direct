@@ -131,7 +131,7 @@ class HomeConnectCoordinator(DataUpdateCoordinator):
                     self.logger.debug(msg)
             except AllreadyConnectedError:
                 await self.appliance.close()
-                msg = f"Allready connected to {self.config_entry.data[CONF_HOST]}"
+                msg = f"Already connected to {self.config_entry.data[CONF_HOST]}"
                 self.logger.error(msg)  # noqa: TRY400
                 return
             except Exception:
