@@ -47,7 +47,7 @@ body:
       label: Diagnostics information
       placeholder: "drag-and-drop the diagnostics file here"
       description: >-
-        [Download the Integration Diagnostics](https://www.home-assistant.io/docs/configuration/troubleshooting/#download-diagnostics) and drag-and-drop that file into the textbox below. This is not the debug log.
+        [Download the Integration Diagnostics](https://www.home-assistant.io/docs/configuration/troubleshooting/#download-diagnostics) and drag-and-drop that file into the textbox below.
     validations:
       required: true
   - type: textarea
