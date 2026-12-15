@@ -21,6 +21,7 @@ body:
       description: Please confirm that you have completed the following steps
       options:
         - label: I have tried the latest release of Home Connect Direct.
+        - label: "I have read the issue [IMPORTANT: Read first (#262)](https://github.com/Asmir1975/homeconnect_direct/issues/262), including how to create a safe debug log and diagnostics."
         - label: I have checked that my Appliance is controllable through the HomeConnect App.
         - label: I have checked that the HomeConnect App shows a local connection to the Appliance. (Appliance ⇒ Settings ⇒ Scroll down to Network)
         - label: I have checked the [open issues](https://github.com/Asmir1975/homeconnect_direct/issues) to ensure my issue isn't a duplicate.

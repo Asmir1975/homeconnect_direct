@@ -21,6 +21,7 @@ body:
       description: Please confirm that you have completed the following steps
       options:
         - label: I have tried the latest release of Home Connect Direct.
+        - label: "I have read the issue [IMPORTANT: Read first (#262)](https://github.com/Asmir1975/homeconnect_direct/issues/262), including how to create a safe debug log and diagnostics."
         - label: I have checked that I can perform the same action through the HomeConnect App.
         - label: I have checked the [open issues](https://github.com/Asmir1975/homeconnect_direct/issues) to ensure my issue isn't a duplicate.
     validations:
@@ -46,7 +47,7 @@ body:
       label: Diagnostics information
       placeholder: "drag-and-drop the diagnostics file here"
       description: >-
-        [Download the Integration Diagnostics](https://www.home-assistant.io/docs/configuration/troubleshooting/#download-diagnostics) and drag-and-drop that file into the textbox below.
+        [Download the Integration Diagnostics](https://www.home-assistant.io/docs/configuration/troubleshooting/#download-diagnostics) and drag-and-drop that file into the textbox below. This is not the debug log.
     validations:
       required: true
   - type: textarea
@@ -54,5 +55,4 @@ body:
       label: Debug logs
       render: txt
       description: |
-        Check the README for instructions on how to enable debug logging, then drag-and-drop that file into the textbox below.
-        The log should at least contain one reload of config entry        Can be found in: [Settings ⇒ System ⇒ Logs](https://my.home-assistant.io/redirect/logs/).
+        Attach the debug log file from `config/homeconnect_direct_export/` (see the issue [IMPORTANT: Read first (#262)](https://github.com/Asmir1975/homeconnect_direct/issues/262)). Do not paste the Home Assistant log. It should include one reload of the config entry.
