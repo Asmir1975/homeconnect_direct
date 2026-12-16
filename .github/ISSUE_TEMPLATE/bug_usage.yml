@@ -53,6 +53,6 @@ body:
   - type: textarea
     attributes:
       label: Debug logs
-      render: txt
+      placeholder: "drag-and-drop the debug log file here"
       description: |
-        Attach the debug log file from `config/homeconnect_direct_export/` (see the issue [IMPORTANT: Read first (#262)](https://github.com/Asmir1975/homeconnect_direct/issues/262)). Do not paste the Home Assistant log. It should include one reload of the config entry.
+        Drag and drop the debug log file from `config/homeconnect_direct_export/` into the textbox below (see the issue [IMPORTANT: Read first (#262)](https://github.com/Asmir1975/homeconnect_direct/issues/262)).

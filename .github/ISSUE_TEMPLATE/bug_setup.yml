@@ -55,7 +55,7 @@ body:
   - type: textarea
     attributes:
       label: Logs
-      render: txt
+      placeholder: "paste the log entry or drag-and-drop a log file here"
       description: |
         Anything in the logs that might be useful?
         For example, error message, or stack traces.
