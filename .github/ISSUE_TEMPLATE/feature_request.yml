@@ -36,3 +36,9 @@ body:
         Diagnostics contain the current Appliance state, so it is best to download Diagnostics while the Appliance is in a specific state or before and after perform an action through the HomeConnect App.
     validations:
       required: true
+  - type: textarea
+    attributes:
+      label: Debug logs
+      placeholder: "drag-and-drop the debug log file here"
+      description: |
+        Drag and drop the debug log file from `config/homeconnect_direct_export/` into the textbox below (see the issue [IMPORTANT: Read first (#262)](https://github.com/Asmir1975/homeconnect_direct/issues/262)).
