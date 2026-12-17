@@ -41,3 +41,6 @@ EXPORT_DIR: Final = "homeconnect_direct_export"
 DEBUG_LOG_DIR: Final = "debug_logs"
 DIAGNOSTICS_DIR: Final = "diagnostics"
 DEBUG_LOG_PREFIX: Final = f"{DOMAIN}_debug_"
+
+# Cavity positions with a translated name, as listed by CavitySelector
+OVEN_CAVITY_POSITIONS = ("Bottom", "Top")
