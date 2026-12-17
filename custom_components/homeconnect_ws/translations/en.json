@@ -2332,7 +2332,7 @@
         }
       },
       "sensor_oven_current_temperature": {
-        "name": "Current Temperature"
+        "name": "Current Temperature{group_name}"
       },
       "sensor_stop_watch_state": {
         "name": "Stopwatch",

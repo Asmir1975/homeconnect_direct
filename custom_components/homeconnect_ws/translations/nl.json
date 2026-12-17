@@ -963,7 +963,7 @@
         }
       },
       "sensor_oven_current_temperature": {
-        "name": "Huidige temperatuur"
+        "name": "Huidige temperatuur{group_name}"
       },
       "sensor_oven_current_meatprobe_temperature": {
         "name": "Huidige vleessonde temperatuur"
