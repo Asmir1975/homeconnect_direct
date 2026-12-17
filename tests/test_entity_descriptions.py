@@ -2084,10 +2084,10 @@ async def test_acknowledge_event_button_oven(
     assert not button.entity_registry_enabled_default
 
 
-async def test_acknowledge_event_button_not_created_for_coffeemaker(
+async def test_acknowledge_event_button_coffeemaker(
     mock_homeconnect_appliance: MockApplianceType,
 ) -> None:
-    """The coffee maker dialogs need someone at the appliance, so no button there."""
+    """Test AcknowledgeEvent becomes a button for a CoffeeMaker."""
     description = DeviceDescription(
         info={"type": "CoffeeMaker"},
         command=[
@@ -2102,7 +2102,10 @@ async def test_acknowledge_event_button_not_created_for_coffeemaker(
     appliance = await mock_homeconnect_appliance(description=description)
     entities = entity_descriptions.get_available_entities(appliance)
 
-    assert not any(item.key == "button_acknowledge_event" for item in entities["button"])
+    button = next(item for item in entities["button"] if item.key == "button_acknowledge_event")
+    assert button.entity == "BSH.Common.Command.AcknowledgeEvent"
+    assert button.press_value is None
+    assert not button.entity_registry_enabled_default
 
 
 async def test_acknowledge_event_button_not_created_for_hob(
