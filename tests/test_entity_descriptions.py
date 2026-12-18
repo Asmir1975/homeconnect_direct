@@ -8,6 +8,7 @@ from types import SimpleNamespace
 from typing import TYPE_CHECKING
 from unittest.mock import MagicMock, Mock
 
+import pytest
 from custom_components.homeconnect_ws import HCData, entity_descriptions
 from custom_components.homeconnect_ws.entity import HCEntity
 from custom_components.homeconnect_ws.entity_descriptions import (
@@ -76,7 +77,6 @@ except ImportError:  # Home Assistant vor 2026.11
     from homeassistant.components.number import ceil_decimal
 
 if TYPE_CHECKING:
-    import pytest
     from homeconnect_websocket.testutils import MockAppliance, MockApplianceType
 
 
@@ -2108,13 +2108,24 @@ async def test_acknowledge_event_button_coffeemaker(
     assert not button.entity_registry_enabled_default
 
 
-async def test_acknowledge_event_button_not_created_for_hob(
-    mock_homeconnect_appliance: MockApplianceType,
+@pytest.mark.parametrize(
+    ("appliance_type", "created"),
+    [
+        ("Dishwasher", True),
+        ("Hob", False),
+        ("Hood", True),
+        ("Washer", True),
+        ("Dryer", True),
+        ("WasherDryer", True),
+        ("Refrigerator", False),
+    ],
+)
+async def test_acknowledge_event_button_by_type(
+    mock_homeconnect_appliance: MockApplianceType, appliance_type: str, *, created: bool
 ) -> None:
-    """Test AcknowledgeEvent stays out of the button list on a Hob."""
-    # Also present in the EX851LYV5E profile, but needs a physical confirmation there.
+    """Test AcknowledgeEvent becomes a disabled button on the listed appliance types."""
     description = DeviceDescription(
-        info={"type": "Hob"},
+        info={"type": appliance_type},
         command=[
             EntityDescription(
                 uid=6,
@@ -2127,7 +2138,10 @@ async def test_acknowledge_event_button_not_created_for_hob(
     appliance = await mock_homeconnect_appliance(description=description)
     entities = entity_descriptions.get_available_entities(appliance)
 
-    assert all(item.key != "button_acknowledge_event" for item in entities["button"])
+    buttons = [item for item in entities["button"] if item.key == "button_acknowledge_event"]
+    assert bool(buttons) is created
+    if created:
+        assert not buttons[0].entity_registry_enabled_default
 
 
 async def test_alarm_clock_numbers_convert_into_every_duration_unit(

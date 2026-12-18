@@ -12,6 +12,7 @@ from homeconnect_websocket.errors import AccessError
 from .const import DOMAIN
 from .entity import HCEntity
 from .helpers import (
+    acknowledge_events,
     create_entities,
     error_decorator,
     is_access_only_command,
@@ -25,7 +26,7 @@ if TYPE_CHECKING:
     from homeassistant.helpers.entity_platform import AddEntitiesCallback
     from homeconnect_websocket.entities import ActiveProgram, Command
 
-    from . import HCConfigEntry
+    from . import HCConfigEntry, HCData
     from .entity_descriptions.descriptions_definitions import HCButtonEntityDescription
 
 PARALLEL_UPDATES = 0
@@ -34,6 +35,7 @@ COFFEE_MAKER_TYPE = "CoffeeMaker"
 OVEN_TYPE = "Oven"
 WASHER_TYPE = "Washer"
 REJECT_EVENT = "BSH.Common.Command.RejectEvent"
+ACKNOWLEDGE_EVENT = "BSH.Common.Command.AcknowledgeEvent"
 
 
 async def async_setup_entry(
@@ -53,6 +55,21 @@ class HCButton(HCEntity, ButtonEntity):
 
     _entity: Command
     entity_description: HCButtonEntityDescription
+    _needs_event: bool = False
+
+    def __init__(self, entity_description: HCButtonEntityDescription, runtime_data: HCData) -> None:
+        super().__init__(entity_description, runtime_data)
+        self._needs_event = entity_description.entity == ACKNOWLEDGE_EVENT
+        if self._needs_event:
+            # Follow the events so the button state changes with them.
+            self._entities.extend(acknowledge_events(runtime_data))
+
+    @property
+    def available(self) -> bool:
+        available = super().available
+        if self._needs_event:
+            available &= pending_acknowledge_event_uid(self._runtime_data) is not None
+        return available
 
     @error_decorator
     async def async_press(self) -> None:

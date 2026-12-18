@@ -27,7 +27,7 @@ from homeconnect_websocket.errors import (
 )
 from homeconnect_websocket.helpers import TYPE_MAPPING
 
-from .const import DOMAIN
+from .const import DOMAIN, SOFTWARE_EVENT_PREFIX
 
 if TYPE_CHECKING:
     import re
@@ -141,16 +141,24 @@ def pending_subsequent_cooking_uid(runtime_data: HCData) -> int | None:
     return None
 
 
+def acknowledge_events(runtime_data: HCData) -> list[HcEntity]:
+    """Get the events the profile marks as answered by an acknowledge, software last."""
+    description = runtime_data.coordinator.config_entry.data.get(CONF_DESCRIPTION, {})
+    events = []
+    software = []
+    for event in description.get("event", ()):
+        name = event.get("name")
+        entity = runtime_data.appliance.events.get(name)
+        if event.get("handling") == EventHandling.ACKNOWLEDGE and entity is not None:
+            (software if name.startswith(SOFTWARE_EVENT_PREFIX) else events).append(entity)
+    # The profile lists these first, a real message must not wait behind them.
+    return events + software
+
+
 def pending_acknowledge_event_uid(runtime_data: HCData) -> int | None:
     """Get the uid of the first event that waits for an acknowledge, if any."""
-    description = runtime_data.coordinator.config_entry.data.get(CONF_DESCRIPTION, {})
-    for event in description.get("event", ()):
-        entity = runtime_data.appliance.events.get(event.get("name"))
-        if (
-            event.get("handling") == EventHandling.ACKNOWLEDGE
-            and entity is not None
-            and entity.value == "Present"
-        ):
+    for entity in acknowledge_events(runtime_data):
+        if entity.value == "Present":
             return entity.uid
     return None
 
