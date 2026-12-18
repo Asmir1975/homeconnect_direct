@@ -78,6 +78,9 @@ class HCSensorEntityDescription(
     # Some Appliances list the feature but never report it, so the sensor is
     # only created with the first value.
     create_when_reported: bool = False
+    # The appliance changes the value during a program without reporting it, so
+    # it is read once when the program is over.
+    read_after_program: bool = False
 
 
 class HCBinarySensorEntityDescription(
