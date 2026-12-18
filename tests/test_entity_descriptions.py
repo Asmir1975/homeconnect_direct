@@ -1174,8 +1174,8 @@ def test_hood_favorite_functionality_select_only_for_hoods() -> None:
     assert all(generate(empty_hood) is None for generate in generators)
 
 
-def test_favorite_trigger_sensors_disabled_by_default_for_hoods() -> None:
-    """Test the favorite button Binary Sensors start disabled on hoods only."""
+def test_favorite_trigger_sensors_not_created_for_hoods() -> None:
+    """Test the favorite button Binary Sensors exist on a hob but not on a hood."""
     generators = [
         item
         for item in COMMON_ENTITY_DESCRIPTIONS["binary_sensor"]
@@ -1188,17 +1188,17 @@ def test_favorite_trigger_sensors_disabled_by_default_for_hoods() -> None:
     }
 
     hood = SimpleNamespace(info={"type": "Hood"}, entities=entities)
-    hood_descriptions = [generate(hood) for generate in generators]
-    assert [item.key for item in hood_descriptions] == [
+    assert all(generate(hood) is None for generate in generators)
+
+    hob = SimpleNamespace(info={"type": "Hob"}, entities=entities)
+    hob_descriptions = [generate(hob) for generate in generators]
+    assert [item.key for item in hob_descriptions] == [
         "binary_sensor_favorite_001",
         "binary_sensor_favorite_002",
     ]
-    assert not any(item.entity_registry_enabled_default for item in hood_descriptions)
+    assert all(item.entity_registry_enabled_default for item in hob_descriptions)
 
-    hob = SimpleNamespace(info={"type": "Hob"}, entities=entities)
-    assert all(generate(hob).entity_registry_enabled_default for generate in generators)
-
-    empty = SimpleNamespace(info={"type": "Hood"}, entities={})
+    empty = SimpleNamespace(info={"type": "Hob"}, entities={})
     assert all(generate(empty) is None for generate in generators)
 
 

@@ -570,15 +570,14 @@ def _generate_favorite_trigger(
 
     def generate(appliance: HomeAppliance) -> HCBinarySensorEntityDescription | None:
         entity = f"BSH.Common.Event.Favorite.{slot}.ExternalTrigger"
-        if entity not in appliance.entities:
+        # A hood tested locally never sent this event on a button press.
+        if entity not in appliance.entities or appliance.info.get("type") == "Hood":
             return None
         return HCBinarySensorEntityDescription(
             key=f"binary_sensor_favorite_{slot}",
             entity=entity,
             value_on={"Present", "Confirmed"},
             value_off={"Off"},
-            # A hood tested locally never sent this event on a button press.
-            entity_registry_enabled_default=appliance.info.get("type") != "Hood",
         )
 
     return generate
