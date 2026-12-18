@@ -5176,15 +5176,15 @@
         "name": "Ambient light color",
         "state": {
           "customcolor": "Custom",
-          "color32": "Color 32",
-          "color33": "Color 33",
-          "color34": "Color 34",
-          "color35": "Color 35",
-          "color36": "Color 36",
-          "color37": "Color 37",
-          "color38": "Color 38",
-          "color39": "Color 39",
-          "color40": "Color 40"
+          "color32": "Blue",
+          "color33": "Warm white",
+          "color34": "White",
+          "color35": "Cool white",
+          "color36": "Red",
+          "color37": "Orange",
+          "color38": "Yellow",
+          "color39": "Green",
+          "color40": "Cyan"
         }
       },
       "select_hood_color_temperature": {
