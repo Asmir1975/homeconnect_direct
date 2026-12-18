@@ -173,9 +173,12 @@ def generate_child_lock(appliance: HomeAppliance) -> HCSwitchEntityDescription |
 
 
 # Devices where the button is offered. It sends the uid of the event that is
-# currently Present. Confirmed on an Oven (HB774G1B1) and on a CoffeeMaker
-# (EQ.700, TP601E01), disabled by default.
-_ACKNOWLEDGE_EVENT_TYPES = frozenset({"Oven", "CoffeeMaker"})
+# currently Present and is only available while one is. Seen on an Oven (HB774G1B1),
+# a CoffeeMaker (EQ.700, TP601E01) and a Dishwasher (SX63HX52BE). Off by default.
+# Not on a Hob: its alarm clock message clears itself after about 10 s.
+_ACKNOWLEDGE_EVENT_TYPES = frozenset(
+    {"Oven", "CoffeeMaker", "Dishwasher", "Hood", "Washer", "Dryer", "WasherDryer"}
+)
 
 
 def generate_acknowledge_event_button(appliance: HomeAppliance) -> HCButtonEntityDescription | None:
@@ -570,15 +573,14 @@ def _generate_favorite_trigger(
 
     def generate(appliance: HomeAppliance) -> HCBinarySensorEntityDescription | None:
         entity = f"BSH.Common.Event.Favorite.{slot}.ExternalTrigger"
-        if entity not in appliance.entities:
+        # A hood tested locally never sent this event on a button press.
+        if entity not in appliance.entities or appliance.info.get("type") == "Hood":
             return None
         return HCBinarySensorEntityDescription(
             key=f"binary_sensor_favorite_{slot}",
             entity=entity,
             value_on={"Present", "Confirmed"},
             value_off={"Off"},
-            # A hood tested locally never sent this event on a button press.
-            entity_registry_enabled_default=appliance.info.get("type") != "Hood",
         )
 
     return generate
