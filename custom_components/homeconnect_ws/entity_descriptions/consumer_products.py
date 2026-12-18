@@ -12,6 +12,7 @@ from homeassistant.const import EntityCategory, UnitOfVolume
 from homeconnect_websocket.entities import Access
 
 from custom_components.homeconnect_ws.coffee_quantity import FILL_QUANTITY
+from custom_components.homeconnect_ws.const import SOFTWARE_EVENT_PREFIX
 
 from .descriptions_definitions import (
     EntityDescriptions,
@@ -405,7 +406,9 @@ _COFFEE_RARE = (
 
 
 def _coffee_severity(message: tuple[str, str]) -> int:
-    """Rank a message: everyday problems, rare faults, everything else, each in list order."""
+    """Rank a message: everyday problems, rare faults, everything else, software last."""
+    if message[0].startswith(SOFTWARE_EVENT_PREFIX):
+        return 300
     name = message[0].removeprefix(_EVENT)
     for rank, names in enumerate((_COFFEE_EVERYDAY, _COFFEE_RARE)):
         if name in names:

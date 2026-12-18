@@ -11,6 +11,9 @@ import pytest
 from custom_components.homeconnect_ws import HCData
 from custom_components.homeconnect_ws.entity_descriptions import get_available_entities
 from custom_components.homeconnect_ws.entity_descriptions.common import SOFTWARE_MESSAGES
+from custom_components.homeconnect_ws.entity_descriptions.consumer_products import (
+    COFFEE_MAXIMUM_MESSAGES,
+)
 from custom_components.homeconnect_ws.entity_descriptions.cooking import (
     HOB_MESSAGES,
     OVEN_MESSAGES,
@@ -211,3 +214,13 @@ async def test_laundry_appliance_has_one_message_sensor(
     assert list(sensors) == ["sensor_laundry_message"]
     general = {"BSH.Common.Event.LowWaterPressure", "BSH.Common.Event.ProgramAborted"}
     assert general & set(appliance.entities) <= set(sensors["sensor_laundry_message"].entities)
+
+
+def test_coffee_messages_list_software_last() -> None:
+    """A pending software event must not hide a coffee maker message behind it."""
+    names = [name for name, _ in COFFEE_MAXIMUM_MESSAGES]
+    software = [name for name, _ in SOFTWARE_MESSAGES]
+    assert names[-len(software) :] == [name for name in names if name in software]
+    assert names.index("ConsumerProducts.CoffeeMaker.Event.BeanContainerEmpty") < names.index(
+        software[0]
+    )

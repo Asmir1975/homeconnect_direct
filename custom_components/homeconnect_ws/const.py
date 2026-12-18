@@ -44,3 +44,6 @@ DEBUG_LOG_PREFIX: Final = f"{DOMAIN}_debug_"
 
 # Cavity positions with a translated name, as listed by CavitySelector
 OVEN_CAVITY_POSITIONS = ("Bottom", "Top")
+
+# Events every appliance reports the same way about its software.
+SOFTWARE_EVENT_PREFIX = "BSH.Common.Event.Software"
