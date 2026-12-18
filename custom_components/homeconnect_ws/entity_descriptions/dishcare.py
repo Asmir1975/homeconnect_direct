@@ -286,6 +286,7 @@ DISHCARE_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
         HCSensorEntityDescription(
             key="sensor_machine_care_reminder",
             entity="Dishcare.Dishwasher.Status.MachineCareReminder.RemainingProgramRuns",
+            read_after_program=True,
             entity_category=EntityCategory.DIAGNOSTIC,
             state_class=SensorStateClass.MEASUREMENT,
         ),

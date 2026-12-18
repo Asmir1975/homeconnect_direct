@@ -11,7 +11,8 @@ from homeassistant.components.sensor import SensorEntity
 from homeassistant.const import CONF_HOST, Platform
 from homeassistant.core import callback
 from homeassistant.helpers import entity_registry as er
-from homeconnect_websocket import DisconnectedError, NotConnectedError
+from homeconnect_websocket import CodeResponsError, DisconnectedError, NotConnectedError
+from homeconnect_websocket.message import Message
 
 from .const import DOMAIN
 from .entity import HCEntity
@@ -43,6 +44,7 @@ _OPERATION_STATE_ENTITY = "BSH.Common.Status.OperationState"
 # remaining time as a preview. Progress and elapsed time have no such preview, so they
 # reset on "ready" too (also_reset_when_ready).
 _RESET_OPERATION_STATES = frozenset({"finished", "inactive", "error", "aborting"})
+_PROGRAM_OVER_STATES = frozenset({"finished", "ready", "inactive"})
 
 
 async def async_setup_entry(
@@ -116,6 +118,7 @@ class HCSensor(HCEntity, SensorEntity):
     """Sensor Entity."""
 
     entity_description: HCSensorEntityDescription
+    _program_over: bool = True
 
     def __init__(
         self,
@@ -136,6 +139,48 @@ class HCSensor(HCEntity, SensorEntity):
             operation_state = self._runtime_data.appliance.entities.get(_OPERATION_STATE_ENTITY)
             if operation_state is not None and operation_state not in self._entities:
                 self._entities.append(operation_state)
+
+    async def async_added_to_hass(self) -> None:
+        await super().async_added_to_hass()
+        operation_state = self._runtime_data.appliance.entities.get(_OPERATION_STATE_ENTITY)
+        if self.entity_description.read_after_program and operation_state is not None:
+            self._program_over = self._is_program_over(operation_state)
+            operation_state.register_callback(self._on_operation_state)
+            self.async_on_remove(
+                lambda: operation_state.unregister_callback(self._on_operation_state)
+            )
+
+    @staticmethod
+    def _is_program_over(operation_state: HcEntity) -> bool:
+        # No value yet counts as over, the connect reads all values anyway.
+        value = operation_state.value
+        return value is None or str(value).lower() in _PROGRAM_OVER_STATES
+
+    async def _on_operation_state(self, operation_state: HcEntity) -> None:
+        was_over = self._program_over
+        self._program_over = self._is_program_over(operation_state)
+        if self._program_over and not was_over:
+            await self._read_value()
+
+    async def _read_value(self) -> None:
+        """Read the values and take over only the one of this sensor."""
+        session = self._runtime_data.appliance.session
+        if not session.connected:
+            return
+        try:
+            response = await session.send_sync(Message(resource="/ro/allMandatoryValues"))
+        except (
+            ClientConnectionResetError,
+            CodeResponsError,
+            DisconnectedError,
+            NotConnectedError,
+            TimeoutError,
+        ) as exc:
+            _LOGGER.debug("Reading %s failed: %r", self.entity_description.key, exc)
+            return
+        for item in response.data or ():
+            if item.get("uid") == self._entity.uid and "value" in item:
+                await self._entity.update({"value": item["value"]})
 
     def _should_reset_to_zero(self) -> bool:
         if not self.entity_description.reset_when_operation_state_terminal:
