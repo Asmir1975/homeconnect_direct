@@ -43,6 +43,7 @@ _OPERATION_STATE_ENTITY = "BSH.Common.Status.OperationState"
 # remaining time as a preview. Progress and elapsed time have no such preview, so they
 # reset on "ready" too (also_reset_when_ready).
 _RESET_OPERATION_STATES = frozenset({"finished", "inactive", "error", "aborting"})
+_PROGRAM_STATES = frozenset({"run", "pause", "actionrequired"})
 
 
 async def async_setup_entry(
@@ -130,12 +131,31 @@ class HCSensor(HCEntity, SensorEntity):
             else:
                 self._attr_options = [str(value) for value in self._entity.enum.values()]
 
-        if entity_description.reset_when_operation_state_terminal:
+        if (
+            entity_description.reset_when_operation_state_terminal
+            or entity_description.available_during_program
+        ):
             # OperationState changes must reach this entity's callback too, or
             # native_value below goes stale until an unrelated update fires.
             operation_state = self._runtime_data.appliance.entities.get(_OPERATION_STATE_ENTITY)
             if operation_state is not None and operation_state not in self._entities:
                 self._entities.append(operation_state)
+        self._received_in_program = False
+        self._value_before_program = self._entity.value
+
+    def _operation_state(self) -> str:
+        operation_state = self._runtime_data.appliance.entities.get(_OPERATION_STATE_ENTITY)
+        return "" if operation_state is None else str(operation_state.value).lower()
+
+    async def callback(self, entity: HcEntity) -> None:
+        if self.entity_description.available_during_program:
+            if self._operation_state() not in _PROGRAM_STATES:
+                self._received_in_program = False
+                self._value_before_program = self._entity.value
+            elif self._entity.value != self._value_before_program:
+                # A description change alone leaves the value from before.
+                self._received_in_program = True
+        await super().callback(entity)
 
     def _should_reset_to_zero(self) -> bool:
         if not self.entity_description.reset_when_operation_state_terminal:
@@ -150,6 +170,13 @@ class HCSensor(HCEntity, SensorEntity):
 
     @property
     def available(self) -> bool:
+        if self._received_in_program and self._operation_state() == "run":
+            # Sent during this program, the appliance just left access at none.
+            # Pause and the like follow the appliance.
+            return (
+                self._runtime_data.coordinator.connected
+                or self._runtime_data.appliance.session.connected
+            )
         if self._should_reset_to_zero():
             # The oven can mark this entity unavailable on the same terminal transition;
             # bypass that device-side gate so the overlaid 0 is shown.

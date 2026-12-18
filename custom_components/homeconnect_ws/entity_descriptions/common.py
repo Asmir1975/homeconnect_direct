@@ -560,6 +560,7 @@ def generate_program_progress(appliance: HomeAppliance) -> HCSensorEntityDescrip
         # Unlike remaining time, progress has no legitimate non-zero value
         # before a program starts.
         also_reset_when_ready=is_oven,
+        available_during_program=appliance.info.get("type") in ("Washer", "Dryer", "WasherDryer"),
     )
 
 

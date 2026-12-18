@@ -78,6 +78,9 @@ class HCSensorEntityDescription(
     # Some Appliances list the feature but never report it, so the sensor is
     # only created with the first value.
     create_when_reported: bool = False
+    # Some washers leave the value at access none during the program and still
+    # send it, so it is shown while running once it changed after the program started.
+    available_during_program: bool = False
 
 
 class HCBinarySensorEntityDescription(
