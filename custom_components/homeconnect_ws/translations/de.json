@@ -5176,15 +5176,15 @@
         "name": "Ambientelicht Farbe",
         "state": {
           "customcolor": "Benutzerdefiniert",
-          "color32": "Farbe 32",
-          "color33": "Farbe 33",
-          "color34": "Farbe 34",
-          "color35": "Farbe 35",
-          "color36": "Farbe 36",
-          "color37": "Farbe 37",
-          "color38": "Farbe 38",
-          "color39": "Farbe 39",
-          "color40": "Farbe 40"
+          "color32": "Blau",
+          "color33": "Warmweiß",
+          "color34": "Weiß",
+          "color35": "Kaltweiß",
+          "color36": "Rot",
+          "color37": "Orange",
+          "color38": "Gelb",
+          "color39": "Grün",
+          "color40": "Cyan"
         }
       },
       "select_hood_color_temperature": {
