@@ -5859,7 +5859,7 @@
   },
   "exceptions": {
     "no_pending_decision": {
-      "message": "Nothing to reject. The oven is not asking about further cooking."
+      "message": "Nothing to reject. The oven is not waiting for an answer."
     },
     "no_pending_event": {
       "message": "Nothing to acknowledge. Please select on the appliance."

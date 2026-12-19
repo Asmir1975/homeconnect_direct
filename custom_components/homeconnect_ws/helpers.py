@@ -129,14 +129,19 @@ async def get_config_entry_from_call(
     raise ServiceValidationError(translation_domain=DOMAIN, translation_key="not_appliance")
 
 
+def subsequent_cooking_events(runtime_data: HCData) -> list[HcEntity]:
+    """Get the oven's questions for subsequent cooking."""
+    return [
+        event
+        for name, event in runtime_data.appliance.events.items()
+        if name.startswith("Cooking.Oven.Event.") and name.endswith(".SubsequentCookingRequest")
+    ]
+
+
 def pending_subsequent_cooking_uid(runtime_data: HCData) -> int | None:
     """Get the uid of the question for subsequent cooking, if the oven asks it."""
-    for name, event in runtime_data.appliance.events.items():
-        if (
-            name.startswith("Cooking.Oven.Event.")
-            and name.endswith(".SubsequentCookingRequest")
-            and event.value == "Present"
-        ):
+    for event in subsequent_cooking_events(runtime_data):
+        if event.value == "Present":
             return event.uid
     return None
 

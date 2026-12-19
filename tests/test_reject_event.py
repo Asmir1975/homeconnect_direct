@@ -184,3 +184,19 @@ async def test_no_button_on_other_appliances(
         mock_homeconnect_appliance, data["entry_data"]["description"], appliance_type
     )
     assert buttons == []
+
+
+async def test_button_only_available_while_the_question_waits(
+    mock_homeconnect_appliance: MockApplianceType,
+) -> None:
+    """Another waiting message does not enable the reject button."""
+    button, appliance = await _button(mock_homeconnect_appliance)
+    button._runtime_data.coordinator.connected = True
+    command = appliance.entities["BSH.Common.Command.RejectEvent"]
+    await command.update({"available": True, "access": "writeonly"})
+    alarm = "Cooking.Oven.Event.Cavity.001.AlarmClockElapsed"
+    await appliance.entities[alarm].update({"value": 1})
+    await appliance.entities[QUESTION].update({"value": 0})
+    assert not button.available
+    await appliance.entities[QUESTION].update({"value": 1})
+    assert button.available
