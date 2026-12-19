@@ -19,6 +19,7 @@ from .helpers import (
     pending_acknowledge_event_uid,
     pending_subsequent_cooking_uid,
     start_coffee_favorite_with_fallback,
+    subsequent_cooking_events,
 )
 
 if TYPE_CHECKING:
@@ -63,12 +64,16 @@ class HCButton(HCEntity, ButtonEntity):
         if self._needs_event:
             # Follow the events so the button state changes with them.
             self._entities.extend(acknowledge_events(runtime_data))
+        elif entity_description.entity == REJECT_EVENT:
+            self._entities.extend(subsequent_cooking_events(runtime_data))
 
     @property
     def available(self) -> bool:
         available = super().available
         if self._needs_event:
             available &= pending_acknowledge_event_uid(self._runtime_data) is not None
+        elif self.entity_description.entity == REJECT_EVENT:
+            available &= pending_subsequent_cooking_uid(self._runtime_data) is not None
         return available
 
     @error_decorator

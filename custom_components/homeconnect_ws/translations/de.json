@@ -5859,7 +5859,7 @@
   },
   "exceptions": {
     "no_pending_decision": {
-      "message": "Nichts abzulehnen. Der Ofen fragt gerade nicht nach dem Nachgaren."
+      "message": "Nichts abzulehnen. Am Ofen wartet keine Frage auf Antwort."
     },
     "no_pending_event": {
       "message": "Nichts zu bestätigen. Auswahl bitte am Gerät treffen."
