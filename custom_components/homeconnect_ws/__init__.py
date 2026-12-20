@@ -39,6 +39,7 @@ from .helpers import (
     get_config_entry_from_call,
     prepare_program_selection,
     prepare_program_start,
+    select_unless_favorite_stays,
 )
 
 if TYPE_CHECKING:
@@ -320,7 +321,12 @@ async def _handle_select_program_with_options(hass: HomeAssistant, call: Service
     except ValueError as exc:
         raise ServiceValidationError(str(exc)) from exc
     try:
-        await program.select(options, override_options=True)
+        await select_unless_favorite_stays(
+            hass,
+            entry.runtime_data,
+            program,
+            partial(program.select, options, override_options=True),
+        )
     except CodeResponsError as exc:
         raise HomeAssistantError(
             translation_domain=DOMAIN,
