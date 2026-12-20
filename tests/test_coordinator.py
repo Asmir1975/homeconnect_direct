@@ -59,26 +59,32 @@ async def test_connect_backs_off_on_repeated_failure() -> None:
     ]
 
 
-async def test_connect_logs_handshake_refusal_once() -> None:
-    """A 503 from the appliance retries with backoff and only the first failure is an error."""
+async def test_connect_handshake_refusal_advises_only_after_five_minutes() -> None:
+    """A 503 warns once; the power hint follows only if it lasts five minutes."""
     attempts = 0
 
     async def refuse() -> None:
         nonlocal attempts
         attempts += 1
-        if attempts >= 4:
+        if attempts >= 5:
             coord._connecting = False
         raise WSServerHandshakeError(MagicMock(), (), status=503, message="Invalid response status")
 
     coord = _make_coordinator(refuse)
-    with patch.object(coordinator.asyncio, "sleep", new=AsyncMock()) as sleep:
+    with (
+        patch.object(coordinator.asyncio, "sleep", new=AsyncMock()),
+        patch.object(coordinator, "time") as clock,
+    ):
+        clock.monotonic.side_effect = [0, 100, 301]
         await coord._connect()
 
-    assert attempts == 4
-    assert sleep.await_count == 3
-    coord.logger.error.assert_called_once()
-    assert "power cycle" in coord.logger.error.call_args.args[0]
-    coord.logger.warning.assert_not_called()
+    assert attempts == 5
+    assert coord.logger.warning.call_count == 2
+    first, second = coord.logger.warning.call_args_list
+    assert "HTTP 503" in first.args[0]
+    assert "power" not in first.args[0]
+    assert "power" in second.args[0]
+    coord.logger.error.assert_not_called()
     coord.logger.exception.assert_not_called()
 
 
