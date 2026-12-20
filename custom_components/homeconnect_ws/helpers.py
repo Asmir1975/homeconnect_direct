@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import asyncio
+import contextlib
 import logging
 import math
 from dataclasses import dataclass
@@ -11,6 +13,7 @@ from aiohttp import ClientConnectionError
 from homeassistant.const import CONF_DESCRIPTION
 from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 from homeassistant.helpers.service import async_extract_config_entry_ids
+from homeassistant.helpers.translation import async_get_translations
 from homeconnect_websocket.entities import (
     Access,
     EventHandling,
@@ -28,6 +31,7 @@ from homeconnect_websocket.errors import (
 from homeconnect_websocket.helpers import TYPE_MAPPING
 
 from .const import DOMAIN, SOFTWARE_EVENT_PREFIX
+from .program_names import FAVORITE_PREFIX, program_labels
 
 if TYPE_CHECKING:
     import re
@@ -48,6 +52,10 @@ _START_RESOURCE = "/ro/activeProgram"
 _OPERATION_STATE = "BSH.Common.Status.OperationState"
 _STEAM_LEVEL = "Cooking.Oven.Option.SteamAssistLevel"
 _STEAM_BOOST = "Cooking.Oven.Option.SteamBoost"
+_SELECTED_PROGRAM = "BSH.Common.Root.SelectedProgram"
+_BASE_PROGRAM = "BSH.Common.Option.BaseProgram"
+# Seen up to 3.3 s from the request to the SelectedProgram update (HBG774KB1).
+_SELECTION_TIMEOUT = 10
 # Seen on HR776G1B1: a start with these options changes them in a running program too.
 _SENT_WITH_START = (
     "Cooking.Oven.Option.SetpointTemperature",
@@ -331,6 +339,100 @@ async def write_through_selected_program(
     )
     await program.select(options, override_options=True)
     return True
+
+
+def _favorite_over(appliance: HomeAppliance, program: Program) -> Program | None:
+    """Return the selected favorite if it is built on this heating mode."""
+    current = appliance.selected_program
+    base = appliance.entities.get(_BASE_PROGRAM)
+    if (
+        current is None
+        or base is None
+        or not current.name.startswith(FAVORITE_PREFIX)
+        or base.value_raw != program.uid
+    ):
+        return None
+    return current
+
+
+async def _program_text(hass: HomeAssistant | None, runtime_data: HCData, name: str) -> str:
+    """Return the program name as the program select shows it."""
+    mapping = next(
+        (
+            description.mapping
+            for description in runtime_data.available_entity_descriptions.get("program", [])
+            if description.key == "select_program"
+        ),
+        {},
+    )
+    label = program_labels(runtime_data.appliance, mapping).get(name, name)
+    if hass is None:
+        return label
+    translations = await async_get_translations(hass, hass.config.language, "entity", [DOMAIN])
+    return translations.get(f"component.{DOMAIN}.entity.select.select_program.state.{label}", label)
+
+
+async def _favorite_kept(
+    hass: HomeAssistant | None, runtime_data: HCData, favorite: Program, program: Program
+) -> ServiceValidationError:
+    return ServiceValidationError(
+        translation_domain=DOMAIN,
+        translation_key="favorite_kept",
+        translation_placeholders={
+            "favorite": await _program_text(hass, runtime_data, favorite.name),
+            "program": await _program_text(hass, runtime_data, program.name),
+        },
+    )
+
+
+async def select_unless_favorite_stays(
+    hass: HomeAssistant | None,
+    runtime_data: HCData,
+    program: Program,
+    send: Callable[[], Coroutine[Any, Any, None]],
+) -> None:
+    """
+    Send a program selection and say so when an oven stays with a favorite.
+
+    Seen on HB774G1B1 and HBG774KB1: a favorite keeps the selection when its own
+    heating mode is requested. The oven answers without an error, after standby it
+    brings the favorite back.
+    """
+    appliance = runtime_data.appliance
+    entity = appliance.entities.get(_SELECTED_PROGRAM)
+    if (
+        appliance.info.get("type") != "Oven"
+        or entity is None
+        or _BASE_PROGRAM not in appliance.entities
+    ):
+        await send()
+        return
+    if favorite := _favorite_over(appliance, program):
+        # Nothing is sent: options would be applied to the favorite.
+        raise await _favorite_kept(hass, runtime_data, favorite, program)
+
+    answered = asyncio.Event()
+
+    def settled() -> bool:
+        return (
+            appliance.selected_program is program or _favorite_over(appliance, program) is not None
+        )
+
+    async def on_update(_: HcEntity) -> None:
+        if settled():
+            answered.set()
+
+    entity.register_callback(on_update)
+    try:
+        await send()
+        if not settled():
+            with contextlib.suppress(TimeoutError):
+                async with asyncio.timeout(_SELECTION_TIMEOUT):
+                    await answered.wait()
+    finally:
+        entity.unregister_callback(on_update)
+    if favorite := _favorite_over(appliance, program):
+        raise await _favorite_kept(hass, runtime_data, favorite, program)
 
 
 def start_option_entities(appliance: HomeAppliance, entity: HcEntity) -> list[HcEntity]:

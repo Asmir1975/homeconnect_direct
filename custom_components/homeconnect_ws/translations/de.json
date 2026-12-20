@@ -5915,6 +5915,9 @@
     "favorite_not_saved": {
       "message": "Favorit {slot} ist am Gerät noch nicht angelegt. Bitte zuerst in der Home-Connect-App oder am Gerät speichern."
     },
+    "favorite_kept": {
+      "message": "Der Ofen wechselt nicht direkt vom Favoriten „{favorite}“ zu „{program}“. Erst eine andere Heizart wählen, dann „{program}“."
+    },
     "program_not_selectable": {
       "message": "„{program}“ kann gerade nicht gewählt werden."
     },
