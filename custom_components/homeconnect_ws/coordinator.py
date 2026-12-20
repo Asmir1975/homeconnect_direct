@@ -94,12 +94,29 @@ class HomeConnectCoordinator(DataUpdateCoordinator):
             self.hass, self._connect(), f"homeconnect_ws_{self.name}"
         )
 
+    def _log_refusal(self, notices: int, started: float) -> int:
+        """Log a refused connection (HTTP 503) and return the notices given so far."""
+        host = self.config_entry.data[CONF_HOST]
+        if notices == 0:
+            self.logger.warning("Can't connect to %s (HTTP 503), retrying", host)
+            return 1
+        if notices == 1 and time.monotonic() - started >= MAX_RECONECT_TIME:
+            self.logger.warning(
+                "Still can't connect to %s after 5 minutes, retrying. If this continues, "
+                "switch off the appliance's power briefly while it is not in use.",
+                host,
+            )
+            return 2
+        self.logger.debug("Can't connect to %s, retrying", host)
+        return notices
+
     async def _connect(self) -> None:
         self.logger.debug(
             "Connecting to %s", self.config_entry.data[CONF_DESCRIPTION]["info"].get("vib")
         )
         failures = 0
-        refusal_logged = False
+        refusal_notices = 0
+        started = time.monotonic()
         backoff = INITIAL_CONNECT_BACKOFF
         while self._connecting:
             try:
@@ -113,13 +130,7 @@ class HomeConnectCoordinator(DataUpdateCoordinator):
                 failures += 1
                 msg = f"Can't connect to {self.config_entry.data[CONF_HOST]}, retrying"
                 if isinstance(exc, WSServerHandshakeError) and exc.status == 503:
-                    if not refusal_logged:
-                        self.logger.error(  # noqa: TRY400
-                            "%s. A short power cycle of the appliance can help.", msg
-                        )
-                        refusal_logged = True
-                    else:
-                        self.logger.debug(msg)
+                    refusal_notices = self._log_refusal(refusal_notices, started)
                 elif failures == 1:
                     self.logger.warning(msg)
                 elif failures == CONNECT_FAILURES_BEFORE_NOTICE:
