@@ -350,6 +350,9 @@
       "binary_sensor_remaining_time_auto_counting": {
         "name": "Remaining Time Counting"
       },
+      "binary_sensor_oven_active_fast_preheat": {
+        "name": "Active Fast Preheat{group_name}"
+      },
       "binary_sensor_oven_cavity_selectable": {
         "name": "Cavity Selectable{group_name}"
       },
@@ -616,6 +619,12 @@
           "bottom": "Bottom",
           "top": "Top"
         }
+      },
+      "sensor_oven_active_setpoint_temperature": {
+        "name": "Active Setpoint Temperature{group_name}"
+      },
+      "sensor_oven_active_duration": {
+        "name": "Active Duration{group_name}"
       },
       "sensor_oven_cavity_level": {
         "name": "Level{group_name}"

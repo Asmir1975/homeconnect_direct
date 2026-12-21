@@ -350,6 +350,9 @@
       "binary_sensor_remaining_time_auto_counting": {
         "name": "Restzeit läuft automatisch"
       },
+      "binary_sensor_oven_active_fast_preheat": {
+        "name": "Schnelles Vorheizen aktiv{group_name}"
+      },
       "binary_sensor_oven_cavity_selectable": {
         "name": "Garraum wählbar{group_name}"
       },
@@ -616,6 +619,12 @@
           "bottom": "unten",
           "top": "oben"
         }
+      },
+      "sensor_oven_active_setpoint_temperature": {
+        "name": "Aktive Solltemperatur{group_name}"
+      },
+      "sensor_oven_active_duration": {
+        "name": "Aktive Dauer{group_name}"
       },
       "sensor_oven_cavity_level": {
         "name": "Stufe{group_name}"

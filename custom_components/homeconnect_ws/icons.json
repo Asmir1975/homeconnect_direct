@@ -327,6 +327,9 @@
                     "on": "mdi:air-filter-off"
                 }
             },
+            "binary_sensor_oven_active_fast_preheat": {
+                "default": "mdi:thermometer-chevron-up"
+            },
             "binary_sensor_oven_cavity_selectable": {
                 "default": "mdi:checkbox-blank-circle-outline",
                 "state": {
