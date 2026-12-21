@@ -1566,7 +1566,10 @@ async def test_oven_profile_entities_disabled_by_default(
     entities = entity_descriptions.get_available_entities(appliance)
 
     binary = {item.key: item for item in entities["binary_sensor"]}
-    assert set(binary) == {"binary_sensor_oven_alarm_clock_elapsed_001"}
+    assert set(binary) == {
+        "binary_sensor_oven_alarm_clock_elapsed_001",
+        "binary_sensor_oven_active_fast_preheat_001",
+    }
     assert (
         binary["binary_sensor_oven_alarm_clock_elapsed_001"].entity_registry_enabled_default is True
     )

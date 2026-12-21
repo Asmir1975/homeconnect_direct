@@ -133,6 +133,51 @@ def _append_oven_cavity_extra_status(
         )
 
 
+def _append_oven_cavity_active_parameters(
+    descriptions: EntityDescriptions, appliance: HomeAppliance, group: tuple[str], group_name: str
+) -> None:
+    """Append the parameters of the running program, only available while it runs."""
+    entity = f"Cooking.Oven.Status.Cavity.{group[0]}.SetpointTemperature"
+    if entity in appliance.entities:
+        descriptions["sensor"].append(
+            HCSensorEntityDescription(
+                key=f"sensor_oven_active_setpoint_temperature_{group[0]}",
+                translation_key="sensor_oven_active_setpoint_temperature",
+                translation_placeholders={"group_name": group_name},
+                entity=entity,
+                device_class=SensorDeviceClass.TEMPERATURE,
+                native_unit_of_measurement=UnitOfTemperature.CELSIUS,
+                entity_registry_enabled_default=False,
+            )
+        )
+
+    entity = f"Cooking.Oven.Status.Cavity.{group[0]}.Duration"
+    if entity in appliance.entities:
+        descriptions["sensor"].append(
+            HCSensorEntityDescription(
+                key=f"sensor_oven_active_duration_{group[0]}",
+                translation_key="sensor_oven_active_duration",
+                translation_placeholders={"group_name": group_name},
+                entity=entity,
+                device_class=SensorDeviceClass.DURATION,
+                native_unit_of_measurement=UnitOfTime.SECONDS,
+                entity_registry_enabled_default=False,
+            )
+        )
+
+    entity = f"Cooking.Oven.Status.Cavity.{group[0]}.FastPreHeat"
+    if entity in appliance.entities:
+        descriptions["binary_sensor"].append(
+            HCBinarySensorEntityDescription(
+                key=f"binary_sensor_oven_active_fast_preheat_{group[0]}",
+                translation_key="binary_sensor_oven_active_fast_preheat",
+                translation_placeholders={"group_name": group_name},
+                entity=entity,
+                entity_registry_enabled_default=False,
+            )
+        )
+
+
 def generate_oven_status(appliance: HomeAppliance) -> EntityDescriptions:
     """Get Oven status descriptions."""
     pattern = re.compile(r"^Cooking\.Oven\.Status\.Cavity\.(\d+)\..*$")
@@ -255,6 +300,7 @@ def generate_oven_status(appliance: HomeAppliance) -> EntityDescriptions:
                     )
                 )
         _append_oven_cavity_extra_status(descriptions, appliance, group, group_name)
+        _append_oven_cavity_active_parameters(descriptions, appliance, group, group_name)
 
     # Ovens without a Cavity namespace report the meat probe directly.
     if not groups and "Cooking.Oven.Status.MeatprobePlugged" in appliance.entities:
