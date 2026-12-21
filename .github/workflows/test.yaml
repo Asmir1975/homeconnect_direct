@@ -25,5 +25,6 @@ jobs:
           sudo pip install uv
           sudo uv sync --no-install-project --prerelease=allow --no-dev --group test
           sudo uv pip install --prerelease=allow ${{ matrix.ha-version }} pytest-homeassistant-custom-component
+          sudo uv pip install --prerelease=allow -c .venv/lib/python3.14/site-packages/homeassistant/package_constraints.txt ${{ matrix.ha-version }} pytest-homeassistant-custom-component
       - run: sudo uv pip show homeassistant
       - run: sudo uv run --no-sync pytest tests/
