@@ -65,7 +65,6 @@ def generate_internal_light_brightness(
         entity=brightness,
         native_unit_of_measurement=PERCENTAGE,
         mode=NumberMode.AUTO,
-        step=1,
         entity_category=EntityCategory.CONFIG,
         entity_registry_enabled_default=power not in appliance.entities,
     )
@@ -96,7 +95,6 @@ def generate_setpoint(
             native_unit_of_measurement=unit,
             device_class=NumberDeviceClass.TEMPERATURE,
             mode=NumberMode.AUTO,
-            step=1,
         )
 
     return generate
@@ -398,7 +396,6 @@ REFRIGERATION_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             native_unit_of_measurement=UnitOfTemperature.CELSIUS,
             device_class=NumberDeviceClass.TEMPERATURE,
             mode=NumberMode.AUTO,
-            step=1,
         ),
         HCNumberEntityDescription(
             key="number_setpoint_refrigerator",
@@ -406,7 +403,6 @@ REFRIGERATION_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             native_unit_of_measurement=UnitOfTemperature.CELSIUS,
             device_class=NumberDeviceClass.TEMPERATURE,
             mode=NumberMode.AUTO,
-            step=1,
         ),
         generate_setpoint(
             "number_setpoint_freezer",
