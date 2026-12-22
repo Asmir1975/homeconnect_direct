@@ -40,6 +40,7 @@ from .helpers import (
     prepare_program_selection,
     prepare_program_start,
     select_unless_favorite_stays,
+    start_selected_program,
 )
 
 if TYPE_CHECKING:
@@ -227,7 +228,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
 
         if appliance.selected_program:
             try:
-                await appliance.selected_program.start(options)
+                await start_selected_program(appliance, options)
             except CodeResponsError as exc:
                 _raise_start_error(exc)
         else:

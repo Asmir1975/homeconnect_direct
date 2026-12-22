@@ -594,3 +594,25 @@ async def test_favorite_start_only_retries_a_400_on_the_start_resource(
         await _press_start(hass, entity_id, mock_appliance)
 
     assert mock_appliance.session.send_sync.await_count == 1
+
+
+@pytest.mark.parametrize("appliance_type", ["Washer", "WasherDryer"])
+@pytest.mark.parametrize("idos", ["IDos1Active", "IDos2Active", "IDos1.Active", "IDos2.Active"])
+async def test_laundry_start_leaves_out_idos(
+    hass: HomeAssistant,
+    mock_appliance: MockAppliance,
+    patch_entity_description: None,  # noqa: ARG001
+    appliance_type: str,
+    idos: str,
+) -> None:
+    """A washer sets i-DOS per program itself, so the start does not carry it."""
+    entity_id = await _setup_program(hass, mock_appliance, unavailable=False)
+
+    with patch.object(
+        mock_appliance.entities["Test.Option2"], "_name", f"LaundryCare.Washer.Option.{idos}"
+    ):
+        await _press_start(hass, entity_id, mock_appliance, appliance_type=appliance_type)
+
+    mock_appliance.session.send_sync.assert_awaited_once_with(
+        _start_message([{"uid": 401, "value": 5}])
+    )

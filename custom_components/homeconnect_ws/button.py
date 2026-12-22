@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING
 
 from homeassistant.components.button import ButtonEntity
 from homeassistant.exceptions import HomeAssistantError
-from homeconnect_websocket.entities import Access, Entity, Execution
+from homeconnect_websocket.entities import Entity, Execution
 from homeconnect_websocket.errors import AccessError
 
 from .const import DOMAIN
@@ -19,6 +19,7 @@ from .helpers import (
     pending_acknowledge_event_uid,
     pending_subsequent_cooking_uid,
     start_coffee_favorite_with_fallback,
+    start_options_without_idos,
     subsequent_cooking_events,
 )
 
@@ -35,6 +36,7 @@ PARALLEL_UPDATES = 0
 COFFEE_MAKER_TYPE = "CoffeeMaker"
 OVEN_TYPE = "Oven"
 WASHER_TYPE = "Washer"
+WASHER_DRYER_TYPE = "WasherDryer"
 REJECT_EVENT = "BSH.Common.Command.RejectEvent"
 ACKNOWLEDGE_EVENT = "BSH.Common.Command.AcknowledgeEvent"
 
@@ -125,14 +127,13 @@ class HCStartButton(HCEntity, ButtonEntity):
             # probe plugged in). Only these get the single retry, everything else keeps
             # the plain start.
             await start_coffee_favorite_with_fallback(program)
-        elif appliance_type == WASHER_TYPE:
-            # A Siemens washer (WM14VGHCFG) starts but answers 501 when the start
-            # carries an option it does not offer right now (Load.Half).
-            options = {
-                option.uid: option.value_shadow
-                for option in program.options
-                if option.access == Access.READ_WRITE and option.available is not False
-            }
+        elif appliance_type in (WASHER_TYPE, WASHER_DRYER_TYPE):
+            options = start_options_without_idos(program)
+            if appliance_type == WASHER_TYPE:
+                # A Siemens washer (WM14VGHCFG) starts but answers 501 when the start
+                # carries an option it does not offer right now (Load.Half).
+                unavailable = {o.uid for o in program.options if o.available is False}
+                options = {uid: v for uid, v in options.items() if uid not in unavailable}
             await program.start(options, override_options=True)
         else:
             await program.start()
