@@ -1061,7 +1061,7 @@
         }
       },
       "select_sound_level_signal": {
-        "name": "Sound Level Signal",
+        "name": "Volume du signal sonore",
         "state": {
           "high": "Élevé",
           "low": "Faible",
@@ -1091,7 +1091,7 @@
         }
       },
       "select_program": {
-        "name": "Selected Program",
+        "name": "Programme sélectionné",
         "state": {
           "dishcare_dishwasher_program_intensiv70": "Intensif 70°",
           "dishcare_dishwasher_program_auto2": "Auto 45-60°",
