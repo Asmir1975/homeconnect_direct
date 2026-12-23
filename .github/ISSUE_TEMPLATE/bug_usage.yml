@@ -47,7 +47,7 @@ body:
       label: Diagnostics information
       placeholder: "drag-and-drop the diagnostics file here"
       description: >-
-        [Download the Integration Diagnostics](https://www.home-assistant.io/docs/configuration/troubleshooting/#download-diagnostics) and drag-and-drop that file into the textbox below.
+        When you disable debug logging, the diagnostics are saved to `config/homeconnect_direct_export/diagnostics/`. Drag and drop the file of your appliance into the textbox below.
     validations:
       required: true
   - type: textarea
@@ -55,4 +55,4 @@ body:
       label: Debug logs
       placeholder: "drag-and-drop the debug log file here"
       description: |
-        Drag and drop the debug log file from `config/homeconnect_direct_export/` into the textbox below (see the issue [IMPORTANT: Read first (#262)](https://github.com/Asmir1975/homeconnect_direct/issues/262)).
+        Drag and drop the debug log file from `config/homeconnect_direct_export/debug_logs/` into the textbox below (see the issue [IMPORTANT: Read first (#262)](https://github.com/Asmir1975/homeconnect_direct/issues/262)).
