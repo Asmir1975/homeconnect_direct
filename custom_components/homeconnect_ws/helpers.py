@@ -179,11 +179,45 @@ def pending_acknowledge_event_uid(runtime_data: HCData) -> int | None:
 # Seen on Bosch washers and dryers: Pause, Resume and Abort only change their access in
 # a program, the available flag stays as it was.
 _LAUNDRY_TYPES = ("Washer", "Dryer", "WasherDryer")
+_IDOS_ACTIVE_OPTIONS = frozenset(
+    f"LaundryCare.Washer.Option.{name}"
+    for name in ("IDos1Active", "IDos2Active", "IDos1.Active", "IDos2.Active")
+)
 _ACCESS_ONLY_COMMANDS = (
     "BSH.Common.Command.AbortProgram",
     "BSH.Common.Command.PauseProgram",
     "BSH.Common.Command.ResumeProgram",
 )
+
+
+def start_options_without_idos(
+    program: Program, options: dict[int, Any] | None = None
+) -> dict[int, Any]:
+    """
+    Return every writable option for a start, leaving out the i-DOS switches.
+
+    The washer sets i-DOS per program itself. Given options are kept as they are.
+    """
+    result = dict(options or {})
+    result.update(
+        {
+            option.uid: option.value_shadow
+            for option in program.options
+            if option.access == Access.READ_WRITE
+            and option.uid not in result
+            and option.name not in _IDOS_ACTIVE_OPTIONS
+        }
+    )
+    return result
+
+
+async def start_selected_program(appliance: HomeAppliance, options: dict[int, Any]) -> None:
+    """Start the selected program with the given options."""
+    program = appliance.selected_program
+    if appliance.info.get("type") in ("Washer", "WasherDryer"):
+        await program.start(start_options_without_idos(program, options), override_options=True)
+    else:
+        await program.start(options)
 
 
 def is_access_only_command(appliance: HomeAppliance, entity_name: str | None) -> bool:
