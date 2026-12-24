@@ -21,7 +21,6 @@ body:
       description: Please confirm that you have completed the following steps
       options:
         - label: I have tried the latest release of Home Connect Direct.
-        - label: "I have read the issue [IMPORTANT: Read first (#262)](https://github.com/Asmir1975/homeconnect_direct/issues/262), including how to create a safe debug log and diagnostics."
         - label: I have checked that I can perform the same action through the HomeConnect App.
         - label: I have checked the [open issues](https://github.com/Asmir1975/homeconnect_direct/issues) to ensure my issue isn't a duplicate.
     validations:
@@ -42,17 +41,27 @@ body:
     validations:
       required: true
 
-  - type: textarea
+  - type: checkboxes
+    attributes:
+      label: Please confirm
+      options:
+        - label: "**Without diagnostics and a debug log this issue cannot be worked on. How to create safe files: [#262](https://github.com/Asmir1975/homeconnect_direct/issues/262)**"
+          required: true
+
+  - type: upload
     attributes:
       label: Diagnostics information
-      placeholder: "drag-and-drop the diagnostics file here"
       description: >-
-        When you disable debug logging, the diagnostics are saved to `config/homeconnect_direct_export/diagnostics/`. Drag and drop the file of your appliance into the textbox below.
+        When you disable debug logging, the diagnostics are saved to `config/homeconnect_direct_export/diagnostics/`. Drag and drop the file of your appliance into the field below.
     validations:
       required: true
-  - type: textarea
+      accept: ".json,.zip"
+
+  - type: upload
     attributes:
       label: Debug logs
-      placeholder: "drag-and-drop the debug log file here"
       description: |
-        Drag and drop the debug log file from `config/homeconnect_direct_export/debug_logs/` into the textbox below (see the issue [IMPORTANT: Read first (#262)](https://github.com/Asmir1975/homeconnect_direct/issues/262)).
+        Drag and drop the debug log file from `config/homeconnect_direct_export/debug_logs/` into the field below (see the issue [IMPORTANT: Read first (#262)](https://github.com/Asmir1975/homeconnect_direct/issues/262)).
+    validations:
+      required: true
+      accept: ".log,.txt,.zip"
