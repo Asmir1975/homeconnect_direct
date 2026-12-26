@@ -16,6 +16,7 @@ Control Bosch, Siemens and Neff appliances from Home Assistant over your local n
 
 - Sign in to Home Connect during setup. You don't need the desktop tool, and it works on any device.
 - Local after setup: your appliances talk to Home Assistant directly.
+- Privacy: debug log and diagnostics are cleaned before you share them.
 - Actively maintained, with regular bug fixes and new features.
 
 ## Supported devices
@@ -70,31 +71,37 @@ Control Bosch, Siemens and Neff appliances from Home Assistant over your local n
 
 ## Issues & feature requests
 
-[Open an issue](https://github.com/Asmir1975/homeconnect_direct/issues) and attach:
+[Open an issue](https://github.com/Asmir1975/homeconnect_direct/issues) and attach a **debug log** and the **diagnostics** of the appliance.
 
-- a **debug log** (see below)
-- the **diagnostics** of the appliance:<br>
-  Settings → Devices & Services → Home Connect Direct → your appliance → **Download diagnostics**.<br>
-  The file contains the appliance profile and current values.<br>
-  Keys, serial number, device IDs, MAC address and favorite and program names you entered are removed. The IP address is replaced by its type, for example `ipv4 private`.
+> [!NOTE]
+> Both files are cleaned before you share them: keys, serial numbers, device IDs, IP and MAC addresses and the favorite and program names you entered are removed or replaced. Still, take a quick look before you post them.
 
-  <img src="https://raw.githubusercontent.com/Asmir1975/homeconnect_direct/main/assets/diagnostics_button.png" alt="Download diagnostics" width="300">
+### 1. Record a debug log
 
-## Debug logging
-
-**In the UI (recommended)**: Settings → Devices & Services → Home Connect Direct → ⋮ → **Enable debug logging**. Reproduce the problem and disable it again. For problems during startup, restart Home Assistant once in between.
+Settings → Devices & Services → Home Connect Direct → ⋮ → **Enable debug logging**. Reproduce the problem and disable it again. For problems during startup, restart Home Assistant once in between.
 
 <img src="https://raw.githubusercontent.com/Asmir1975/homeconnect_direct/main/assets/debug_menu.png" alt="Enable debug logging" width="220">
 
-The integration writes its own cleaned log to `config/homeconnect_direct_export/`. Attach that file to your issue.<br>
-You can get it with the File editor or Samba, for example. You don't need the log Home Assistant offers for download.
+### 2. Attach both files
 
-- Replaced or removed: IP and MAC addresses, serial numbers and device IDs, keys, Wi-Fi names, your device names, names of paired phones and entity IDs, favorite and program names you entered.
+When you disable debug logging, both are saved in `config/homeconnect_direct_export/`:
+
+- `debug_logs/`: the log
+- `diagnostics/`: one file per appliance
+
+You can get them with the File editor or Samba, for example. You don't need the log Home Assistant offers for download.
+
+### What's in the files
+
+- In the log, Wi-Fi names, your device names, names of paired phones and entity IDs are replaced or removed too.
 - Kept: model, firmware, setting and status values, error codes and timestamps. Addresses keep their type (IPv4 or IPv6, local or public), so network problems stay visible.
-- Messages of other integrations are left out unless they concern this integration.
-- Each time you enable debug logging a new file is created. Delete old ones when you no longer need them.
+- Messages of other integrations are left out of the log unless they concern this integration.
+- The diagnostics contain the appliance profile and current values.
+- Each time you enable debug logging a new log file is created. Delete old ones when you no longer need them.
 
-**Optional, `configuration.yaml`**: add this and restart Home Assistant to get the full log from the start. No cleaned file is written, so check the log before you post it.
+### Full log from the start (optional)
+
+Add this to `configuration.yaml` and restart Home Assistant to get the full log from the start. No cleaned file is written, so check the log before you post it.
 
 ```yaml
 logger:
