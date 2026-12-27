@@ -884,7 +884,7 @@ async def test_brightness_and_rgb_color_ignore_stale_value_when_rgb_unavailable(
     await hass.async_block_till_done()
 
     state = hass.states.get("light.fake_brand_homeappliance_light_5")
-    assert state.attributes[ATTR_RGB_COLOR] is None
+    assert ATTR_RGB_COLOR not in state.attributes
     assert state.attributes[ATTR_BRIGHTNESS] == value_to_brightness((1, 100), 40)
 
 
@@ -1154,3 +1154,59 @@ async def test_color_temp_availability_changes_at_runtime(
     assert state.attributes[ATTR_SUPPORTED_COLOR_MODES] == [ColorMode.COLOR_TEMP]
     assert state.attributes[ATTR_COLOR_MODE] == ColorMode.COLOR_TEMP
     assert state.attributes[ATTR_COLOR_TEMP_KELVIN] is not None
+
+
+async def test_rgb_locked_offers_brightness_only(
+    hass: HomeAssistant,
+    mock_appliance: MockAppliance,
+    patch_entity_description: None,  # noqa: ARG001
+) -> None:
+    """A light with a locked color Setting offers no color until it is released."""
+    assert await setup_config_entry(hass, MOCK_CONFIG_DATA)
+    entity_id = "light.fake_brand_homeappliance_light_5"
+    color = mock_appliance.entities["Test.LightingCustomColor"]
+    await mock_appliance.entities["Test.Lighting"].update({"value": True})
+    await mock_appliance.entities["Test.LightingBrightness"].update({"value": 40})
+    await color.update({"value": "#800000", "available": False})
+    await hass.async_block_till_done()
+
+    state = hass.states.get(entity_id)
+    assert state.attributes[ATTR_SUPPORTED_COLOR_MODES] == [ColorMode.BRIGHTNESS]
+    assert state.attributes[ATTR_COLOR_MODE] == ColorMode.BRIGHTNESS
+
+    # Home Assistant drops the color and keeps the brightness.
+    await hass.services.async_call(
+        LIGHT_DOMAIN,
+        SERVICE_TURN_ON,
+        {ATTR_ENTITY_ID: entity_id, ATTR_RGB_COLOR: (0, 255, 0), ATTR_BRIGHTNESS_PCT: 24},
+        blocking=True,
+    )
+    mock_appliance.session.send_sync.assert_awaited_once_with(
+        Message(resource="/ro/values", action=Action.POST, data=[{"uid": 109, "value": 24}])
+    )
+
+    await color.update({"available": True})
+    await hass.async_block_till_done()
+    state = hass.states.get(entity_id)
+    assert state.attributes[ATTR_SUPPORTED_COLOR_MODES] == [ColorMode.RGB]
+    assert state.attributes[ATTR_COLOR_MODE] == ColorMode.RGB
+
+    # Switching off locks both Settings, a color can only switch the light on.
+    await color.update({"available": False})
+    await mock_appliance.entities["Test.LightingBrightness"].update({"available": False})
+    await mock_appliance.entities["Test.Lighting"].update({"value": False})
+    await hass.async_block_till_done()
+    state = hass.states.get(entity_id)
+    assert state.state == STATE_OFF
+    assert state.attributes[ATTR_SUPPORTED_COLOR_MODES] == [ColorMode.BRIGHTNESS]
+
+    mock_appliance.session.send_sync.reset_mock()
+    await hass.services.async_call(
+        LIGHT_DOMAIN,
+        SERVICE_TURN_ON,
+        {ATTR_ENTITY_ID: entity_id, ATTR_RGB_COLOR: (0, 255, 0), ATTR_BRIGHTNESS_PCT: 50},
+        blocking=True,
+    )
+    mock_appliance.session.send_sync.assert_awaited_once_with(
+        Message(resource="/ro/values", action=Action.POST, data=[{"uid": 108, "value": True}])
+    )

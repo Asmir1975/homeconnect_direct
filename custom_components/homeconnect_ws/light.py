@@ -140,16 +140,35 @@ class HCLight(HCEntity, LightEntity):
         return entity_is_available(self._color_entity, self.entity_description.available_access)
 
     @property
+    def _rgb_locked(self) -> bool:
+        """
+        Whether a dimmable RGB light can not take a color right now.
+
+        Ambient lights lock their color Setting while a preset is active and
+        while the light is off, so offering RGB would advertise a feature the
+        Appliance rejects.
+        """
+        return (
+            self._attr_color_mode == ColorMode.RGB
+            and self._brightness_entity is not None
+            and not self._rgb_usable
+        )
+
+    @property
     def supported_color_modes(self) -> set[ColorMode] | None:
         if self._attr_supported_color_modes == {ColorMode.COLOR_TEMP} and (
             not self._color_temp_usable
         ):
+            return {ColorMode.BRIGHTNESS}
+        if self._rgb_locked:
             return {ColorMode.BRIGHTNESS}
         return self._attr_supported_color_modes
 
     @property
     def color_mode(self) -> ColorMode | None:
         if self._attr_color_mode == ColorMode.COLOR_TEMP and not self._color_temp_usable:
+            return ColorMode.BRIGHTNESS
+        if self._rgb_locked:
             return ColorMode.BRIGHTNESS
         return self._attr_color_mode
 
@@ -270,7 +289,7 @@ class HCLight(HCEntity, LightEntity):
             # instead of Custom), so the RGB branch above can't write. Falling
             # through here would send an empty message, which the appliance
             # rejects outright (WriteRequest UnknownUID) rather than ignoring.
-            value_in_range = int(
+            value_in_range = round(
                 max(
                     brightness_to_value((1, 100), brightness),
                     self._brightness_entity.min,
