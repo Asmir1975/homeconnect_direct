@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 from types import SimpleNamespace
 from typing import TYPE_CHECKING
 from unittest.mock import MagicMock
@@ -55,6 +56,7 @@ async def test_live_unit_changes_keep_both_controls(
         appliance=appliance,
         coordinator=MagicMock(connected=True),
         device_info={},
+        write_lock=asyncio.Lock(),
     )
     controls = {
         item.native_unit_of_measurement: HCNumber(item, runtime) for item in descriptions["number"]
