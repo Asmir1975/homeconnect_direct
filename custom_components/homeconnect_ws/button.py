@@ -118,6 +118,12 @@ class HCStartButton(HCEntity, ButtonEntity):
 
     @error_decorator
     async def async_press(self) -> None:
+        # Seen on HB774G1B1: a click on start right after typing the duration came while
+        # the duration was still being written, the oven ran with the old one.
+        async with self._runtime_data.write_lock:
+            await self._start()
+
+    async def _start(self) -> None:
         program = self._runtime_data.appliance.selected_program
         appliance_type = self._runtime_data.appliance.info.get("type")
         if appliance_type in (COFFEE_MAKER_TYPE, OVEN_TYPE):

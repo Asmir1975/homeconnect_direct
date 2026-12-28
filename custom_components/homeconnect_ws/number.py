@@ -178,6 +178,10 @@ class HCNumber(HCEntity, NumberEntity):
 
     @error_decorator
     async def async_set_native_value(self, value: float) -> None:
+        async with self._runtime_data.write_lock:
+            await self._write_value(value)
+
+    async def _write_value(self, value: float) -> None:
         ensure_writable(self._entity)
         if self.entity_description.enforce_step:
             self._ensure_valid_step(value)

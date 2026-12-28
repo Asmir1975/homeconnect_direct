@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from functools import partial
 from typing import TYPE_CHECKING, Never
 
@@ -72,6 +72,8 @@ class HCData:
     device_info: DeviceInfo
     available_entity_descriptions: _EntityDescriptionsType
     coordinator: HomeConnectCoordinator
+    # Held while a number is written, so a start does not send the value from before.
+    write_lock: asyncio.Lock = field(default_factory=asyncio.Lock)
 
 
 @dataclass
