@@ -38,6 +38,7 @@ PARALLEL_UPDATES = 0
 SCAN_INTERVAL = timedelta(hours=1)
 
 _OPERATION_STATE_ENTITY = "BSH.Common.Status.OperationState"
+_WIFI_STATUS_ENTITY = "BSH.Common.Status.WiFiSignalStrength"
 # Some appliances (confirmed: an oven whose post-program display prompt is left
 # unanswered) never reset ProgramProgress/RemainingProgramTime/ElapsedProgramTime after
 # a program ends. "Ready" is excluded: a freshly selected program shows its estimated
@@ -319,9 +320,25 @@ class HCWiFI(HCEntity, SensorEntity):
         await self.async_update()
         self.async_write_ha_state()
 
+    @property
+    def _has_network_service(self) -> bool:
+        """Unknown until the first handshake, then as the appliance lists it."""
+        services = self._runtime_data.appliance.session.service_versions
+        return not services or "ni" in services
+
+    @property
+    def native_value(self) -> int | None:
+        """Use the status where the appliance has no network service."""
+        if self._has_network_service:
+            return self._attr_native_value
+        status = self._runtime_data.appliance.entities.get(_WIFI_STATUS_ENTITY)
+        return None if status is None else status.value
+
     async def async_update(self) -> None:
         if not self._runtime_data.appliance.session.connected:
             _LOGGER.debug("WiFi update skipped: not connected")
+            return
+        if not self._has_network_service:
             return
         try:
             network_info = await self._runtime_data.appliance.get_network_config()
@@ -335,6 +352,8 @@ class HCWiFI(HCEntity, SensorEntity):
             _LOGGER.debug("WiFi update failed: Not connected")
         except TimeoutError, DisconnectedError:
             _LOGGER.debug("WiFi update failed: Timed out waiting for a response")
+        except CodeResponsError as exc:
+            _LOGGER.debug("WiFi update failed: %s", exc)
 
 
 class HCHost(HCEntity, SensorEntity):

@@ -6,6 +6,7 @@ import asyncio
 from typing import TYPE_CHECKING
 from unittest.mock import AsyncMock, MagicMock
 
+import pytest
 from custom_components.homeconnect_ws import HCData
 from custom_components.homeconnect_ws.const import DOMAIN
 from custom_components.homeconnect_ws.entity_descriptions.descriptions_definitions import (
@@ -14,7 +15,7 @@ from custom_components.homeconnect_ws.entity_descriptions.descriptions_definitio
 from custom_components.homeconnect_ws.sensor import HCHost, HCWiFI
 from homeassistant.components.sensor import ATTR_OPTIONS
 from homeassistant.const import ATTR_FRIENDLY_NAME, STATE_UNAVAILABLE
-from homeconnect_websocket import DisconnectedError
+from homeconnect_websocket import CodeResponsError, DisconnectedError
 
 from . import setup_config_entry
 from .const import MOCK_CONFIG_DATA
@@ -314,6 +315,7 @@ async def test_wifi_update() -> None:
     appliance = MagicMock()
     appliance.info = {"deviceID": "test_device_id"}
     appliance.session.connected = True
+    appliance.session.service_versions = {"ni": 1}
     appliance.get_network_config = AsyncMock(return_value=[{"rssi": -62}])
     runtime_data = HCData(
         appliance=appliance,
@@ -338,6 +340,7 @@ async def test_wifi_update_skips_when_not_connected() -> None:
     appliance = MagicMock()
     appliance.info = {"deviceID": "test_device_id"}
     appliance.session.connected = False
+    appliance.session.service_versions = {"ni": 1}
     appliance.get_network_config = AsyncMock()
     runtime_data = HCData(
         appliance=appliance,
@@ -361,6 +364,7 @@ async def test_wifi_updates_when_coordinator_connects(hass: HomeAssistant) -> No
     appliance = MagicMock()
     appliance.info = {"deviceID": "test_device_id"}
     appliance.session.connected = False
+    appliance.session.service_versions = {"ni": 1}
     appliance.get_network_config = AsyncMock(return_value=[{"rssi": -56}])
     runtime_data = HCData(
         appliance=appliance,
@@ -388,6 +392,7 @@ async def test_wifi_update_timeout_keeps_last_value() -> None:
     appliance = MagicMock()
     appliance.info = {"deviceID": "test_device_id"}
     appliance.session.connected = True
+    appliance.session.service_versions = {"ni": 1}
     appliance.get_network_config = AsyncMock(return_value=[{"rssi": -70}])
     runtime_data = HCData(
         appliance=appliance,
@@ -413,6 +418,7 @@ async def test_wifi_update_disconnected_error_keeps_last_value() -> None:
     appliance = MagicMock()
     appliance.info = {"deviceID": "test_device_id"}
     appliance.session.connected = True
+    appliance.session.service_versions = {"ni": 1}
     appliance.get_network_config = AsyncMock(side_effect=DisconnectedError)
     runtime_data = HCData(
         appliance=appliance,
@@ -437,6 +443,7 @@ async def test_wifi_removal_cancels_pending_update_after_connect_task(
     appliance = MagicMock()
     appliance.info = {"deviceID": "test_device_id"}
     appliance.session.connected = False
+    appliance.session.service_versions = {"ni": 1}
     # Never resolves on its own, so the task is still running when cancelled.
     appliance.get_network_config = AsyncMock(side_effect=asyncio.Event().wait)
     runtime_data = HCData(
@@ -504,3 +511,44 @@ async def test_event_sensor_stays_available_during_reconnect(
     coordinator.async_set_updated_data(None)
     await hass.async_block_till_done()
     assert hass.states.get(entity_id).state == STATE_UNAVAILABLE
+
+
+def _wifi_without_network_service(status: int | None) -> tuple[HCWiFI, MagicMock]:
+    appliance = MagicMock()
+    appliance.info = {"deviceID": "test_device_id"}
+    appliance.session.connected = True
+    appliance.session.service_versions = {"ro": 1, "ei": 2, "ci": 2}
+    appliance.entities = {"BSH.Common.Status.WiFiSignalStrength": MagicMock(value=status)}
+    appliance.get_network_config = AsyncMock()
+    runtime_data = HCData(
+        appliance=appliance,
+        device_info=MagicMock(),
+        available_entity_descriptions=MagicMock(),
+        coordinator=MagicMock(),
+    )
+    description = HCSensorEntityDescription(key="sensor_wifi_signal_strength")
+    return HCWiFI(description, runtime_data), appliance
+
+
+# KGN39AIDR reports the status, TI9558X1DE lists it without a value. Neither has "ni".
+@pytest.mark.parametrize("status", [-45, None])
+async def test_wifi_reads_the_status_without_a_network_service(status: int | None) -> None:
+    """No network request where the service is missing."""
+    entity, appliance = _wifi_without_network_service(status)
+
+    await entity.async_update()
+
+    assert entity.native_value == status
+    appliance.get_network_config.assert_not_awaited()
+
+
+async def test_wifi_update_survives_a_code_response() -> None:
+    """A refused request must not raise and keeps the last value."""
+    entity, appliance = _wifi_without_network_service(None)
+    appliance.session.service_versions = {"ni": 1}
+    appliance.get_network_config = AsyncMock(side_effect=CodeResponsError(404, "/ni/info"))
+
+    await entity.async_update()
+
+    assert entity.native_value is None
+    appliance.get_network_config.assert_awaited_once()
