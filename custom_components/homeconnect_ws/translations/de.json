@@ -5607,7 +5607,7 @@
         "name": "Folgeprogramm annehmen"
       },
       "button_reject_event": {
-        "name": "Meldung ablehnen"
+        "name": "Folgeprogramm ablehnen"
       },
       "button_abort_program": {
         "name": "Abbrechen"

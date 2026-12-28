@@ -5607,7 +5607,7 @@
         "name": "Accept follow-up program"
       },
       "button_reject_event": {
-        "name": "Reject message"
+        "name": "Reject follow-up program"
       },
       "button_abort_program": {
         "name": "Abort"
