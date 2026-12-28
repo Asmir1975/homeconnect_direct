@@ -5603,8 +5603,11 @@
       "button_acknowledge_event": {
         "name": "Meldung bestätigen"
       },
+      "button_accept_event": {
+        "name": "Folgeprogramm annehmen"
+      },
       "button_reject_event": {
-        "name": "Meldung ablehnen"
+        "name": "Folgeprogramm ablehnen"
       },
       "button_abort_program": {
         "name": "Abbrechen"
@@ -5867,6 +5870,9 @@
     }
   },
   "exceptions": {
+    "no_pending_question": {
+      "message": "Nichts anzunehmen. Am Ofen wartet keine Frage auf Antwort."
+    },
     "no_pending_decision": {
       "message": "Nichts abzulehnen. Am Ofen wartet keine Frage auf Antwort."
     },
