@@ -626,6 +626,28 @@
       "sensor_oven_active_duration": {
         "name": "Active Duration{group_name}"
       },
+      "sensor_oven_active_browning": {
+        "name": "Active Browning{group_name}",
+        "state": {
+          "level0": "Level 0",
+          "level01": "Level 1",
+          "level02": "Level 2",
+          "level03": "Level 3",
+          "level04": "Level 4",
+          "level05": "Level 5"
+        }
+      },
+      "sensor_oven_current_browning": {
+        "name": "Current Browning{group_name}",
+        "state": {
+          "level0": "Level 0",
+          "level01": "Level 1",
+          "level02": "Level 2",
+          "level03": "Level 3",
+          "level04": "Level 4",
+          "level05": "Level 5"
+        }
+      },
       "sensor_oven_cavity_level": {
         "name": "Level{group_name}"
       },
@@ -2403,6 +2425,8 @@
           "force_draining": "Forced draining",
           "meatprobe_incompatible_operation": "Meatprobe not possible in this mode",
           "baking_sensor_program_aborted": "Baking sensor program aborted",
+          "browning_program_aborted": "Individual browning aborted",
+          "browning_detection_nearly_finished": "Browning detection nearly finished",
           "water_container_empty": "Water tank empty",
           "insert_water_container": "Insert water tank",
           "close_front_panel": "Close front panel",

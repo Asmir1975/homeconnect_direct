@@ -178,6 +178,29 @@ def _append_oven_cavity_active_parameters(
         )
 
 
+def _append_oven_cavity_browning(
+    descriptions: EntityDescriptions, appliance: HomeAppliance, group: tuple[str], group_name: str
+) -> None:
+    """Append the target and the current browning of ovens with a camera."""
+    for status, key, enabled in (
+        ("Browning", "active_browning", False),
+        ("CurrentBrowningLevel", "current_browning", True),
+    ):
+        entity = f"Cooking.Oven.Status.Cavity.{group[0]}.{status}"
+        if entity in appliance.entities:
+            descriptions["sensor"].append(
+                HCSensorEntityDescription(
+                    key=f"sensor_oven_{key}_{group[0]}",
+                    translation_key=f"sensor_oven_{key}",
+                    translation_placeholders={"group_name": group_name},
+                    entity=entity,
+                    device_class=SensorDeviceClass.ENUM,
+                    has_state_translation=True,
+                    entity_registry_enabled_default=enabled,
+                )
+            )
+
+
 def generate_oven_status(appliance: HomeAppliance) -> EntityDescriptions:
     """Get Oven status descriptions."""
     pattern = re.compile(r"^Cooking\.Oven\.Status\.Cavity\.(\d+)\..*$")
@@ -301,6 +324,7 @@ def generate_oven_status(appliance: HomeAppliance) -> EntityDescriptions:
                 )
         _append_oven_cavity_extra_status(descriptions, appliance, group, group_name)
         _append_oven_cavity_active_parameters(descriptions, appliance, group, group_name)
+        _append_oven_cavity_browning(descriptions, appliance, group, group_name)
 
     # Ovens without a Cavity namespace report the meat probe directly.
     if not groups and "Cooking.Oven.Status.MeatprobePlugged" in appliance.entities:
@@ -343,7 +367,9 @@ OVEN_MESSAGES = (
     ("MeatprobeTemperatureReached", "meatprobe_temperature_reached"),
     ("AlarmClockElapsed", "alarm_clock_elapsed"),
     ("ProgramFinished", "program_finished"),
+    ("BrowningProgramAborted", "browning_program_aborted"),
     ("ProgramAborted", "program_aborted"),
+    ("BrowningDetectionNearlyFinished", "browning_detection_nearly_finished"),
     ("OpenDoor", "open_door"),
     ("CloseDoor", "close_door"),
     ("ToColdForSteamBoost", "too_cold_for_steam_boost"),

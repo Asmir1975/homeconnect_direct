@@ -626,6 +626,28 @@
       "sensor_oven_active_duration": {
         "name": "Aktive Dauer{group_name}"
       },
+      "sensor_oven_active_browning": {
+        "name": "Aktive Bräunung{group_name}",
+        "state": {
+          "level0": "Stufe 0",
+          "level01": "Stufe 1",
+          "level02": "Stufe 2",
+          "level03": "Stufe 3",
+          "level04": "Stufe 4",
+          "level05": "Stufe 5"
+        }
+      },
+      "sensor_oven_current_browning": {
+        "name": "Aktuelle Bräunung{group_name}",
+        "state": {
+          "level0": "Stufe 0",
+          "level01": "Stufe 1",
+          "level02": "Stufe 2",
+          "level03": "Stufe 3",
+          "level04": "Stufe 4",
+          "level05": "Stufe 5"
+        }
+      },
       "sensor_oven_cavity_level": {
         "name": "Stufe{group_name}"
       },
@@ -2394,6 +2416,8 @@
           "force_draining": "Zwangsentleerung",
           "meatprobe_incompatible_operation": "Bratenthermometer in dieser Betriebsart nicht möglich",
           "baking_sensor_program_aborted": "Backsensor-Programm abgebrochen",
+          "browning_program_aborted": "Individuelle Bräunung abgebrochen",
+          "browning_detection_nearly_finished": "Bräunungserkennung fast beendet",
           "water_container_empty": "Wassertank leer",
           "insert_water_container": "Wassertank einsetzen",
           "close_front_panel": "Bedienblende schließen",
