@@ -5603,6 +5603,9 @@
       "button_acknowledge_event": {
         "name": "Acknowledge"
       },
+      "button_accept_event": {
+        "name": "Accept follow-up program"
+      },
       "button_reject_event": {
         "name": "Reject message"
       },
@@ -5867,6 +5870,9 @@
     }
   },
   "exceptions": {
+    "no_pending_question": {
+      "message": "Nothing to accept. The oven is not waiting for an answer."
+    },
     "no_pending_decision": {
       "message": "Nothing to reject. The oven is not waiting for an answer."
     },

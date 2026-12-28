@@ -215,6 +215,28 @@ def generate_reject_event_button(appliance: HomeAppliance) -> HCButtonEntityDesc
     )
 
 
+def generate_accept_event_button(
+    appliance: HomeAppliance,
+) -> HCButtonEntityDescription | None:
+    """Get the button that accepts the oven's question for subsequent cooking."""
+    if (
+        appliance.info.get("type") != "Oven"
+        or "BSH.Common.Command.AcknowledgeEvent" not in appliance.entities
+        or "Cooking.Oven.Program.SubsequentMode.ContinueCooking" not in appliance.programs
+        or not any(
+            name.startswith("Cooking.Oven.Event.") and name.endswith(".SubsequentCookingRequest")
+            for name in appliance.entities
+        )
+    ):
+        return None
+    return HCButtonEntityDescription(
+        key="button_accept_event",
+        entity="BSH.Common.Command.AcknowledgeEvent",
+        press_value=None,
+        entity_registry_enabled_default=False,
+    )
+
+
 # Coffee makers never enable Pause and Resume, not even while paused.
 _PROGRAM_CONTROL_DISABLED_TYPES = frozenset({"CoffeeMaker"})
 
@@ -590,6 +612,7 @@ COMMON_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
     "button": [
         generate_acknowledge_event_button,
         generate_reject_event_button,
+        generate_accept_event_button,
         HCButtonEntityDescription(
             key="button_abort_program",
             entity="BSH.Common.Command.AbortProgram",

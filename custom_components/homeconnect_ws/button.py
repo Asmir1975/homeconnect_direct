@@ -39,6 +39,7 @@ WASHER_TYPE = "Washer"
 WASHER_DRYER_TYPE = "WasherDryer"
 REJECT_EVENT = "BSH.Common.Command.RejectEvent"
 ACKNOWLEDGE_EVENT = "BSH.Common.Command.AcknowledgeEvent"
+ACCEPT_EVENT_KEY = "button_accept_event"
 
 
 async def async_setup_entry(
@@ -59,14 +60,20 @@ class HCButton(HCEntity, ButtonEntity):
     _entity: Command
     entity_description: HCButtonEntityDescription
     _needs_event: bool = False
+    _answers_question: bool = False
 
     def __init__(self, entity_description: HCButtonEntityDescription, runtime_data: HCData) -> None:
         super().__init__(entity_description, runtime_data)
-        self._needs_event = entity_description.entity == ACKNOWLEDGE_EVENT
+        self._answers_question = (
+            entity_description.entity == REJECT_EVENT or entity_description.key == ACCEPT_EVENT_KEY
+        )
+        self._needs_event = (
+            entity_description.entity == ACKNOWLEDGE_EVENT and not self._answers_question
+        )
         if self._needs_event:
             # Follow the events so the button state changes with them.
             self._entities.extend(acknowledge_events(runtime_data))
-        elif entity_description.entity == REJECT_EVENT:
+        elif self._answers_question:
             self._entities.extend(subsequent_cooking_events(runtime_data))
 
     @property
@@ -74,7 +81,7 @@ class HCButton(HCEntity, ButtonEntity):
         available = super().available
         if self._needs_event:
             available &= pending_acknowledge_event_uid(self._runtime_data) is not None
-        elif self.entity_description.entity == REJECT_EVENT:
+        elif self._answers_question:
             available &= pending_subsequent_cooking_uid(self._runtime_data) is not None
         return available
 
@@ -82,9 +89,13 @@ class HCButton(HCEntity, ButtonEntity):
     async def async_press(self) -> None:
         press_value = self.entity_description.press_value
         if press_value is None:
-            if self.entity_description.entity == REJECT_EVENT:
+            if self._answers_question:
                 press_value = pending_subsequent_cooking_uid(self._runtime_data)
-                error = "no_pending_decision"
+                error = (
+                    "no_pending_decision"
+                    if self.entity_description.entity == REJECT_EVENT
+                    else "no_pending_question"
+                )
             else:
                 press_value = pending_acknowledge_event_uid(self._runtime_data)
                 error = "no_pending_event"
