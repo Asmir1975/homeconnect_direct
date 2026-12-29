@@ -517,7 +517,7 @@
         "name": "Türalarm Gefrierschrank"
       },
       "binary_sensor_door_alarm_fridge": {
-        "name": "Türalarm Kühlschank"
+        "name": "Türalarm Kühlschrank"
       },
       "binary_sensor_temperature_alarm_freezer": {
         "name": "Temperaturalarm Gefrierschrank"
