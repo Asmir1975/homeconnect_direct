@@ -16,11 +16,6 @@ updates:
     - dependency-name: "pytest-asyncio"
     - dependency-name: "pytest-aiohttp"
     - dependency-name: "coverage"
-    groups:
-      homeassistant:
-        patterns:
-          - "homeassistant"
-          - "pytest-homeassistant-custom-component"
 
   - package-ecosystem: "pre-commit"
     directory: "/"
