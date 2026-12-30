@@ -2020,6 +2020,8 @@
           "appliance_module_error": "Appliance module error",
           "confirm_action_at_appliance": "Confirm action at the appliance",
           "preheat_finished": "Preheating finished",
+          "carbon_filter_saturated": "Carbon filter saturated",
+          "carbon_filter_nearly_saturated": "Carbon filter nearly saturated",
           "software_update_available": "Software update available",
           "software_download_available": "Software download available",
           "software_update_successful": "Software update successful",

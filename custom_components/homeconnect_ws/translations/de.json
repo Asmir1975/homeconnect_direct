@@ -2020,6 +2020,8 @@
           "appliance_module_error": "Fehler Gerätemodul",
           "confirm_action_at_appliance": "Aktion am Gerät bestätigen",
           "preheat_finished": "Vorheizen beendet",
+          "carbon_filter_saturated": "Aktivkohlefilter-Sättigung erreicht",
+          "carbon_filter_nearly_saturated": "Aktivkohlefilter-Sättigung fast erreicht",
           "software_update_available": "Software-Update verfügbar",
           "software_download_available": "Software-Download verfügbar",
           "software_update_successful": "Software-Update erfolgreich",

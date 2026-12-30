@@ -2115,7 +2115,7 @@ async def test_acknowledge_event_button_coffeemaker(
     ("appliance_type", "created"),
     [
         ("Dishwasher", True),
-        ("Hob", False),
+        ("Hob", True),
         ("Hood", True),
         ("Washer", True),
         ("Dryer", True),

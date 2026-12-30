@@ -932,6 +932,8 @@ HOB_MESSAGES = (
     ("Cooking.Common.Event.ApplianceModuleError", "appliance_module_error"),
     ("Cooking.Common.Event.ConfirmActionAtAppliance", "confirm_action_at_appliance"),
     ("Cooking.Common.Event.PreheatFinished", "preheat_finished"),
+    ("Cooking.Hob.Event.CarbonFilterMaxSaturationReached", "carbon_filter_saturated"),
+    ("Cooking.Hob.Event.CarbonFilterMaxSaturationNearlyReached", "carbon_filter_nearly_saturated"),
 )
 
 
@@ -997,6 +999,11 @@ COOKING_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
         HCSensorEntityDescription(
             key="sensor_carbon_filter_saturation",
             entity="Cooking.Hood.Status.CarbonFilterSaturation",
+            native_unit_of_measurement=PERCENTAGE,
+        ),
+        HCSensorEntityDescription(
+            key="sensor_carbon_filter_saturation",
+            entity="Cooking.Hob.Status.CarbonFilterSaturation",
             native_unit_of_measurement=PERCENTAGE,
         ),
         HCSensorEntityDescription(
@@ -1484,6 +1491,11 @@ COOKING_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
         HCButtonEntityDescription(
             key="button_hood_carbon_filter_reset",
             entity="Cooking.Common.Command.Hood.CarbonFilterReset",
+            entity_category=EntityCategory.CONFIG,
+        ),
+        HCButtonEntityDescription(
+            key="button_hood_carbon_filter_reset",
+            entity="Cooking.Hob.Command.CarbonFilterReset",
             entity_category=EntityCategory.CONFIG,
         ),
         HCButtonEntityDescription(

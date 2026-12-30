@@ -175,9 +175,9 @@ def generate_child_lock(appliance: HomeAppliance) -> HCSwitchEntityDescription |
 # Devices where the button is offered. It sends the uid of the event that is
 # currently Present and is only available while one is. Seen on an Oven (HB774G1B1),
 # a CoffeeMaker (EQ.700, TP601E01) and a Dishwasher (SX63HX52BE). Off by default.
-# Not on a Hob: its alarm clock message clears itself after about 10 s.
+# On a Hob for the carbon filter messages in the profile of an EX807LX67E.
 _ACKNOWLEDGE_EVENT_TYPES = frozenset(
-    {"Oven", "CoffeeMaker", "Dishwasher", "Hood", "Washer", "Dryer", "WasherDryer"}
+    {"Oven", "CoffeeMaker", "Dishwasher", "Hob", "Hood", "Washer", "Dryer", "WasherDryer"}
 )
 
 
