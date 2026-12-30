@@ -6,9 +6,6 @@ import asyncio
 from typing import TYPE_CHECKING, Any
 
 from homeassistant.components.light import (
-    ATTR_BRIGHTNESS,
-    ATTR_COLOR_TEMP_KELVIN,
-    ATTR_RGB_COLOR,
     ColorMode,
     LightEntity,
 )
@@ -26,6 +23,19 @@ from homeconnect_websocket.message import Message as HC_Message
 
 from .entity import HCEntity
 from .helpers import create_entities, entity_is_available, error_decorator
+
+try:
+    from homeassistant.components.light import LightServiceArgument
+except ImportError:  # Home Assistant before the enum, e.g. the minimum 2026.4.4
+    from homeassistant.components.light import (
+        ATTR_BRIGHTNESS,
+        ATTR_COLOR_TEMP_KELVIN,
+        ATTR_RGB_COLOR,
+    )
+else:
+    ATTR_BRIGHTNESS = LightServiceArgument.BRIGHTNESS
+    ATTR_COLOR_TEMP_KELVIN = LightServiceArgument.COLOR_TEMP_KELVIN
+    ATTR_RGB_COLOR = LightServiceArgument.RGB_COLOR
 
 if TYPE_CHECKING:
     from homeassistant.core import HomeAssistant
