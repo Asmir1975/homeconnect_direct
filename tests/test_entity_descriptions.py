@@ -374,18 +374,19 @@ def test_fridge_dispenser_and_sabbath_descriptions() -> None:
 
 
 def test_wifi_is_polled_where_the_status_is_never_reported() -> None:
-    """Test that the WiFi sensor asks the network info on coffee makers and fridge freezers."""
+    """Test that the WiFi sensor asks the network info where the status is no use."""
     appliance = MagicMock()
 
     for appliance_type, has_status, polled in (
         ("Oven", True, False),
-        ("Hob", True, False),
         ("Oven", False, True),
         ("CoffeeMaker", True, True),
         ("FridgeFreezer", True, True),
         # T36IR905SP and T18IF905SP report the status as 0.
         ("Refrigerator", True, True),
         ("Freezer", True, True),
+        # T66TTX4L0 reports the status as 0.
+        ("Hob", True, True),
     ):
         appliance.info = {"type": appliance_type}
         appliance.entities = (

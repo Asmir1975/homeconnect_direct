@@ -421,10 +421,10 @@ def generate_program(appliance: HomeAppliance) -> EntityDescriptions:
 
 
 def _wifi_is_polled(appliance: HomeAppliance) -> bool:
-    """Coffee makers and cooling appliances never report the WiFi status, ask the network info."""
+    """Ask the network info where the WiFi status is missing, never reported or reported as 0."""
     return "BSH.Common.Status.WiFiSignalStrength" not in appliance.entities or appliance.info.get(
         "type"
-    ) in ("CoffeeMaker", "FridgeFreezer", "Refrigerator", "Freezer")
+    ) in ("CoffeeMaker", "FridgeFreezer", "Refrigerator", "Freezer", "Hob")
 
 
 def generate_wifi(appliance: HomeAppliance) -> EntityDescriptions:
