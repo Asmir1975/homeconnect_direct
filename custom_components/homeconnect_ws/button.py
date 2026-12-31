@@ -17,9 +17,11 @@ from .helpers import (
     error_decorator,
     is_access_only_command,
     pending_acknowledge_event_uid,
+    pending_steam_shot_uid,
     pending_subsequent_cooking_uid,
     start_coffee_favorite_with_fallback,
     start_options_without_idos,
+    steam_shot_events,
     subsequent_cooking_events,
 )
 
@@ -40,6 +42,7 @@ WASHER_DRYER_TYPE = "WasherDryer"
 REJECT_EVENT = "BSH.Common.Command.RejectEvent"
 ACKNOWLEDGE_EVENT = "BSH.Common.Command.AcknowledgeEvent"
 ACCEPT_EVENT_KEY = "button_accept_event"
+STEAM_SHOT_KEY = "button_apply_steam_shot"
 
 
 async def async_setup_entry(
@@ -61,20 +64,26 @@ class HCButton(HCEntity, ButtonEntity):
     entity_description: HCButtonEntityDescription
     _needs_event: bool = False
     _answers_question: bool = False
+    _applies_steam_shot: bool = False
 
     def __init__(self, entity_description: HCButtonEntityDescription, runtime_data: HCData) -> None:
         super().__init__(entity_description, runtime_data)
         self._answers_question = (
             entity_description.entity == REJECT_EVENT or entity_description.key == ACCEPT_EVENT_KEY
         )
+        self._applies_steam_shot = entity_description.key == STEAM_SHOT_KEY
         self._needs_event = (
-            entity_description.entity == ACKNOWLEDGE_EVENT and not self._answers_question
+            entity_description.entity == ACKNOWLEDGE_EVENT
+            and not self._answers_question
+            and not self._applies_steam_shot
         )
         if self._needs_event:
             # Follow the events so the button state changes with them.
             self._entities.extend(acknowledge_events(runtime_data))
         elif self._answers_question:
             self._entities.extend(subsequent_cooking_events(runtime_data))
+        elif self._applies_steam_shot:
+            self._entities.extend(steam_shot_events(runtime_data))
 
     @property
     def available(self) -> bool:
@@ -83,6 +92,8 @@ class HCButton(HCEntity, ButtonEntity):
             available &= pending_acknowledge_event_uid(self._runtime_data) is not None
         elif self._answers_question:
             available &= pending_subsequent_cooking_uid(self._runtime_data) is not None
+        elif self._applies_steam_shot:
+            available &= pending_steam_shot_uid(self._runtime_data) is not None
         return available
 
     @error_decorator
@@ -96,6 +107,9 @@ class HCButton(HCEntity, ButtonEntity):
                     if self.entity_description.entity == REJECT_EVENT
                     else "no_pending_question"
                 )
+            elif self._applies_steam_shot:
+                press_value = pending_steam_shot_uid(self._runtime_data)
+                error = "no_pending_event"
             else:
                 press_value = pending_acknowledge_event_uid(self._runtime_data)
                 error = "no_pending_event"

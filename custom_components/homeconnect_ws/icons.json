@@ -831,6 +831,9 @@
             "button_accept_event": {
                 "default": "mdi:check-circle-outline"
             },
+            "button_apply_steam_shot": {
+                "default": "mdi:pot-steam-outline"
+            },
             "button_reject_event": {
                 "default": "mdi:close-circle-outline"
             },

@@ -237,6 +237,25 @@ def generate_accept_event_button(
     )
 
 
+def generate_steam_shot_button(appliance: HomeAppliance) -> HCButtonEntityDescription | None:
+    """Get the button that releases the steam boost once the oven asks for it."""
+    if (
+        appliance.info.get("type") != "Oven"
+        or "BSH.Common.Command.AcknowledgeEvent" not in appliance.entities
+        or not any(
+            name.startswith("Cooking.Oven.Event.") and name.endswith(".ApplySteamShot")
+            for name in appliance.entities
+        )
+    ):
+        return None
+    return HCButtonEntityDescription(
+        key="button_apply_steam_shot",
+        entity="BSH.Common.Command.AcknowledgeEvent",
+        press_value=None,
+        entity_registry_enabled_default=False,
+    )
+
+
 # Coffee makers never enable Pause and Resume, not even while paused.
 _PROGRAM_CONTROL_DISABLED_TYPES = frozenset({"CoffeeMaker"})
 
@@ -613,6 +632,7 @@ COMMON_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
         generate_acknowledge_event_button,
         generate_reject_event_button,
         generate_accept_event_button,
+        generate_steam_shot_button,
         HCButtonEntityDescription(
             key="button_abort_program",
             entity="BSH.Common.Command.AbortProgram",
