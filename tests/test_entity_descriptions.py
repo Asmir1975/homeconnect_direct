@@ -1068,12 +1068,7 @@ async def test_washer_only_speed_perfect_keeps_existing_key(
 async def test_speed_perfect_descriptions_have_unique_keys(
     mock_homeconnect_appliance: MockApplianceType,
 ) -> None:
-    """
-    Test a washer reporting both SpeedPerfect options gets two distinct switches.
-
-    Both static descriptions used the same key, so both switches collided on the
-    same unique_id and Home Assistant silently dropped the second one.
-    """
+    """Test a washer listing both gets two keys, the Washer one disabled."""
     appliance = await mock_homeconnect_appliance(
         description={
             "option": [
@@ -1089,8 +1084,11 @@ async def test_speed_perfect_descriptions_have_unique_keys(
         for item in available["switch"]
         if item.entity in (COMMON_SPEED_PERFECT, WASHER_SPEED_PERFECT)
     ]
-    assert len(speed_perfect) == 2
     assert len({item.key for item in speed_perfect}) == 2
+    assert {item.entity: item.entity_registry_enabled_default for item in speed_perfect} == {
+        COMMON_SPEED_PERFECT: True,
+        WASHER_SPEED_PERFECT: False,
+    }
 
 
 def test_hood_ambient_light_color_select_description() -> None:

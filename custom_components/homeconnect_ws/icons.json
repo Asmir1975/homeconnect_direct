@@ -46,6 +46,12 @@
           "switch_intensiv_zone": {
             "default": "mdi:pot-steam"
           },
+          "switch_laundry_drum_clean_reminder": {
+            "default": "mdi:washing-machine-alert"
+          },
+          "switch_laundry_eisa": {
+            "default": "mdi:heat-wave"
+          },
           "switch_laundry_idos1_active": {
             "default": "mdi:office-building-cog"
           },

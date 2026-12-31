@@ -162,6 +162,9 @@
       "switch_laundry_wrinkle_guard": {
         "name": "Wrinkle guard"
       },
+      "switch_laundry_drum_clean_reminder": {
+        "name": "Drum care reminder"
+      },
       "switch_laundry_silent_mode": {
         "name": "Silent mode"
       },
@@ -202,10 +205,10 @@
         "name": "Vacation mode"
       },
       "switch_laundry_idos1_active": {
-        "name": "i-DOS 1 enable"
+        "name": "i-DOS dispenser 1"
       },
       "switch_laundry_idos2_active": {
-        "name": "i-DOS 2 enable"
+        "name": "i-DOS dispenser 2"
       },
       "switch_laundry_intensive_plus": {
         "name": "Intensive Plus"
@@ -220,7 +223,10 @@
         "name": "Silent Wash"
       },
       "switch_laundry_speed_perfect": {
-        "name": "Speed Perfect"
+        "name": "varioSpeed"
+      },
+      "switch_laundry_eisa": {
+        "name": "Steam"
       },
       "switch_laundry_soak": {
         "name": "Soak"
@@ -1460,31 +1466,32 @@
           "cooking_oven_program_subsequentmode_keepwarm": "Subsequent Mode: Keep Warm",
           "cooking_oven_program_subsequentmode_leavetorest": "Subsequent Mode: Leave to Rest",
           "cooking_oven_program_subsequentmode_startbaking": "Subsequent Mode: Start Baking",
-          "laundrycare_washer_program_automatic30_auto30_auto30": "Wash - Automatic soft/30",
+          "laundrycare_washer_program_automatic30_auto30_auto30": "Wash - Automatic soft",
           "laundrycare_washer_program_auto60": "Wash - Automatic 60",
-          "laundrycare_washer_program_automatic4060_auto40_auto40": "Wash - Automatic 40-60",
+          "laundrycare_washer_program_automatic4060_auto40_auto40": "Wash - Automatic",
           "laundrycare_washer_program_cotton_cotton_cotton": "Wash - Cotton",
           "laundrycare_washer_program_cotton": "Wash - Cotton",
-          "laundrycare_washer_program_darkwash_darkwash_darkwash": "Wash - Darkwash",
+          "laundrycare_washer_program_darkwash_darkwash_darkwash": "Wash - Jeans/Dark wash",
           "laundrycare_washer_program_darkwash_curtains_curtains": "Wash - Curtains",
           "laundrycare_washer_program_delicatessilk_delicatessilk_delicatessilk": "Wash - Delicates/Silk",
           "laundrycare_washer_program_delicatessilk_delicatessilk_delicatessilkmp": "Wash - Anti Microplastic",
           "laundrycare_washer_program_downduvet_down_down": "Wash - Down",
-          "laundrycare_washer_program_drumclean_drumclean_drumclean": "Drum Clean (legacy)",
-          "laundrycare_washer_program_drumclean_drumclean70_drumclean70": "Drum Clean",
+          "laundrycare_washer_program_drumclean_drumclean_drumclean": "Wash - Drum Clean (legacy)",
+          "laundrycare_washer_program_drumclean_drumclean70_drumclean70": "Wash - Drum Clean",
           "laundrycare_washer_program_easycare_easycare_easycare": "Wash - Easy Care",
           "laundrycare_washer_program_labeleu19_labeleu19_eco4060": "Wash - Eco 40-60",
-          "laundrycare_washer_program_mix_mix_mix": "Fast/Mix",
+          "laundrycare_washer_program_goldencycle_goldencycle_goldencycle": "Wash - Ariel Express 30",
+          "laundrycare_washer_program_mix_mix_mix": "Wash - Fast/Mix",
           "laundrycare_washer_program_outdoor_outdoor_outdoor": "Wash - Outdoor",
-          "laundrycare_washer_program_powerspeed59_powerspeed59_powerspeed59": "powerSpeed 59'",
-          "laundrycare_washer_program_rinse_rinse_rinse": "Rinse",
-          "laundrycare_washer_program_sensitive_sensitive_sensitive": "Wash - Sensitive",
+          "laundrycare_washer_program_powerspeed59_powerspeed59_powerspeed59": "Wash - powerSpeed 59'",
+          "laundrycare_washer_program_rinse_rinse_rinse": "Wash - Rinse",
+          "laundrycare_washer_program_sensitive_sensitive_sensitive": "Wash - Hygiene",
           "laundrycare_washer_program_shirtsblouses_shirtsblouses_shirtsblouses": "Wash - Shirts/Blouses",
           "laundrycare_washer_program_shirtsblouses_sportfitness_sportfitness": "Wash - Sportswear",
-          "laundrycare_washer_program_spin_spin_spindrain": "Spin/Drain",
-          "laundrycare_washer_program_steaming_steaming_steaming": "Steam/Iron Assist",
-          "laundrycare_washer_program_super153045_super1530_super1530": "Wash - Super Short 15min/30min",
-          "laundrycare_washer_program_towels_towels_towels": "Towels",
+          "laundrycare_washer_program_spin_spin_spindrain": "Wash - Spin/Drain",
+          "laundrycare_washer_program_steaming_steaming_steaming": "Wash - smartFinish/Iron Assist",
+          "laundrycare_washer_program_super153045_super1530_super1530": "Wash - Super 15'/30'",
+          "laundrycare_washer_program_towels_towels_towels": "Wash - Towels",
           "laundrycare_washer_program_wool_wool_wool": "Wash - Wool",
           "laundrycare_washer_program_sportfitness": "Wash - Sportswear",
           "laundrycare_common_program_juststart": "Just Start",
@@ -1666,9 +1673,9 @@
           "laundrycare_dryer_program_towels_towels_towels": "Dry - Towels",
           "laundrycare_dryer_program_woolfinish_woolfinish_woolfinish": "Dry - Wool Finish",
           "laundrycare_washer_program_plushtoy_plushtoy_plushtoy": "Wash - Soft Toys",
-          "laundrycare_washer_program_sportshoes_sportshoes_sportshoes": "Sports Shoes",
-          "laundrycare_washer_program_mytime_mytime_mytime": "myTime",
-          "laundrycare_washer_program_waterproofidos_waterproofidos_waterproofidos": "Outdoor Waterproofing",
+          "laundrycare_washer_program_sportshoes_sportshoes_sportshoes": "Wash - Sports Shoes",
+          "laundrycare_washer_program_mytime_mytime_mytime": "Wash - myTime",
+          "laundrycare_washer_program_waterproofidos_waterproofidos_waterproofidos": "Wash - Outdoor/Waterproofing",
           "cooking_oven_program_dish_automatic_konv_babyputeungefuellt": "Auto: Unstuffed Baby Turkey",
           "cooking_oven_program_dish_automatic_konv_eintopfmitfleisch": "Auto: Stew with Meat",
           "cooking_oven_program_dish_automatic_konv_eintopfmitgemuese": "Auto: Stew with Vegetables",
@@ -2271,6 +2278,9 @@
           "soakfinished": "Soak finished",
           "anyphase": "Any Phase"
         }
+      },
+      "sensor_total_runtime": {
+        "name": "Total runtime"
       },
       "sensor_count_completed": {
         "name": "Completed count"
@@ -3953,31 +3963,32 @@
           "cooking_oven_program_subsequentmode_keepwarm": "Subsequent Mode: Keep Warm",
           "cooking_oven_program_subsequentmode_leavetorest": "Subsequent Mode: Leave to Rest",
           "cooking_oven_program_subsequentmode_startbaking": "Subsequent Mode: Start Baking",
-          "laundrycare_washer_program_automatic30_auto30_auto30": "Wash - Automatic soft/30",
+          "laundrycare_washer_program_automatic30_auto30_auto30": "Wash - Automatic soft",
           "laundrycare_washer_program_auto60": "Wash - Automatic 60",
-          "laundrycare_washer_program_automatic4060_auto40_auto40": "Wash - Automatic 40-60",
+          "laundrycare_washer_program_automatic4060_auto40_auto40": "Wash - Automatic",
           "laundrycare_washer_program_cotton_cotton_cotton": "Wash - Cotton",
           "laundrycare_washer_program_cotton": "Wash - Cotton",
-          "laundrycare_washer_program_darkwash_darkwash_darkwash": "Wash - Darkwash",
+          "laundrycare_washer_program_darkwash_darkwash_darkwash": "Wash - Jeans/Dark wash",
           "laundrycare_washer_program_darkwash_curtains_curtains": "Wash - Curtains",
           "laundrycare_washer_program_delicatessilk_delicatessilk_delicatessilk": "Wash - Delicates/Silk",
           "laundrycare_washer_program_delicatessilk_delicatessilk_delicatessilkmp": "Wash - Anti Microplastic",
           "laundrycare_washer_program_downduvet_down_down": "Wash - Down",
-          "laundrycare_washer_program_drumclean_drumclean_drumclean": "Drum Clean (legacy)",
-          "laundrycare_washer_program_drumclean_drumclean70_drumclean70": "Drum Clean",
+          "laundrycare_washer_program_drumclean_drumclean_drumclean": "Wash - Drum Clean (legacy)",
+          "laundrycare_washer_program_drumclean_drumclean70_drumclean70": "Wash - Drum Clean",
           "laundrycare_washer_program_easycare_easycare_easycare": "Wash - Easy Care",
           "laundrycare_washer_program_labeleu19_labeleu19_eco4060": "Wash - Eco 40-60",
-          "laundrycare_washer_program_mix_mix_mix": "Fast/Mix",
+          "laundrycare_washer_program_goldencycle_goldencycle_goldencycle": "Wash - Ariel Express 30",
+          "laundrycare_washer_program_mix_mix_mix": "Wash - Fast/Mix",
           "laundrycare_washer_program_outdoor_outdoor_outdoor": "Wash - Outdoor",
-          "laundrycare_washer_program_powerspeed59_powerspeed59_powerspeed59": "powerSpeed 59'",
-          "laundrycare_washer_program_rinse_rinse_rinse": "Rinse",
-          "laundrycare_washer_program_sensitive_sensitive_sensitive": "Wash - Sensitive",
+          "laundrycare_washer_program_powerspeed59_powerspeed59_powerspeed59": "Wash - powerSpeed 59'",
+          "laundrycare_washer_program_rinse_rinse_rinse": "Wash - Rinse",
+          "laundrycare_washer_program_sensitive_sensitive_sensitive": "Wash - Hygiene",
           "laundrycare_washer_program_shirtsblouses_shirtsblouses_shirtsblouses": "Wash - Shirts/Blouses",
           "laundrycare_washer_program_shirtsblouses_sportfitness_sportfitness": "Wash - Sportswear",
-          "laundrycare_washer_program_spin_spin_spindrain": "Spin/Drain",
-          "laundrycare_washer_program_steaming_steaming_steaming": "Steam/Iron Assist",
-          "laundrycare_washer_program_super153045_super1530_super1530": "Wash - Super Short 15min/30min",
-          "laundrycare_washer_program_towels_towels_towels": "Towels",
+          "laundrycare_washer_program_spin_spin_spindrain": "Wash - Spin/Drain",
+          "laundrycare_washer_program_steaming_steaming_steaming": "Wash - smartFinish/Iron Assist",
+          "laundrycare_washer_program_super153045_super1530_super1530": "Wash - Super 15'/30'",
+          "laundrycare_washer_program_towels_towels_towels": "Wash - Towels",
           "laundrycare_washer_program_wool_wool_wool": "Wash - Wool",
           "laundrycare_washer_program_sportfitness": "Wash - Sportswear",
           "laundrycare_common_program_juststart": "Just Start",
@@ -4162,9 +4173,9 @@
           "laundrycare_dryer_program_towels_towels_towels": "Dry - Towels",
           "laundrycare_dryer_program_woolfinish_woolfinish_woolfinish": "Dry - Wool Finish",
           "laundrycare_washer_program_plushtoy_plushtoy_plushtoy": "Wash - Soft Toys",
-          "laundrycare_washer_program_sportshoes_sportshoes_sportshoes": "Sports Shoes",
-          "laundrycare_washer_program_mytime_mytime_mytime": "myTime",
-          "laundrycare_washer_program_waterproofidos_waterproofidos_waterproofidos": "Outdoor Waterproofing",
+          "laundrycare_washer_program_sportshoes_sportshoes_sportshoes": "Wash - Sports Shoes",
+          "laundrycare_washer_program_mytime_mytime_mytime": "Wash - myTime",
+          "laundrycare_washer_program_waterproofidos_waterproofidos_waterproofidos": "Wash - Outdoor/Waterproofing",
           "cooking_oven_program_dish_automatic_konv_babyputeungefuellt": "Auto: Unstuffed Baby Turkey",
           "cooking_oven_program_dish_automatic_konv_eintopfmitfleisch": "Auto: Stew with Meat",
           "cooking_oven_program_dish_automatic_konv_eintopfmitgemuese": "Auto: Stew with Vegetables",
@@ -4697,7 +4708,7 @@
         }
       },
       "select_laundry_end_signal_volume": {
-        "name": "End Signal volume",
+        "name": "Programme end signal volume",
         "state": {
           "off": "Off",
           "low": "Low",
@@ -4707,7 +4718,7 @@
         }
       },
       "select_laundry_key_signal_volume": {
-        "name": "Key Signal volume",
+        "name": "Button signal volume",
         "state": {
           "off": "Off",
           "low": "Low",
@@ -4820,7 +4831,7 @@
         }
       },
       "select_laundry_idos2_content": {
-        "name": "i-DOS 2 Content",
+        "name": "i-DOS dispenser 2 content",
         "state": {
           "softener": "Softener",
           "detergent": "Detergent"
@@ -4869,12 +4880,12 @@
         }
       },
       "select_laundry_rinseplus": {
-        "name": "Rinse Plus",
+        "name": "Extra Rinse",
         "state": {
           "off": "Off",
-          "plus1": "Plus 1",
-          "plus2": "Plus 2",
-          "plus3": "Plus 3"
+          "plus1": "+1 rinse",
+          "plus2": "+2 rinses",
+          "plus3": "+3 rinses"
         }
       },
       "select_laundry_spin_speed": {
@@ -4882,39 +4893,39 @@
         "state": {
           "off": "Off",
           "uloff": "UlOff",
-          "rpm1000": "RPM1000",
+          "rpm1000": "1000 rpm",
           "ulhigh": "UlHigh",
-          "rpm1200": "RPM1200",
-          "rpm1400": "RPM1400",
-          "rpm1500": "RPM1500",
-          "rpm1600": "RPM1600",
+          "rpm1200": "1200 rpm",
+          "rpm1400": "1400 rpm",
+          "rpm1500": "1500 rpm",
+          "rpm1600": "1600 rpm",
           "auto": "Auto",
           "max": "Max",
           "rinsehold": "Rinse Hold",
           "ullow": "UlLow",
-          "rpm400": "RPM400",
-          "rpm600": "RPM600",
-          "rpm700": "RPM700",
+          "rpm400": "400 rpm",
+          "rpm600": "600 rpm",
+          "rpm700": "700 rpm",
           "ulmedium": "UlMedium",
-          "rpm800": "RPM800",
-          "rpm900": "RPM900"
+          "rpm800": "800 rpm",
+          "rpm900": "900 rpm"
         }
       },
       "select_laundry_option_stains": {
-        "name": "Stains",
+        "name": "Stain removal system",
         "state": {
           "off": "Off",
           "babyfood": "Baby Food",
           "perspiration": "Perspiration",
-          "socks": "Socks",
-          "butteroil": "Butter Oil",
+          "socks": "Sock dirt",
+          "butteroil": "Cooking fat/oil",
           "tea": "Tea",
           "tomatosauce": "Tomato Sauce",
           "strawberry": "Strawberry",
           "orange": "Orange",
           "blood": "Blood",
           "egg": "Egg",
-          "mud": "Mud",
+          "mud": "Soil and sand",
           "grass": "Grass",
           "coffee": "Coffee",
           "cosmetics": "Cosmetics",
@@ -5702,10 +5713,10 @@
         "name": "Internal Light Brightness"
       },
       "number_idos1_base_level": {
-        "name": "i-DOS dosing volume: detergent"
+        "name": "i-DOS dispenser 1 dosage"
       },
       "number_idos2_base_level": {
-        "name": "i-DOS dosing volume: detergent or softener"
+        "name": "i-DOS dispenser 2 dosage"
       },
       "number_oven_setpoint_temperature": {
         "name": "Setpoint Temperature"
