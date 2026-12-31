@@ -1091,6 +1091,23 @@ async def test_speed_perfect_descriptions_have_unique_keys(
     }
 
 
+async def test_wg66b2ak1_washer_switches(
+    mock_homeconnect_appliance: MockApplianceType,
+) -> None:
+    """Test the real WG66B2AK1 profile gets the new entities and one enabled SpeedPerfect."""
+    path = Path(__file__).parent / "fixtures/wg66b2ak1_washer.json"
+    description = json.loads(path.read_text())["entry_data"]["description"]
+    appliance = await mock_homeconnect_appliance(description=description)
+    available = entity_descriptions.get_available_entities(appliance)
+
+    switches = {item.entity: item for item in available["switch"]}
+    assert "LaundryCare.Washer.Option.EISA" in switches
+    assert "LaundryCare.Washer.Setting.EnableDrumCleanReminder" in switches
+    assert switches[COMMON_SPEED_PERFECT].entity_registry_enabled_default
+    assert not switches[WASHER_SPEED_PERFECT].entity_registry_enabled_default
+    assert "sensor_total_runtime" in {item.key for item in available["sensor"]}
+
+
 def test_hood_ambient_light_color_select_description() -> None:
     """Test the ambient light color preset Select uses the raw device enum."""
     description = next(
