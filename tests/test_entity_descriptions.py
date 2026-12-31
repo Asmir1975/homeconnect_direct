@@ -1068,12 +1068,7 @@ async def test_washer_only_speed_perfect_keeps_existing_key(
 async def test_speed_perfect_descriptions_have_unique_keys(
     mock_homeconnect_appliance: MockApplianceType,
 ) -> None:
-    """
-    Test a washer reporting both SpeedPerfect options gets two distinct switches.
-
-    Both static descriptions used the same key, so both switches collided on the
-    same unique_id and Home Assistant silently dropped the second one.
-    """
+    """Test a washer listing both gets two keys, the Washer one disabled."""
     appliance = await mock_homeconnect_appliance(
         description={
             "option": [
@@ -1089,8 +1084,28 @@ async def test_speed_perfect_descriptions_have_unique_keys(
         for item in available["switch"]
         if item.entity in (COMMON_SPEED_PERFECT, WASHER_SPEED_PERFECT)
     ]
-    assert len(speed_perfect) == 2
     assert len({item.key for item in speed_perfect}) == 2
+    assert {item.entity: item.entity_registry_enabled_default for item in speed_perfect} == {
+        COMMON_SPEED_PERFECT: True,
+        WASHER_SPEED_PERFECT: False,
+    }
+
+
+async def test_wg66b2ak1_washer_switches(
+    mock_homeconnect_appliance: MockApplianceType,
+) -> None:
+    """Test the real WG66B2AK1 profile gets the new entities and one enabled SpeedPerfect."""
+    path = Path(__file__).parent / "fixtures/wg66b2ak1_washer.json"
+    description = json.loads(path.read_text())["entry_data"]["description"]
+    appliance = await mock_homeconnect_appliance(description=description)
+    available = entity_descriptions.get_available_entities(appliance)
+
+    switches = {item.entity: item for item in available["switch"]}
+    assert "LaundryCare.Washer.Option.EISA" in switches
+    assert "LaundryCare.Washer.Setting.EnableDrumCleanReminder" in switches
+    assert switches[COMMON_SPEED_PERFECT].entity_registry_enabled_default
+    assert not switches[WASHER_SPEED_PERFECT].entity_registry_enabled_default
+    assert "sensor_total_runtime" in {item.key for item in available["sensor"]}
 
 
 def test_hood_ambient_light_color_select_description() -> None:

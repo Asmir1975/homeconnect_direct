@@ -53,19 +53,18 @@ def generate_washer_speed_perfect(appliance: HomeAppliance) -> HCSwitchEntityDes
     """
     Get the Washer-specific SpeedPerfect switch description.
 
-    Distinct key only when the Common variant is also present, avoids the
-    unique_id collision without changing existing entity_ids.
+    Next to the Common variant it needs its own key and starts disabled:
+    appliances listing both have only been seen using the Common one.
     """
     if "LaundryCare.Washer.Option.SpeedPerfect" not in appliance.entities:
         return None
-    key = "switch_laundry_speed_perfect"
-    if "LaundryCare.Common.Option.SpeedPerfect" in appliance.entities:
-        key = "switch_laundry_speed_perfect_washer"
+    has_common = "LaundryCare.Common.Option.SpeedPerfect" in appliance.entities
     return HCSwitchEntityDescription(
-        key=key,
+        key="switch_laundry_speed_perfect_washer" if has_common else "switch_laundry_speed_perfect",
         translation_key="switch_laundry_speed_perfect",
         entity="LaundryCare.Washer.Option.SpeedPerfect",
         device_class=SwitchDeviceClass.SWITCH,
+        entity_registry_enabled_default=not has_common,
     )
 
 
@@ -127,6 +126,7 @@ LAUNDRY_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             entity="LaundryCare.Washer.Option.SpinSpeed",
             device_class=SensorDeviceClass.ENUM,
             has_state_translation=True,
+            entity_registry_enabled_default=False,
         ),
         HCSensorEntityDescription(
             key="sensor_laundry_load_recommendation",
@@ -380,12 +380,14 @@ LAUNDRY_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             entity="LaundryCare.Common.Setting.AutoPowerOff",
             entity_category=EntityCategory.CONFIG,
             has_state_translation=True,
+            entity_registry_enabled_default=False,
         ),
         HCSelectEntityDescription(
             key="select_laundry_brightness",
             entity="LaundryCare.Common.Setting.BrightnessLevel",
             entity_category=EntityCategory.CONFIG,
             has_state_translation=True,
+            entity_registry_enabled_default=False,
         ),
         HCSelectEntityDescription(
             key="select_door_light_ring_mode",
@@ -416,12 +418,14 @@ LAUNDRY_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             entity="LaundryCare.Common.Setting.Sound.Volume",
             entity_category=EntityCategory.CONFIG,
             has_state_translation=True,
+            entity_registry_enabled_default=False,
         ),
         HCSelectEntityDescription(
             key="select_laundry_power_rating",
             entity="LaundryCare.Common.Setting.SupplyPower.PowerRating",
             entity_category=EntityCategory.CONFIG,
             has_state_translation=False,
+            entity_registry_enabled_default=False,
         ),
         HCSelectEntityDescription(
             key="select_laundry_wrinkle_guard",
@@ -572,6 +576,7 @@ LAUNDRY_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             entity="LaundryCare.Common.Setting.EndSignal",
             device_class=SwitchDeviceClass.SWITCH,
             entity_category=EntityCategory.CONFIG,
+            entity_registry_enabled_default=False,
         ),
         HCSwitchEntityDescription(
             key="switch_laundry_sound_mute",
@@ -588,6 +593,12 @@ LAUNDRY_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
         HCSwitchEntityDescription(
             key="switch_laundry_wrinkle_guard",
             entity="LaundryCare.Common.Setting.WrinkleGuard",
+            device_class=SwitchDeviceClass.SWITCH,
+            entity_category=EntityCategory.CONFIG,
+        ),
+        HCSwitchEntityDescription(
+            key="switch_laundry_drum_clean_reminder",
+            entity="LaundryCare.Washer.Setting.EnableDrumCleanReminder",
             device_class=SwitchDeviceClass.SWITCH,
             entity_category=EntityCategory.CONFIG,
         ),
@@ -670,6 +681,11 @@ LAUNDRY_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
         HCSwitchEntityDescription(
             key="switch_laundry_soak",
             entity="LaundryCare.Washer.Option.Soak",
+            device_class=SwitchDeviceClass.SWITCH,
+        ),
+        HCSwitchEntityDescription(
+            key="switch_laundry_eisa",
+            entity="LaundryCare.Washer.Option.EISA",
             device_class=SwitchDeviceClass.SWITCH,
         ),
         HCSwitchEntityDescription(

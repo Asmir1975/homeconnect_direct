@@ -500,6 +500,9 @@ def generate_temperature_unit(appliance: HomeAppliance) -> HCSelectEntityDescrip
     return None
 
 
+_LAUNDRY_TYPES = frozenset({"Washer", "Dryer", "WasherDryer"})
+
+
 def generate_liquid_volume_unit(appliance: HomeAppliance) -> HCSelectEntityDescription | None:
     """Expose the appliance's liquid volume unit when it offers a choice."""
     entity = appliance.entities.get("BSH.Common.Setting.LiquidVolumeUnit")
@@ -509,6 +512,8 @@ def generate_liquid_volume_unit(appliance: HomeAppliance) -> HCSelectEntityDescr
             entity="BSH.Common.Setting.LiquidVolumeUnit",
             entity_category=EntityCategory.CONFIG,
             has_state_translation=True,
+            # Listed by washers, but never available on one.
+            entity_registry_enabled_default=appliance.info.get("type") not in _LAUNDRY_TYPES,
         )
     return None
 
@@ -768,6 +773,15 @@ COMMON_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
         HCSensorEntityDescription(
             key="sensor_count_completed",
             entity="BSH.Common.Status.Program.All.Count.Completed",
+            entity_category=EntityCategory.DIAGNOSTIC,
+            state_class=SensorStateClass.TOTAL_INCREASING,
+        ),
+        HCSensorEntityDescription(
+            key="sensor_total_runtime",
+            entity="BSH.Common.Status.Program.All.Time.Effective",
+            device_class=SensorDeviceClass.DURATION,
+            native_unit_of_measurement=UnitOfTime.SECONDS,
+            suggested_unit_of_measurement=UnitOfTime.HOURS,
             entity_category=EntityCategory.DIAGNOSTIC,
             state_class=SensorStateClass.TOTAL_INCREASING,
         ),
