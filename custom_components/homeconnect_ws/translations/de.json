@@ -4759,6 +4759,16 @@
           "level03": "Stufe 3"
         }
       },
+      "select_oven_browning": {
+        "name": "Bräunung",
+        "state": {
+          "level01": "Stufe 1",
+          "level02": "Stufe 2",
+          "level03": "Stufe 3",
+          "level04": "Stufe 4",
+          "level05": "Stufe 5"
+        }
+      },
       "select_oven_steam_assist_level": {
         "name": "Dampfzugabe",
         "state": {

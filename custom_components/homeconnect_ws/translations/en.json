@@ -5002,6 +5002,16 @@
           "level03": "Level 3"
         }
       },
+      "select_oven_browning": {
+        "name": "Browning",
+        "state": {
+          "level01": "Level 1",
+          "level02": "Level 2",
+          "level03": "Level 3",
+          "level04": "Level 4",
+          "level05": "Level 5"
+        }
+      },
       "select_oven_steam_assist_level": {
         "name": "Add steam",
         "state": {

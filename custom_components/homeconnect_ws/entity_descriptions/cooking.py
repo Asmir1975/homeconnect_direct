@@ -1182,6 +1182,11 @@ COOKING_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             has_state_translation=True,
         ),
         HCSelectEntityDescription(
+            key="select_oven_browning",
+            entity="Cooking.Oven.Option.Browning",
+            has_state_translation=True,
+        ),
+        HCSelectEntityDescription(
             key="select_oven_steam_assist_level",
             entity="Cooking.Oven.Option.SteamAssistLevel",
             has_state_translation=True,

@@ -2346,3 +2346,27 @@ async def test_pause_resume_buttons_enabled_by_default_on_dishwasher(
 
     assert buttons["button_pause_program"].entity_registry_enabled_default
     assert buttons["button_resume_program"].entity_registry_enabled_default
+
+
+async def test_oven_browning_entities(mock_homeconnect_appliance: MockApplianceType) -> None:
+    """Camera ovens get the select and the current browning, the active one stays off."""
+    names = {
+        "status": ["Browning", "CurrentBrowningLevel"],
+        "option": ["Browning"],
+    }
+    appliance = await mock_homeconnect_appliance(
+        description=DeviceDescription(
+            status=[
+                EntityDescription(uid=uid, name=f"Cooking.Oven.Status.Cavity.001.{name}")
+                for uid, name in enumerate(names["status"], 9001)
+            ],
+            option=[EntityDescription(uid=9003, name="Cooking.Oven.Option.Browning")],
+        )
+    )
+    available = entity_descriptions.get_available_entities(appliance)
+
+    assert [i.key for i in available["select"]] == ["select_oven_browning"]
+    assert {i.key: i.entity_registry_enabled_default for i in available["sensor"]} == {
+        "sensor_oven_active_browning_001": False,
+        "sensor_oven_current_browning_001": True,
+    }
