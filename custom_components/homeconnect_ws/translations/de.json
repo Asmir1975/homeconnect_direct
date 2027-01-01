@@ -4847,6 +4847,37 @@
           "boostlevel2": "Intensiv 2"
         }
       },
+      "select_hob_air_circulation_mode": {
+        "name": "Luftführung",
+        "state": {
+          "recirculation": "Umluft",
+          "extraction": "Abluft"
+        }
+      },
+      "select_hob_air_quality_sensor_sensitivity": {
+        "name": "Empfindlichkeit Luftgütesensor",
+        "state": {
+          "low": "Niedrig",
+          "medium": "Mittel",
+          "high": "Hoch"
+        }
+      },
+      "select_hob_ventilation_automatic_start": {
+        "name": "Lüftung automatisch starten",
+        "state": {
+          "off": "Aus",
+          "automaticmode": "Automatikmodus",
+          "manualmode": "Manueller Modus"
+        }
+      },
+      "select_hob_ventilation_after_run": {
+        "name": "Lüftungsnachlauf",
+        "state": {
+          "off": "Aus",
+          "automaticmode": "Automatikmodus",
+          "manualmode": "Manueller Modus"
+        }
+      },
       "select_sound_level_key": {
         "name": "Tastenton-Lautstärke",
         "state": {

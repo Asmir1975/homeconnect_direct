@@ -1,0 +1,136 @@
+{
+  "entry_data": {
+    "description": {
+      "command": [
+        {
+          "access": "writeonly",
+          "available": true,
+          "contentType": "uidValue",
+          "name": "BSH.Common.Command.AcknowledgeEvent",
+          "protocolType": "Integer",
+          "refCID": 21,
+          "refDID": 129,
+          "uid": 6
+        },
+        {
+          "access": "writeonly",
+          "available": true,
+          "contentType": "boolean",
+          "name": "Cooking.Hob.Command.CarbonFilterReset",
+          "protocolType": "Boolean",
+          "refCID": 1,
+          "refDID": 0,
+          "uid": 4867
+        }
+      ],
+      "event": [
+        {
+          "contentType": "enumeration",
+          "enumeration": {
+            "0": "Off",
+            "1": "Present",
+            "2": "Confirmed"
+          },
+          "handling": "acknowledge",
+          "level": "warning",
+          "name": "Cooking.Hob.Event.CarbonFilterMaxSaturationReached",
+          "protocolType": "Integer",
+          "refCID": 3,
+          "refDID": 128,
+          "uid": 4616
+        },
+        {
+          "contentType": "enumeration",
+          "enumeration": {
+            "0": "Off",
+            "1": "Present",
+            "2": "Confirmed"
+          },
+          "handling": "acknowledge",
+          "level": "warning",
+          "name": "Cooking.Hob.Event.CarbonFilterMaxSaturationNearlyReached",
+          "protocolType": "Integer",
+          "refCID": 3,
+          "refDID": 128,
+          "uid": 4617
+        }
+      ],
+      "setting": [
+        {
+          "access": "readwrite",
+          "available": true,
+          "contentType": "enumeration",
+          "enumeration": {
+            "0": "Off",
+            "1": "AutomaticMode",
+            "2": "ManualMode"
+          },
+          "name": "Cooking.Hob.Setting.VentilationAfterRun",
+          "protocolType": "Integer",
+          "refCID": 3,
+          "refDID": 128,
+          "uid": 4408
+        },
+        {
+          "access": "readwrite",
+          "available": true,
+          "contentType": "enumeration",
+          "enumeration": {
+            "0": "Off",
+            "10": "AutomaticMode",
+            "11": "ManualMode"
+          },
+          "name": "Cooking.Hob.Setting.VentilationAutomaticStart",
+          "protocolType": "Integer",
+          "refCID": 3,
+          "refDID": 128,
+          "uid": 4407
+        },
+        {
+          "access": "readwrite",
+          "available": true,
+          "contentType": "enumeration",
+          "enumeration": {
+            "0": "Recirculation",
+            "1": "Extraction"
+          },
+          "name": "Cooking.Hob.Setting.AirCirculationMode",
+          "protocolType": "Integer",
+          "refCID": 3,
+          "refDID": 128,
+          "uid": 4405
+        },
+        {
+          "access": "readwrite",
+          "available": true,
+          "contentType": "enumeration",
+          "enumeration": {
+            "0": "Low",
+            "1": "Medium",
+            "2": "High"
+          },
+          "name": "Cooking.Hob.Setting.AirQualitySensorSensitivity",
+          "protocolType": "Integer",
+          "refCID": 3,
+          "refDID": 128,
+          "uid": 4406
+        }
+      ],
+      "status": [
+        {
+          "access": "read",
+          "available": true,
+          "contentType": "percent",
+          "name": "Cooking.Hob.Status.CarbonFilterSaturation",
+          "protocolType": "Float",
+          "refCID": 17,
+          "refDID": 160,
+          "uid": 4096
+        }
+      ],
+      "info": {
+        "type": "Hob"
+      }
+    }
+  }
+}

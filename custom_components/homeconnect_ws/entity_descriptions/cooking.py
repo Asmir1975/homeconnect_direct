@@ -1214,6 +1214,30 @@ COOKING_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             entity_category=EntityCategory.CONFIG,
         ),
         HCSelectEntityDescription(
+            key="select_hob_air_circulation_mode",
+            entity="Cooking.Hob.Setting.AirCirculationMode",
+            has_state_translation=True,
+            entity_category=EntityCategory.CONFIG,
+        ),
+        HCSelectEntityDescription(
+            key="select_hob_air_quality_sensor_sensitivity",
+            entity="Cooking.Hob.Setting.AirQualitySensorSensitivity",
+            has_state_translation=True,
+            entity_category=EntityCategory.CONFIG,
+        ),
+        HCSelectEntityDescription(
+            key="select_hob_ventilation_automatic_start",
+            entity="Cooking.Hob.Setting.VentilationAutomaticStart",
+            has_state_translation=True,
+            entity_category=EntityCategory.CONFIG,
+        ),
+        HCSelectEntityDescription(
+            key="select_hob_ventilation_after_run",
+            entity="Cooking.Hob.Setting.VentilationAfterRun",
+            has_state_translation=True,
+            entity_category=EntityCategory.CONFIG,
+        ),
+        HCSelectEntityDescription(
             key="select_hob_automatic_key_lock",
             entity="Cooking.Hob.Setting.AutomaticKeyLock",
             has_state_translation=True,

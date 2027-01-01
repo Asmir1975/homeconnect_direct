@@ -2346,3 +2346,27 @@ async def test_pause_resume_buttons_enabled_by_default_on_dishwasher(
 
     assert buttons["button_pause_program"].entity_registry_enabled_default
     assert buttons["button_resume_program"].entity_registry_enabled_default
+
+
+async def test_hob_extraction_entities_of_ex807lx67e(
+    mock_homeconnect_appliance: MockApplianceType,
+) -> None:
+    """Test the carbon filter and ventilation entities with entries of an EX807LX67E profile."""
+    description = json.loads((Path(__file__).parent / "fixtures/ex807lx67e_hob.json").read_text())
+    appliance = await mock_homeconnect_appliance(
+        description=description["entry_data"]["description"]
+    )
+
+    available = entity_descriptions.get_available_entities(appliance)
+
+    keys = {item.key for items in available.values() for item in items}
+    assert {
+        "sensor_carbon_filter_saturation",
+        "button_hood_carbon_filter_reset",
+        "select_hob_air_circulation_mode",
+        "select_hob_air_quality_sensor_sensitivity",
+        "select_hob_ventilation_automatic_start",
+        "select_hob_ventilation_after_run",
+    } <= keys
+    options = {option for item in available["event_sensor"] for option in item.options or []}
+    assert {"carbon_filter_saturated", "carbon_filter_nearly_saturated"} <= options
