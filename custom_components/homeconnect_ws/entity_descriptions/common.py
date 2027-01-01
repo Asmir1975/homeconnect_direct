@@ -174,7 +174,8 @@ def generate_child_lock(appliance: HomeAppliance) -> HCSwitchEntityDescription |
 
 # Devices where the button is offered. It sends the uid of the event that is
 # currently Present and is only available while one is. Seen on an Oven (HB774G1B1),
-# a CoffeeMaker (EQ.700, TP601E01) and a Dishwasher (SX63HX52BE). Off by default.
+# a CoffeeMaker (EQ.700, TP601E01) and a Dishwasher (SX63HX52BE). On by default, it
+# answers the messages of the message sensor.
 # Not on a Hob: its alarm clock message clears itself after about 10 s.
 _ACKNOWLEDGE_EVENT_TYPES = frozenset(
     {"Oven", "CoffeeMaker", "Dishwasher", "Hood", "Washer", "Dryer", "WasherDryer"}
@@ -192,7 +193,6 @@ def generate_acknowledge_event_button(appliance: HomeAppliance) -> HCButtonEntit
         key="button_acknowledge_event",
         entity="BSH.Common.Command.AcknowledgeEvent",
         press_value=None,
-        entity_registry_enabled_default=False,
     )
 
 
@@ -655,7 +655,6 @@ COMMON_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             key="binary_sensor_aqua_stop",
             device_class=BinarySensorDeviceClass.PROBLEM,
             entity="BSH.Common.Event.AquaStopOccured",
-            entity_registry_enabled_default=False,
             value_on={"Present"},
             value_off={"Off", "Confirmed"},
             entity_category=EntityCategory.DIAGNOSTIC,
@@ -778,6 +777,7 @@ COMMON_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
         HCSensorEntityDescription(
             key="sensor_count_completed",
             entity="BSH.Common.Status.Program.All.Count.Completed",
+            entity_registry_enabled_default=False,
             entity_category=EntityCategory.DIAGNOSTIC,
             state_class=SensorStateClass.TOTAL_INCREASING,
         ),

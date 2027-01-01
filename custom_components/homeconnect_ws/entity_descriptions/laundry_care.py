@@ -276,12 +276,14 @@ LAUNDRY_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
         HCSelectEntityDescription(
             key="select_door_light_ring_mode",
             entity="LaundryCare.Common.Setting.DoorLightRing.ActiveMode",
+            entity_registry_enabled_default=False,
             entity_category=EntityCategory.CONFIG,
             has_state_translation=True,
         ),
         HCSelectEntityDescription(
             key="select_door_light_ring_brightness",
             entity="LaundryCare.Common.Setting.DoorLightRing.BrightnessLevel",
+            entity_registry_enabled_default=False,
             entity_category=EntityCategory.CONFIG,
             has_state_translation=True,
         ),
@@ -415,6 +417,7 @@ LAUNDRY_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
         HCSelectEntityDescription(
             key="select_laundry_option_water_and_rinse_plus",
             entity="LaundryCare.Washer.Option.WaterAndRinsePlus",
+            entity_registry_enabled_default=False,
             has_state_translation=True,
         ),
     ],
@@ -429,6 +432,7 @@ LAUNDRY_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
         HCNumberEntityDescription(
             key="number_door_light_ring_brightness",
             entity="LaundryCare.Common.Setting.DoorLightRing.Brightness",
+            entity_registry_enabled_default=False,
             native_unit_of_measurement=PERCENTAGE,
             entity_category=EntityCategory.CONFIG,
             mode=NumberMode.AUTO,
@@ -465,12 +469,14 @@ LAUNDRY_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
         HCSwitchEntityDescription(
             key="switch_laundry_sound_mute",
             entity="LaundryCare.Common.Setting.Sound.Mute",
+            entity_registry_enabled_default=False,
             device_class=SwitchDeviceClass.SWITCH,
             entity_category=EntityCategory.CONFIG,
         ),
         HCSwitchEntityDescription(
             key="switch_laundry_time_light",
             entity="LaundryCare.Common.Setting.TimeLight.Active",
+            entity_registry_enabled_default=False,
             device_class=SwitchDeviceClass.SWITCH,
             entity_category=EntityCategory.CONFIG,
         ),
@@ -585,16 +591,19 @@ LAUNDRY_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
         HCSwitchEntityDescription(
             key="switch_laundry_rinse_plus1",
             entity="LaundryCare.Washer.Option.RinsePlus1",
+            entity_registry_enabled_default=False,
             device_class=SwitchDeviceClass.SWITCH,
         ),
         HCSwitchEntityDescription(
             key="switch_laundry_rinse_plus3",
             entity="LaundryCare.Washer.Option.RinsePlus3",
+            entity_registry_enabled_default=False,
             device_class=SwitchDeviceClass.SWITCH,
         ),
         HCSwitchEntityDescription(
             key="switch_laundry_water_and_rinse_plus1",
             entity="LaundryCare.Washer.Option.WaterAndRinsePlus1",
+            entity_registry_enabled_default=False,
             device_class=SwitchDeviceClass.SWITCH,
         ),
         HCSwitchEntityDescription(
@@ -605,11 +614,13 @@ LAUNDRY_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
         HCSwitchEntityDescription(
             key="switch_laundry_disinfectant",
             entity="LaundryCare.Washer.Option.Disinfectant",
+            entity_registry_enabled_default=False,
             device_class=SwitchDeviceClass.SWITCH,
         ),
         HCSwitchEntityDescription(
             key="switch_laundry_hygienic_steam",
             entity="LaundryCare.Washer.Option.HygienicSteam",
+            entity_registry_enabled_default=False,
             device_class=SwitchDeviceClass.SWITCH,
         ),
     ],

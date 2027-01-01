@@ -2103,7 +2103,7 @@ async def test_acknowledge_event_button_oven(
     button = next(item for item in entities["button"] if item.key == "button_acknowledge_event")
     assert button.entity == "BSH.Common.Command.AcknowledgeEvent"
     assert button.press_value is None
-    assert not button.entity_registry_enabled_default
+    assert button.entity_registry_enabled_default
 
 
 async def test_acknowledge_event_button_coffeemaker(
@@ -2127,7 +2127,7 @@ async def test_acknowledge_event_button_coffeemaker(
     button = next(item for item in entities["button"] if item.key == "button_acknowledge_event")
     assert button.entity == "BSH.Common.Command.AcknowledgeEvent"
     assert button.press_value is None
-    assert not button.entity_registry_enabled_default
+    assert button.entity_registry_enabled_default
 
 
 @pytest.mark.parametrize(
@@ -2163,7 +2163,7 @@ async def test_acknowledge_event_button_by_type(
     buttons = [item for item in entities["button"] if item.key == "button_acknowledge_event"]
     assert bool(buttons) is created
     if created:
-        assert not buttons[0].entity_registry_enabled_default
+        assert buttons[0].entity_registry_enabled_default
 
 
 async def test_alarm_clock_numbers_convert_into_every_duration_unit(

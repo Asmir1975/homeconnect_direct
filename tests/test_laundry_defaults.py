@@ -11,20 +11,37 @@ from custom_components.homeconnect_ws.entity_descriptions.laundry_care import (
 )
 
 OFF_BY_DEFAULT = {
-    "sensor": {"sensor_laundry_spin_speed"},
+    "sensor": {
+        "sensor_laundry_spin_speed",
+    },
     "select": {
         "select_auto_power_off",
+        "select_door_light_ring_brightness",
+        "select_door_light_ring_mode",
         "select_laundry_brightness",
+        "select_laundry_option_water_and_rinse_plus",
         "select_laundry_power_rating",
         "select_laundry_sound_volume",
     },
-    "switch": {"switch_laundry_end_signal"},
+    "switch": {
+        "switch_laundry_disinfectant",
+        "switch_laundry_end_signal",
+        "switch_laundry_hygienic_steam",
+        "switch_laundry_rinse_plus1",
+        "switch_laundry_rinse_plus3",
+        "switch_laundry_sound_mute",
+        "switch_laundry_time_light",
+        "switch_laundry_water_and_rinse_plus1",
+    },
+    "number": {
+        "number_door_light_ring_brightness",
+    },
 }
 
 
 @pytest.mark.parametrize("platform", OFF_BY_DEFAULT)
 def test_laundry_entities_off_by_default(platform: str) -> None:
-    """Test only the settings no washer or dryer offered and the spin speed copy are off."""
+    """Test which laundry entities start disabled."""
     off = {
         item.key
         for item in LAUNDRY_ENTITY_DESCRIPTIONS[platform]
