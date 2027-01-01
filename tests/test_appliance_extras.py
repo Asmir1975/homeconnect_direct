@@ -43,8 +43,6 @@ NEW_ENTITIES = [
     (WASHER, "sensor", "sensor_washer_laundry_load", (True, 1101)),
     (WASHER, "sensor", "sensor_washer_textile_type", (True, "mixed")),
     (DRYER, "binary_sensor", "binary_sensor_dryer_cooldown_running", (True, False)),
-    (DRYER, "binary_sensor", "binary_sensor_dryer_clean_self_cleaning_module", (True, False)),
-    (DRYER, "binary_sensor", "binary_sensor_dryer_evaporator_frozen", (True, None)),
     (DISHWASHER, "switch", "switch_dishwasher_eco_prognosis", (True, True)),
     (DISHWASHER, "switch", "switch_dishwasher_error_light", (True, True)),
     (DISHWASHER, "switch", "switch_dishwasher_time_light", (True, True)),

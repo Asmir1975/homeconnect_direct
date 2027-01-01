@@ -374,12 +374,6 @@
       "binary_sensor_favorite_002": {
         "name": "Favoritentaste lang gedrückt"
       },
-      "binary_sensor_release_rinse_hold_pending": {
-        "name": "Spülstopp freigeben ausstehend"
-      },
-      "binary_sensor_idos_open_tray": {
-        "name": "i-DOS Schublade offen"
-      },
       "binary_sensor_party_mode_empty_ice_hopper": {
         "name": "Partymodus Eisbehälter leer"
       },
@@ -478,32 +472,12 @@
           "off": "Voll"
         }
       },
-      "binary_sensor_condensate_container_full": {
-        "name": "Kondensatbehälter Füllstand",
-        "state": {
-          "on": "Voll",
-          "off": "OK"
-        }
-      },
-      "binary_sensor_lint_filter_full": {
-        "name": "Flusenfilter",
-        "state": {
-          "on": "Filter reinigen",
-          "off": "OK"
-        }
-      },
-      "binary_sensor_maintenance_reminder": {
-        "name": "Maschinenwartungsprogramm empfohlen"
-      },
       "binary_sensor_program_aborted": {
         "name": "Programm abgebrochen",
         "state": {
           "on": "Fehler erkannt",
           "off": "Kein Fehler"
         }
-      },
-      "binary_sensor_foam_detection": {
-        "name": "Schaumerkennung"
       },
       "binary_sensor_freezer_door_state": {
         "name": "Gefrierschranktür",
@@ -544,26 +518,8 @@
           "off": "OK"
         }
       },
-      "binary_sensor_supply_voltage_too_low": {
-        "name": "Versorgungsspannung niedrig"
-      },
-      "binary_sensor_water_level_too_high": {
-        "name": "Wasserstand zu hoch"
-      },
-      "binary_sensor_door_not_lockable": {
-        "name": "Tür nicht verriegelbar"
-      },
-      "binary_sensor_door_not_unlockable": {
-        "name": "Tür nicht entriegelbar"
-      },
       "binary_sensor_door_open": {
         "name": "Tür offen (Alarm)"
-      },
-      "binary_sensor_fatal_error_occurred": {
-        "name": "Schwerwiegender Fehler"
-      },
-      "binary_sensor_drum_clean_reminder": {
-        "name": "Trommelreinigung empfohlen"
       },
       "binary_sensor_idos2_fill_level_poor": {
         "name": "i-DOS 2 niedrig"
@@ -577,15 +533,6 @@
           "off": "Geschlossen",
           "on": "Geöffnet"
         }
-      },
-      "binary_sensor_idos_unit_defect": {
-        "name": "i-DOS Defekt"
-      },
-      "binary_sensor_pump_error": {
-        "name": "Pumpenfehler"
-      },
-      "binary_sensor_spin_abort": {
-        "name": "Schleudern abgebrochen"
       },
       "binary_sensor_door_alarm_chiller_common": {
         "name": "Türalarm Frischezone"
@@ -610,12 +557,6 @@
       },
       "binary_sensor_dryer_cooldown_running": {
         "name": "Abkühlphase"
-      },
-      "binary_sensor_dryer_clean_self_cleaning_module": {
-        "name": "Selbstreinigungsmodul reinigen"
-      },
-      "binary_sensor_dryer_evaporator_frozen": {
-        "name": "Verdampfer vereist"
       }
     },
     "sensor": {
@@ -2051,7 +1992,24 @@
           "software_update_available": "Software-Update verfügbar",
           "software_download_available": "Software-Download verfügbar",
           "software_update_successful": "Software-Update erfolgreich",
-          "none": "Keine Meldung"
+          "none": "Keine Meldung",
+          "condensate_container_full": "Kondensatbehälter Füllstand",
+          "lint_filter_full": "Flusenfilter",
+          "maintenance_reminder": "Maschinenwartungsprogramm empfohlen",
+          "foam_detection": "Schaumerkennung",
+          "supply_voltage_too_low": "Versorgungsspannung niedrig",
+          "water_level_too_high": "Wasserstand zu hoch",
+          "door_not_lockable": "Tür nicht verriegelbar",
+          "door_not_unlockable": "Tür nicht entriegelbar",
+          "fatal_error_occurred": "Schwerwiegender Fehler",
+          "drum_clean_reminder": "Trommelpflege empfohlen",
+          "idos_unit_defect": "i-DOS Defekt",
+          "pump_error": "Pumpenfehler",
+          "spin_abort": "Schleudern abgebrochen",
+          "release_rinse_hold_pending": "Spülstopp freigeben ausstehend",
+          "idos_open_tray": "i-DOS Schublade offen",
+          "dryer_clean_self_cleaning_module": "Selbstreinigungsmodul reinigen",
+          "dryer_evaporator_frozen": "Verdampfer vereist"
         }
       },
       "sensor_dishwasher_message": {

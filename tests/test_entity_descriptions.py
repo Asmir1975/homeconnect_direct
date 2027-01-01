@@ -1714,7 +1714,7 @@ async def test_dishwasher_message_shows_most_urgent_event(
 async def test_low_water_pressure_binary_sensor_only_outside_dishwashers(
     mock_homeconnect_appliance: MockApplianceType,
 ) -> None:
-    """Test the dishwasher message sensor replaces the low water pressure binary sensor."""
+    """Test the message sensors replace the low water pressure binary sensor."""
     profile = DeviceDescription(
         event=[
             EntityDescription(
@@ -1724,7 +1724,11 @@ async def test_low_water_pressure_binary_sensor_only_outside_dishwashers(
             )
         ],
     )
-    for appliance_type, expected in (("Dishwasher", False), ("Washer", True)):
+    for appliance_type, expected in (
+        ("Dishwasher", False),
+        ("Washer", False),
+        ("CoffeeMaker", True),
+    ):
         appliance = await mock_homeconnect_appliance(description=profile)
         appliance.info = {"deviceID": "test_device_id", "type": appliance_type}
         available = entity_descriptions.get_available_entities(appliance)

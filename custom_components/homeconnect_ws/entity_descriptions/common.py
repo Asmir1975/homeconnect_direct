@@ -324,12 +324,17 @@ def generate_door_state(appliance: HomeAppliance) -> HCSensorEntityDescription |
     return None
 
 
+_LAUNDRY_TYPES = frozenset({"Washer", "Dryer", "WasherDryer"})
+# Their message sensor carries these events.
+_MESSAGE_ONLY_TYPES = _LAUNDRY_TYPES | {"Dishwasher"}
+
+
 def generate_program_aborted_binary_sensor(
     appliance: HomeAppliance,
 ) -> HCBinarySensorEntityDescription | None:
-    """Get the ProgramAborted binary sensor, unless the dishwasher message sensor covers it."""
+    """Get the ProgramAborted binary sensor, unless a message sensor covers it."""
     if (
-        appliance.info.get("type") == "Dishwasher"
+        appliance.info.get("type") in _MESSAGE_ONLY_TYPES
         or "BSH.Common.Event.ProgramAborted" not in appliance.entities
     ):
         return None
@@ -347,9 +352,9 @@ def generate_program_aborted_binary_sensor(
 def generate_low_water_pressure_binary_sensor(
     appliance: HomeAppliance,
 ) -> HCBinarySensorEntityDescription | None:
-    """Get the LowWaterPressure binary sensor, unless the dishwasher message sensor covers it."""
+    """Get the LowWaterPressure binary sensor, unless a message sensor covers it."""
     if (
-        appliance.info.get("type") == "Dishwasher"
+        appliance.info.get("type") in _MESSAGE_ONLY_TYPES
         or "BSH.Common.Event.LowWaterPressure" not in appliance.entities
     ):
         return None

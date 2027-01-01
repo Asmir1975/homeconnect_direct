@@ -374,12 +374,6 @@
       "binary_sensor_favorite_002": {
         "name": "Favorite long press"
       },
-      "binary_sensor_release_rinse_hold_pending": {
-        "name": "Release rinse hold pending"
-      },
-      "binary_sensor_idos_open_tray": {
-        "name": "i-DOS tray open"
-      },
       "binary_sensor_party_mode_empty_ice_hopper": {
         "name": "Party mode ice hopper empty"
       },
@@ -478,23 +472,6 @@
           "off": "Filled"
         }
       },
-      "binary_sensor_condensate_container_full": {
-        "name": "Condensate Container",
-        "state": {
-          "on": "Full",
-          "off": "OK"
-        }
-      },
-      "binary_sensor_lint_filter_full": {
-        "name": "Lint Filter",
-        "state": {
-          "on": "Full",
-          "off": "OK"
-        }
-      },
-      "binary_sensor_maintenance_reminder": {
-        "name": "Care Cycle Recommended"
-      },
       "binary_sensor_machinecareandfilterreminder": {
         "name": "Machine Care & Filter Cleaning",
         "state": {
@@ -515,29 +492,8 @@
           "off": "No error"
         }
       },
-      "binary_sensor_foam_detection": {
-        "name": "Foam Detection"
-      },
-      "binary_sensor_supply_voltage_too_low": {
-        "name": "Supply Voltage Low"
-      },
-      "binary_sensor_water_level_too_high": {
-        "name": "Water Level High"
-      },
-      "binary_sensor_door_not_lockable": {
-        "name": "Door Not Lockable"
-      },
-      "binary_sensor_door_not_unlockable": {
-        "name": "Door Not Unlockable"
-      },
       "binary_sensor_door_open": {
         "name": "Door Open Alarm"
-      },
-      "binary_sensor_fatal_error_occurred": {
-        "name": "Fatal Error"
-      },
-      "binary_sensor_drum_clean_reminder": {
-        "name": "Drum Clean Reminder"
       },
       "binary_sensor_idos2_fill_level_poor": {
         "name": "i-DOS 2 Low"
@@ -558,15 +514,6 @@
           "off": "Closed",
           "on": "Open"
         }
-      },
-      "binary_sensor_idos_unit_defect": {
-        "name": "i-DOS Defect"
-      },
-      "binary_sensor_pump_error": {
-        "name": "Pump Error"
-      },
-      "binary_sensor_spin_abort": {
-        "name": "Spin Aborted"
       },
       "binary_sensor_fridge_door_state": {
         "name": "Fridge Door",
@@ -610,12 +557,6 @@
       },
       "binary_sensor_dryer_cooldown_running": {
         "name": "Cool-down phase"
-      },
-      "binary_sensor_dryer_clean_self_cleaning_module": {
-        "name": "Clean self-cleaning module"
-      },
-      "binary_sensor_dryer_evaporator_frozen": {
-        "name": "Evaporator frozen"
       }
     },
     "sensor": {
@@ -2051,7 +1992,24 @@
           "software_update_available": "Software update available",
           "software_download_available": "Software download available",
           "software_update_successful": "Software update successful",
-          "none": "No message"
+          "none": "No message",
+          "condensate_container_full": "Condensate Container",
+          "lint_filter_full": "Lint Filter",
+          "maintenance_reminder": "Care Cycle Recommended",
+          "foam_detection": "Foam Detection",
+          "supply_voltage_too_low": "Supply Voltage Low",
+          "water_level_too_high": "Water Level High",
+          "door_not_lockable": "Door Not Lockable",
+          "door_not_unlockable": "Door Not Unlockable",
+          "fatal_error_occurred": "Fatal Error",
+          "drum_clean_reminder": "Drum Clean Reminder",
+          "idos_unit_defect": "i-DOS Defect",
+          "pump_error": "Pump Error",
+          "spin_abort": "Spin Aborted",
+          "release_rinse_hold_pending": "Release rinse hold pending",
+          "idos_open_tray": "i-DOS tray open",
+          "dryer_clean_self_cleaning_module": "Clean self-cleaning module",
+          "dryer_evaporator_frozen": "Evaporator frozen"
         }
       },
       "sensor_dishwasher_message": {
