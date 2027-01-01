@@ -192,7 +192,6 @@ def generate_acknowledge_event_button(appliance: HomeAppliance) -> HCButtonEntit
         key="button_acknowledge_event",
         entity="BSH.Common.Command.AcknowledgeEvent",
         press_value=None,
-        entity_registry_enabled_default=False,
     )
 
 
