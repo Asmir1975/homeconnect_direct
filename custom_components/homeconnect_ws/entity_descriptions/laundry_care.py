@@ -28,6 +28,8 @@ from .descriptions_definitions import (
 )
 
 if TYPE_CHECKING:
+    from collections.abc import Callable
+
     from homeconnect_websocket import HomeAppliance
     from homeconnect_websocket.entities import Entity as HcEntity
 
@@ -47,6 +49,25 @@ def _laundry_load(entity: HcEntity) -> int | None:
 def _liters(entity: HcEntity) -> float:
     """Convert the Appliance's milliliters, the water device class takes no mL."""
     return entity.value / 1000
+
+
+def _from_last_run(name: str, scale: int = 1) -> Callable[[HcEntity], float | None]:
+    """
+    Read a value of the last program from the Program Session Summary.
+
+    Seen on WG66B2AK1: the Program.Last statuses stay empty, only the summary
+    lists the values.
+    """
+
+    def read(summary: HcEntity) -> float | None:
+        uid = summary._appliance.entities[name].uid  # noqa: SLF001
+        for run in reversed(summary.value.get("sequence", [])):
+            for detail in run.get("details", []):
+                if detail.get("uid") == uid:
+                    return detail["value"] / scale
+        return None
+
+    return read
 
 
 def generate_washer_speed_perfect(appliance: HomeAppliance) -> HCSwitchEntityDescription | None:
@@ -192,6 +213,25 @@ LAUNDRY_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             native_unit_of_measurement=UnitOfVolume.LITERS,
             value_fn=_liters,
             state_class=SensorStateClass.TOTAL_INCREASING,
+            create_when_reported=True,
+        ),
+        HCSensorEntityDescription(
+            key="sensor_energy_last_run",
+            entity="BSH.Common.Status.ProgramSessionSummary.Latest",
+            entities=["BSH.Common.Status.Program.Last.Energy.Consumed"],
+            device_class=SensorDeviceClass.ENERGY,
+            native_unit_of_measurement=UnitOfEnergy.WATT_HOUR,
+            suggested_unit_of_measurement=UnitOfEnergy.KILO_WATT_HOUR,
+            value_fn=_from_last_run("BSH.Common.Status.Program.Last.Energy.Consumed"),
+            create_when_reported=True,
+        ),
+        HCSensorEntityDescription(
+            key="sensor_water_last_run",
+            entity="BSH.Common.Status.ProgramSessionSummary.Latest",
+            entities=["BSH.Common.Status.Program.Last.Water.Consumed"],
+            device_class=SensorDeviceClass.WATER,
+            native_unit_of_measurement=UnitOfVolume.LITERS,
+            value_fn=_from_last_run("BSH.Common.Status.Program.Last.Water.Consumed", 1000),
             create_when_reported=True,
         ),
         HCSensorEntityDescription(

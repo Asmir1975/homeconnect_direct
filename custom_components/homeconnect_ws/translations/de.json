@@ -2937,6 +2937,12 @@
       "sensor_water_consumed": {
         "name": "Wasserverbrauch gesamt"
       },
+      "sensor_energy_last_run": {
+        "name": "Energieverbrauch letzter Durchgang"
+      },
+      "sensor_water_last_run": {
+        "name": "Wasserverbrauch letzter Durchgang"
+      },
       "sensor_laundry_detergent_consumed": {
         "name": "i-DOS Waschmittel dosiert"
       },

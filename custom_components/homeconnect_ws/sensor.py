@@ -103,6 +103,7 @@ def _add_with_first_value(
             not added
             and source.value is not None
             and entity_is_available(source, description.available_access)
+            and (description.value_fn is None or description.value_fn(source) is not None)
         ):
             added = True
             async_add_entities([HCSensor(description, runtime_data)])
