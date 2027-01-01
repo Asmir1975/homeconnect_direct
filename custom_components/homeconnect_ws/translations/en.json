@@ -493,13 +493,25 @@
         }
       },
       "binary_sensor_door_open": {
-        "name": "Door Open Alarm"
+        "name": "Door Open Alarm",
+        "state": {
+          "off": "No",
+          "on": "Yes"
+        }
       },
       "binary_sensor_idos2_fill_level_poor": {
-        "name": "i-DOS 2 Low"
+        "name": "i-DOS 2 Low",
+        "state": {
+          "off": "Sufficient",
+          "on": "Refill"
+        }
       },
       "binary_sensor_idos1_fill_level_poor": {
-        "name": "i-DOS 1 Low"
+        "name": "i-DOS 1 Low",
+        "state": {
+          "off": "Sufficient",
+          "on": "Refill"
+        }
       },
       "binary_sensor_chiller_common_door_state": {
         "name": "Chiller Door",
@@ -523,13 +535,25 @@
         }
       },
       "binary_sensor_door_alarm_chiller_common": {
-        "name": "Door alarm Chiller"
+        "name": "Door alarm Chiller",
+        "state": {
+          "off": "No",
+          "on": "Yes"
+        }
       },
       "binary_sensor_door_alarm_freezer": {
-        "name": "Door alarm Freezer"
+        "name": "Door alarm Freezer",
+        "state": {
+          "off": "No",
+          "on": "Yes"
+        }
       },
       "binary_sensor_door_alarm_fridge": {
-        "name": "Door alarm Fridge"
+        "name": "Door alarm Fridge",
+        "state": {
+          "off": "No",
+          "on": "Yes"
+        }
       },
       "binary_sensor_temperature_alarm_freezer": {
         "name": "Temperature alarm Freezer"
@@ -2094,7 +2118,7 @@
         "name": "Finish in"
       },
       "sensor_count_started": {
-        "name": "Start count"
+        "name": "Total cycles"
       },
       "sensor_end_trigger": {
         "name": "Program End Condition",
@@ -2241,7 +2265,7 @@
         "name": "Total runtime"
       },
       "sensor_count_completed": {
-        "name": "Completed count"
+        "name": "Completed cycles"
       },
       "sensor_flex_start": {
         "name": "Flex start",
@@ -2633,7 +2657,7 @@
           "software_update_successful": "Software update successful",
           "program_finished": "Program finished",
           "drip_tray_full": "Drip tray full",
-          "drip_tray_not_inserted": "Drip tray not inserted",
+          "drip_tray_not_inserted": "Insert drip tray",
           "brewing_unit_is_missing": "Brewing unit is missing",
           "clean_brewing_unit": "Clean brewing unit",
           "bu_cover_is_missing": "Bu cover is missing",

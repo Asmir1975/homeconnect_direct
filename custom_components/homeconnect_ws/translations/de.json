@@ -494,10 +494,18 @@
         }
       },
       "binary_sensor_door_alarm_freezer": {
-        "name": "Türalarm Gefrierschrank"
+        "name": "Türalarm Gefrierschrank",
+        "state": {
+          "off": "Nein",
+          "on": "Ja"
+        }
       },
       "binary_sensor_door_alarm_fridge": {
-        "name": "Türalarm Kühlschrank"
+        "name": "Türalarm Kühlschrank",
+        "state": {
+          "off": "Nein",
+          "on": "Ja"
+        }
       },
       "binary_sensor_temperature_alarm_freezer": {
         "name": "Temperaturalarm Gefrierschrank"
@@ -519,13 +527,25 @@
         }
       },
       "binary_sensor_door_open": {
-        "name": "Tür offen (Alarm)"
+        "name": "Tür offen (Alarm)",
+        "state": {
+          "off": "Nein",
+          "on": "Ja"
+        }
       },
       "binary_sensor_idos2_fill_level_poor": {
-        "name": "i-DOS 2 niedrig"
+        "name": "i-DOS 2 niedrig",
+        "state": {
+          "off": "Ausreichend",
+          "on": "Nachfüllen"
+        }
       },
       "binary_sensor_idos1_fill_level_poor": {
-        "name": "i-DOS 1 niedrig"
+        "name": "i-DOS 1 niedrig",
+        "state": {
+          "off": "Ausreichend",
+          "on": "Nachfüllen"
+        }
       },
       "binary_sensor_chiller_common_door_state": {
         "name": "Frischezone-Tür",
@@ -535,7 +555,11 @@
         }
       },
       "binary_sensor_door_alarm_chiller_common": {
-        "name": "Türalarm Frischezone"
+        "name": "Türalarm Frischezone",
+        "state": {
+          "off": "Nein",
+          "on": "Ja"
+        }
       },
       "binary_sensor_refrigerator_defrost": {
         "name": "Abtauen"
@@ -2091,7 +2115,7 @@
         "name": "Starten in"
       },
       "sensor_count_started": {
-        "name": "Startanzahl"
+        "name": "Gesamtzyklen"
       },
       "sensor_end_trigger": {
         "name": "Programmende-Bedingung",
@@ -2238,7 +2262,7 @@
         "name": "Gesamtlaufzeit"
       },
       "sensor_count_completed": {
-        "name": "Beendet-Zähler"
+        "name": "Abgeschlossene Zyklen"
       },
       "sensor_flex_start": {
         "name": "Flex Start",
@@ -2633,7 +2657,7 @@
           "software_update_successful": "Software-Update erfolgreich",
           "program_finished": "Programm beendet",
           "drip_tray_full": "Tropfschale voll",
-          "drip_tray_not_inserted": "Tropfschale nicht eingesetzt",
+          "drip_tray_not_inserted": "Tropfschale einsetzen",
           "brewing_unit_is_missing": "Brüheinheit fehlt",
           "clean_brewing_unit": "Brüheinheit reinigen",
           "bu_cover_is_missing": "Abdeckung der Brüheinheit fehlt",
