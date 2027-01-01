@@ -63,6 +63,8 @@ _HOOD_VENTING_LEVEL = "Cooking.Common.Option.Hood.VentingLevel"
 _HOOD_INTENSIVE_LEVEL = "Cooking.Common.Option.Hood.IntensiveLevel"
 # The stage a hood picks itself when switched on (observed on a Siemens LC91KLT60).
 _HOOD_DEFAULT_VENTING_LEVEL = 2
+# Rinse hold, auto and max sit at the top of the raw range.
+_FIRST_MODE_VALUE = 253
 
 
 def hood_venting_start_options(appliance: HomeAppliance, program: Program) -> dict[int, int] | None:
@@ -95,6 +97,18 @@ def hood_venting_start_options(appliance: HomeAppliance, program: Program) -> di
     if intensive is not None:
         options[intensive.uid] = 0
     return options
+
+
+def _option_order(item: tuple[int, str]) -> tuple[int, int]:
+    """
+    Order a device enum: plain values, then the "Ul" levels, then the modes from 253 on.
+
+    The profile keeps the raw values as text, which would list 400 rpm after 1600 rpm.
+    """
+    key, value = item
+    if str(value).startswith("Ul"):
+        return (1, key)
+    return (2 if key >= _FIRST_MODE_VALUE else 0, key)
 
 
 async def async_setup_entry(
@@ -141,7 +155,7 @@ class HCSelect(HCEntity, SelectEntity):
             # the writable range); exclude them here and from the reverse lookup below.
             writable_items = [
                 (key, value)
-                for key, value in self._entity.enum.items()
+                for key, value in sorted(self._entity.enum.items(), key=_option_order)
                 if (entity_min is None or key >= entity_min)
                 and (entity_max is None or key <= entity_max)
             ]
