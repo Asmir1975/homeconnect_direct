@@ -2027,6 +2027,8 @@
           "appliance_module_error": "Appliance module error",
           "confirm_action_at_appliance": "Confirm action at the appliance",
           "preheat_finished": "Preheating finished",
+          "carbon_filter_saturated": "Carbon filter saturated",
+          "carbon_filter_nearly_saturated": "Carbon filter nearly saturated",
           "software_update_available": "Software update available",
           "software_download_available": "Software download available",
           "software_update_successful": "Software update successful",
@@ -3048,6 +3050,37 @@
           "level17": "Level 9",
           "boostlevel1": "Boost 1",
           "boostlevel2": "Boost 2"
+        }
+      },
+      "select_hob_air_circulation_mode": {
+        "name": "Air circulation",
+        "state": {
+          "recirculation": "Recirculation",
+          "extraction": "Extraction"
+        }
+      },
+      "select_hob_air_quality_sensor_sensitivity": {
+        "name": "Air quality sensor sensitivity",
+        "state": {
+          "low": "Low",
+          "medium": "Medium",
+          "high": "High"
+        }
+      },
+      "select_hob_ventilation_automatic_start": {
+        "name": "Ventilation automatic start",
+        "state": {
+          "off": "Off",
+          "automaticmode": "Automatic mode",
+          "manualmode": "Manual mode"
+        }
+      },
+      "select_hob_ventilation_after_run": {
+        "name": "Ventilation run-on",
+        "state": {
+          "off": "Off",
+          "automaticmode": "Automatic mode",
+          "manualmode": "Manual mode"
         }
       },
       "select_drying_assistant_all_programs": {

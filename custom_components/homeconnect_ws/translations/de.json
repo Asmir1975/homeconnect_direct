@@ -2027,6 +2027,8 @@
           "appliance_module_error": "Fehler Gerätemodul",
           "confirm_action_at_appliance": "Aktion am Gerät bestätigen",
           "preheat_finished": "Vorheizen beendet",
+          "carbon_filter_saturated": "Aktivkohlefilter-Sättigung erreicht",
+          "carbon_filter_nearly_saturated": "Aktivkohlefilter-Sättigung fast erreicht",
           "software_update_available": "Software-Update verfügbar",
           "software_download_available": "Software-Download verfügbar",
           "software_update_successful": "Software-Update erfolgreich",
@@ -4854,6 +4856,37 @@
           "level17": "Stufe 9",
           "boostlevel1": "Intensiv 1",
           "boostlevel2": "Intensiv 2"
+        }
+      },
+      "select_hob_air_circulation_mode": {
+        "name": "Luftführung",
+        "state": {
+          "recirculation": "Umluft",
+          "extraction": "Abluft"
+        }
+      },
+      "select_hob_air_quality_sensor_sensitivity": {
+        "name": "Empfindlichkeit Luftgütesensor",
+        "state": {
+          "low": "Niedrig",
+          "medium": "Mittel",
+          "high": "Hoch"
+        }
+      },
+      "select_hob_ventilation_automatic_start": {
+        "name": "Lüftung automatisch starten",
+        "state": {
+          "off": "Aus",
+          "automaticmode": "Automatikmodus",
+          "manualmode": "Manueller Modus"
+        }
+      },
+      "select_hob_ventilation_after_run": {
+        "name": "Lüftungsnachlauf",
+        "state": {
+          "off": "Aus",
+          "automaticmode": "Automatikmodus",
+          "manualmode": "Manueller Modus"
         }
       },
       "select_sound_level_key": {
