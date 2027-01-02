@@ -5650,6 +5650,9 @@
       "button_accept_event": {
         "name": "Accept follow-up program"
       },
+      "button_apply_steam_shot": {
+        "name": "Apply steam burst"
+      },
       "button_reject_event": {
         "name": "Reject follow-up program"
       },

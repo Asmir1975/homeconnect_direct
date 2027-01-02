@@ -176,6 +176,23 @@ def pending_acknowledge_event_uid(runtime_data: HCData) -> int | None:
     return None
 
 
+def steam_shot_events(runtime_data: HCData) -> list[HcEntity]:
+    """Get the oven's prompts to release the steam boost."""
+    return [
+        event
+        for event in acknowledge_events(runtime_data)
+        if event.name.startswith("Cooking.Oven.Event.") and event.name.endswith(".ApplySteamShot")
+    ]
+
+
+def pending_steam_shot_uid(runtime_data: HCData) -> int | None:
+    """Get the uid of the steam boost prompt, if the oven waits for it."""
+    for event in steam_shot_events(runtime_data):
+        if event.value == "Present":
+            return event.uid
+    return None
+
+
 # Seen on Bosch washers and dryers: Pause, Resume and Abort only change their access in
 # a program, the available flag stays as it was.
 _LAUNDRY_TYPES = ("Washer", "Dryer", "WasherDryer")
